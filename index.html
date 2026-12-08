@@ -37,6 +37,8 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .seg button{border:0;background:transparent;border-radius:9px;min-height:40px;font-weight:600;font-size:14px}
 .seg button.on{background:var(--g);color:#fff}
 .teams{display:grid;gap:4px;max-height:46vh;overflow-y:auto}
+.tag{display:inline-block;font:600 11px/1 Inter,sans-serif;padding:4px 7px;border-radius:999px;background:light-dark(#fff2d9,#3a2a08);color:light-dark(#8a5a00,#f3c56b);vertical-align:2px}
+.abas{display:grid;gap:6px;margin:8px 0}.aba{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 10px;border:1px solid var(--ln);border-radius:10px;font-size:14px}.aba input{width:20px;height:20px}
 .lbl{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 .sname{font:600 18px/1.2 "Inter Tight",sans-serif;margin:4px 0 0}
 .teams button{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ln);background:transparent;border-radius:10px;padding:0 12px;min-height:44px;font-weight:600;font-size:15px}
@@ -137,7 +139,7 @@ pre.msg{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:light-dar
   <div class="shd"><img id="logo" alt="Dufrio" hidden><span id="logotxt">Refrigeração Dufrio</span><button class="ib" id="fechar" aria-label="Recolher menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
   <nav class="sec nav"><a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>Início</a><a href="#chamada" data-v="chamada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg>Chamada</a><a href="#relatorio" data-v="relatorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>Relatório</a><a href="#equipe" data-v="equipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M16 4.5a3.5 3.5 0 010 7M18 15c1.6.6 2.6 2.2 3 5"/></svg>Equipe</a></nav>
   <div class="sec"><h4><label for="quem">Ver como</label></h4><select id="quem" class="sel"></select><h4 style="margin-top:12px"><label for="nome">Seu nome (fica em "marcado por")</label></h4><input id="nome" class="sel" placeholder="Ex.: Gabriel" autocomplete="name"></div>
-  <div class="sec"><h4>Turno</h4><div class="seg" id="turnos" role="group" aria-label="Filtro de turno"><button data-tu="">Todos</button><button data-tu="M">Manhã</button><button data-tu="T">Tarde</button></div></div>
+  <div class="sec"><h4>Turno</h4><div class="seg" id="turnos" role="group" aria-label="Filtro de turno"><button data-tu="">Todos</button><button data-tu="M">Manhã</button><button data-tu="T">Tarde</button></div><h4 style="margin-top:12px">Vínculo</h4><div class="seg" id="vinc" role="group" aria-label="Filtro de vínculo"><button data-vi="">Todos</button><button data-vi="P">Próprios</button><button data-vi="T">Terceiros</button></div></div>
   <div class="sec" id="secTeams"><h4>Setor</h4><div class="teams" id="teams"></div></div>
   <div class="sec"><h4>Tema</h4><div class="seg" id="tema" role="group" aria-label="Tema"><button data-th="">Auto</button><button data-th="light">Claro</button><button data-th="dark">Escuro</button></div></div>
   <div class="sfoot" id="sync">Conectando à base…</div>
@@ -198,7 +200,8 @@ const funcOrd=f=>{const n=norm(f),i=FUNC_ORD.findIndex(x=>n.startsWith(x));retur
 let roster=null,marks={},db=null,team=null,q='',editing=null,delSure=null,turno='',imp=null;
 const TURNO_N={M:'Manhã',T:'Tarde'};
 const turnoOf=c=>{const m=String(c.jornada||'').match(/(\d{1,2})[:h](\d{2})/);if(!m)return 'M';return (+m[1]*60+ +m[2])>=11*60+50?'T':'M'};
-const okTurno=c=>!turno||turnoOf(c)===turno;
+let vinc='';
+const okTurno=c=>(!turno||turnoOf(c)===turno)&&(!vinc||(vinc==='T'?!!c.empresa:!c.empresa));
 if(LOGO.startsWith('data:image')){$('logo').src=LOGO;$('logo').hidden=false;$('logotxt').hidden=true}
 $('hoje').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});
 
@@ -252,7 +255,7 @@ const groups={};list.forEach(c=>{(groups[turnoKey(c)]||(groups[turnoKey(c)]=[]))
 $('lista').innerHTML=Object.keys(groups).sort().map(t=>`<div class="grp">${TURNO_N[turnoOf(groups[t][0])]} · ${esc(t)} · ${groups[t].length}</div>`+groups[t].sort(byName).map(card).join('')).join('')}
 
 function card(c){const a=autoSt(c),m=marks[c.cad],s=a?null:m?.s,col=a?'var(--off)':s?SM[s].c:'var(--ln)';
-return `<div class="card" style="border-left-color:${col}"><h3>${esc(c.nome)}</h3>
+return `<div class="card" style="border-left-color:${col}"><h3>${esc(c.nome)}${c.empresa?` <span class="tag">${esc(c.empresa)}</span>`:''}</h3>
 <div class="meta">${esc(c.cargo)}${c.atividade?' · '+esc(c.atividade):''}${c.escala?' · '+esc(c.escala):''}${c.filial?' · Filial '+esc(c.filial):''}</div>
 ${a?`<div class="who">${esc(autoTxt(c))} · não entra na conta</div>`:`
 <div class="chips">${ST.map(x=>`<button data-c="${esc(c.cad)}" data-s="${x.k}" class="${s===x.k?'on':''}" style="${s===x.k?'background:'+x.c:''}" aria-pressed="${s===x.k}">${x.s}</button>`).join('')}</div>
@@ -265,7 +268,7 @@ const relList=()=>(roster||[]).filter(c=>inScope(c)&&okTurno(c)&&(!relTeam||grup
 const relNome=()=>relTeam?gName(relTeam):($('quem').selectedOptions[0]?.text||'Todos');
 function mensagem(){const all=relList();const r=resumo(all);
 let t=`*📋 Chamada ${new Date().toLocaleDateString('pt-BR')}*\n${relNome()}${turno?' · Turno '+TURNO_N[turno]:''}\n✅ ${r.P+r.A} de ${r.esp} presentes (${r.pct}%)  ❌ ${r.F} ausentes${r.pend?`  ⚪ ${r.pend} sem marcar`:''}\n`;
-t+=`\n*📊 QL presente × total*\n`+funcsOf(all).map(f=>{const q=ql(all.filter(c=>funcKey(c)===f));return `${funcPlural(f)}: ${q.pr}/${q.t}`}).join('\n')+`\n*Total: ${ql(all).pr}/${ql(all).t}*\n`;
+t+=`\n*📊 QL presente × total*\n`+funcsOf(all).map(f=>{const q=ql(all.filter(c=>funcKey(c)===f));return `${funcPlural(f)}: ${q.pr}/${q.t}`}).join('\n')+(all.some(c=>c.empresa)&&all.some(c=>!c.empresa)?`\nPróprios: ${ql(all.filter(c=>!c.empresa)).pr}/${ql(all.filter(c=>!c.empresa)).t}\nTerceiros: ${ql(all.filter(c=>c.empresa)).pr}/${ql(all.filter(c=>c.empresa)).t}`:'')+`\n*Total: ${ql(all).pr}/${ql(all).t}*\n`;
 const multi=!relTeam&&new Set(all.map(grupo)).size>1;
 const g={};all.forEach(c=>{const k=(multi?grupo(c):'')+'|'+funcKey(c)+'|'+turnoKey(c);(g[k]||(g[k]=[])).push(c)});
 let lastS=null;
@@ -274,11 +277,12 @@ const[sg,f,tu]=k.split('|');if(multi&&sg!==lastS){t+=`\n━━━ *${gName(sg).t
 t+=`\n*${funcPlural(f)} – ${tu}*\n`;
 g[k].sort(byName).forEach(c=>{const s=stOf(c),o=marks[c.cad]?.obs,a=autoSt(c);
 const lab=a==='AF'?`⛔ - Afastado${c.motivo?' ('+c.motivo+')':''}`:a==='FE'?`🏖️ - Férias${c.feriasFim?' (até '+brd(c.feriasFim)+')':''}`:s?`${SM[s].e} - ${SM[s].t}${o?' ('+o+')':''}`:'⚪ - Não marcado';
-t+=`${tc(c.nome)} ${lab}\n`})});return t.trim()}
+t+=`${tc(c.nome)}${c.empresa?' ('+c.empresa+')':''} ${lab}\n`})});return t.trim()}
 
 function qlBox(all){const row=(lab,l,cls='')=>{const q=ql(l),p=q.t?Math.round(q.pr/q.t*100):0;
 return `<div class="l ${cls}">${esc(lab)}</div><div class="v ${cls}">${q.pr}<small>/${q.t}</small></div><div class="m"><i style="width:${p}%"></i></div>`};
-return `<div class="ql">${funcsOf(all).map(f=>row(funcPlural(f),all.filter(c=>funcKey(c)===f))).join('')}${row('Total',all,'tot')}</div>`}
+const mix=all.some(c=>c.empresa)&&all.some(c=>!c.empresa);
+return `<div class="ql">${funcsOf(all).map(f=>row(funcPlural(f),all.filter(c=>funcKey(c)===f))).join('')}${mix?row('Próprios',all.filter(c=>!c.empresa),'tot')+row('Terceiros',all.filter(c=>c.empresa)):''}${row('Total',all,mix?'':'tot')}</div>`}
 
 function renderRelatorio(){
 if(roster===null){$('relatorio').innerHTML='<div class="empty">Carregando…</div>';return}
@@ -300,7 +304,7 @@ if($('relT'))$('relT').onchange=e=>{relTeam=e.target.value;ls.set('relTeam',relT
 /* ---------- início ---------- */
 function renderInicio(){
 if(roster===null){$('inicio').innerHTML='<div class="empty">Carregando…</div>';return}
-const base=(roster||[]).filter(inScope);
+const base=(roster||[]).filter(c=>inScope(c)&&(!vinc||(vinc==='T'?!!c.empresa:!c.empresa)));
 if(!base.length){$('inicio').innerHTML='<div class="empty">Nenhum colaborador cadastrado. Importe a planilha na aba Equipe.</div>';return}
 const T=['M','T'].map(t=>{const all=base.filter(c=>turnoOf(c)===t),r=resumo(all),q=ql(all),b2=r.tot-r.AF-r.FO;return{t,all,r,q,prog:b2?Math.round((b2-r.pend)/b2*100):0}});
 const duo=f=>`<div class="duo">${T.map(f).join('')}</div>`;
@@ -320,7 +324,7 @@ duo(x=>{const occ=x.all.filter(c=>!autoSt(c)&&['F','A','AT'].includes(stOf(c))).
 function stack(r){return `<div class="trk" style="margin:6px 0 12px;height:14px">${ST.map(x=>r[x.k]?`<i style="width:${r[x.k]/r.tot*100}%;background:${x.c}"></i>`:'').join('')}${r.AF?`<i style="width:${r.AF/r.tot*100}%;background:var(--off);opacity:.5"></i>`:''}</div>`}
 
 /* ---------- equipe: edição ---------- */
-const FIELDS=[['nome','Nome','full'],['cad','Cadastro'],['cargo','Função'],['setor','Setor'],['atividade','Atividade'],['gestor','Gestor','full'],['jornada','Horário (ex.: 07:00-17:00)'],['escala','Escala (ex.: SEG a SEX)'],['filial','Filial']];
+const FIELDS=[['nome','Nome','full'],['cad','Cadastro'],['cargo','Função'],['setor','Setor'],['atividade','Atividade'],['gestor','Gestor','full'],['jornada','Horário (ex.: 07:00-17:00)'],['escala','Escala (ex.: SEG a SEX)'],['filial','Filial'],['empresa','Empresa (terceiro)']];
 function form(c,isNew){const dl=(id,arr)=>`<datalist id="${id}">${[...new Set(arr)].filter(Boolean).sort().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
 const lists={cargo:'dlc',setor:'dls',gestor:'dlg'};
 return `<form class="frm" data-f="${isNew?'':esc(c.cad)}">${FIELDS.map(([k,l,cl])=>`<label class="${cl||''}">${l}<input name="${k}" value="${esc(c[k]||'')}" ${k==='nome'||k==='cad'||k==='setor'?'required':''} ${lists[k]?`list="${lists[k]}"`:''} ${k==='cad'||k==='filial'?'inputmode="numeric"':''}></label>`).join('')}
@@ -340,7 +344,7 @@ $('equipe').innerHTML=`${impBox()}
 <div class="box"><div class="row"><h2 style="margin:0">Equipe (${roster.length})</h2><span class="sp"></span><button class="btn pri" id="novo">+ Novo colaborador</button></div>
 ${editing==='_new'?form({filial:'8',escala:'SEG a SEX'},true):''}
 <div class="bar"><input class="srch" id="qe" placeholder="Buscar por nome, cadastro ou setor" value="${esc(q)}" aria-label="Buscar na equipe"></div>
-${shown.map(c=>`<div class="ed"><div><b>${esc(c.nome)}</b><div class="meta">${esc(gName(grupo(c)))} · ${esc(c.cargo)} · ${esc(c.jornada)}${autoSt(c)?' · '+esc(autoTxt(c)):''}</div></div>
+${shown.map(c=>`<div class="ed"><div><b>${esc(c.nome)}</b><div class="meta">${esc(gName(grupo(c)))}${c.empresa?' · '+esc(c.empresa):''} · ${esc(c.cargo)} · ${esc(c.jornada)}${autoSt(c)?' · '+esc(autoTxt(c)):''}</div></div>
 <button class="btn" data-ed="${esc(c.cad)}">Editar</button></div>${editing===c.cad?form(c,false):''}`).join('')}
 ${l.length>shown.length?`<div class="meta" style="padding-top:10px">Mostrando ${shown.length} de ${l.length}. Use a busca para achar os outros.</div>`:''}</div>`;
 $('qe').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;renderEquipe();$('qe').focus();$('qe').setSelectionRange(p,p)};
@@ -354,7 +358,7 @@ else if(b.dataset.del){const cad=b.dataset.del;if(delSure!==cad){delSure=cad;ren
 roster=roster.filter(c=>c.cad!==cad);editing=null;delSure=null;saveRoster();if(db)db.doc(`chamada/${today}_${cad}`).delete().catch(()=>{});render()}});
 $('equipe').addEventListener('submit',e=>{if(!e.target.classList.contains('frm'))return;e.preventDefault();const f=new FormData(e.target),old=e.target.dataset.f;
 const prev=old?roster.find(x=>x.cad===old):{};const c={...prev};FIELDS.forEach(([k])=>c[k]=String(f.get(k)||'').trim());
-['cargo','nome','setor','gestor'].forEach(k=>c[k]=c[k].toUpperCase());
+['cargo','nome','setor','gestor'].forEach(k=>c[k]=c[k].toUpperCase());if(!c.empresa)delete c.empresa;
 delete c.afastado;delete c.ferias;c.motivo='';
 if(f.get('sit')==='af'){c.afastado=true;c.motivo=String(f.get('motivo')||'').trim()}
 if(f.get('sit')==='fe'){c.ferias=true}
@@ -367,40 +371,53 @@ if(!imp)return `<div class="box"><h2>Atualizar base pela planilha</h2><div class
 <div class="bar"><label class="btn pri" for="arq">Escolher planilha</label><input type="file" id="arq" accept=".xlsx,.xlsm,.xls,.csv" hidden></div><div class="meta" id="impSt"></div></div>`;
 const cur=new Map(roster.map(c=>[c.cad,c])),nw=new Map(imp.rows.map(c=>[c.cad,c]));
 const novos=imp.rows.filter(c=>!cur.has(c.cad)),sai=roster.filter(c=>!nw.has(c.cad)),alt=imp.rows.filter(c=>{const o=cur.get(c.cad);return o&&['nome','cargo','setor','jornada','escala','gestor','atividade'].some(k=>(o[k]||'')!==(c[k]||''))});
-const set={};imp.rows.forEach(c=>set[c.setor]=(set[c.setor]||0)+1);
+const set={};imp.rows.forEach(c=>set[c.setor]=(set[c.setor]||0)+1);const nT=imp.rows.filter(c=>c.empresa).length;
 const li=(arr,n=8)=>arr.slice(0,n).map(c=>esc(tc(c.nome))).join(', ')+(arr.length>n?` e mais ${arr.length-n}`:'');
 return `<div class="box"><h2>Conferir importação</h2>
-<div class="meta">Arquivo: ${esc(imp.file)} · aba "${esc(imp.sheet)}"</div>
+<div class="meta">Arquivo: ${esc(imp.file)}. Marque as abas que entram no app:</div>
+<div class="abas">${imp.sheets.map((x,i)=>`<label class="aba"><input type="checkbox" data-sh="${i}" ${x.on?'checked':''}><span><b>${esc(x.name)}</b> · ${x.parsed.rows.length} pessoas${isTerc(x.name)?' · terceirizados':''}</span></label>`).join('')}</div>
 <div class="kps" style="margin:10px 0"><div class="kp"><b>${imp.rows.length}</b><span>colaboradores</span></div><div class="kp"><b style="color:var(--ok)">${novos.length}</b><span>novos</span></div><div class="kp"><b style="color:var(--warn)">${alt.length}</b><span>alterados</span></div><div class="kp"><b style="color:var(--bad)">${sai.length}</b><span>saem da base</span></div></div>
 ${novos.length?`<p class="meta"><b>Novos:</b> ${li(novos)}</p>`:''}${sai.length?`<p class="meta"><b>Saem:</b> ${li(sai)}</p>`:''}
+<p class="meta"><b>Vínculo:</b> ${imp.rows.length-nT} próprios · ${nT} terceirizados</p>
 <p class="meta"><b>Setores (${Object.keys(set).length}):</b> ${Object.entries(set).sort().map(([s,n])=>`${esc(gName(s))} ${n}`).join(' · ')}</p>
 ${imp.skip?`<p class="meta">${imp.skip} linha(s) sem nome ou cadastro foram ignoradas.</p>`:''}
 <div class="bar"><button class="btn pri" id="impOk">Substituir a base</button><button class="btn" id="impNo">Cancelar</button></div>
 <div class="meta">As marcações de hoje continuam valendo para quem permanecer na base.</div></div>`}
 function bindImp(){
 if($('arq'))$('arq').onchange=e=>{const f=e.target.files[0];if(f)lerPlanilha(f)};
-if($('impOk'))$('impOk').onclick=()=>{roster=imp.rows;imp=null;grpCache.clear();saveRoster();fillQuem();render()};
-if($('impNo'))$('impNo').onclick=()=>{imp=null;renderEquipe()}}
+if($('impOk'))$('impOk').onclick=()=>{if(!imp.rows.length)return;roster=imp.rows;imp=null;grpCache.clear();saveRoster();fillQuem();render()};
+if($('impNo'))$('impNo').onclick=()=>{imp=null;renderEquipe()};
+document.querySelectorAll('[data-sh]').forEach(cb=>cb.onchange=()=>{imp.sheets[+cb.dataset.sh].on=cb.checked;buildImp();renderEquipe()})}
 function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=()=>no(new Error('não consegui carregar o leitor de planilhas (verifique a internet)'));document.head.appendChild(s)})}
 const HMAP={cad:['CADASTRO','MATRICULA'],nome:['COLABORADOR','NOME'],cargo:['TIPO DE CARGO','CARGO','FUNCAO'],atividade:['ATIVIDADE'],setor:['SETOR'],gestor:['GESTORES','GESTOR'],sit:['SITUACAO'],filial:['COD. FILIAL','COD FILIAL','FILIAL'],jornada:['JORNADA','HORARIO'],escala:['ESCALA'],part:['PARTICULARIDADES'],fi:['INICIO FERIAS1','INICIO FERIAS'],ff:['FIM FERIAS1','FIM FERIAS']};
 function toISO(v){if(v==null||v==='')return '';if(typeof v==='number'){if(v<20000)return '';const d=new Date(Math.round((v-25569)*864e5));return ymd(new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()))}
 if(v instanceof Date)return ymd(v);const m=String(v).match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(!m)return '';const y=m[3].length===2?'20'+m[3]:m[3];return `${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`}
-async function lerPlanilha(file){const st=$('impSt');st.textContent='Lendo planilha…';
-try{await loadXLSX();const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});let best=null;
-for(const name of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:true,defval:''});
-for(let i=0;i<Math.min(rows.length,20);i++){const h=rows[i].map(norm);if(h.includes('COLABORADOR')&&h.some(x=>x.startsWith('CADASTRO'))){if(!best||rows.length>best.rows.length)best={name,rows,hi:i,h};break}}}
-if(!best)throw new Error('não achei as colunas COLABORADOR e Cadastro em nenhuma aba');
-const idx={};for(const[k,alts]of Object.entries(HMAP)){idx[k]=best.h.findIndex(x=>alts.includes(x));if(idx[k]<0)idx[k]=best.h.findIndex(x=>alts.some(a=>x.startsWith(a)))}
-const out=[],seen=new Set();let skip=0;
-for(const r of best.rows.slice(best.hi+1)){const g=k=>idx[k]>=0?r[idx[k]]:'';const cad=String(g('cad')).trim().replace(/\.0$/,''),nome=String(g('nome')).trim();
-if(!cad||!nome){if(cad||nome)skip++;continue}if(seen.has(cad))continue;seen.add(cad);
+const isTerc=n=>/CELERE|TERCEIR/.test(norm(n));
+function parseSheet(sh){const idx={};for(const[k,alts]of Object.entries(HMAP)){idx[k]=sh.h.findIndex(x=>alts.includes(x));if(idx[k]<0)idx[k]=sh.h.findIndex(x=>alts.some(a=>x.startsWith(a)))}
+const terc=isTerc(sh.name),emp=terc?tc(sh.name.replace(/^\s*QL\s*[-–]?\s*/i,'')).trim()||'Terceiro':'';
+const out=[];let skip=0;
+for(const r of sh.rows.slice(sh.hi+1)){const g=k=>idx[k]>=0?r[idx[k]]:'';let id=String(g('cad')).trim().replace(/\.0$/,'');const nome=String(g('nome')).trim();
+if(!nome){if(id)skip++;continue}
+if(!id)id=norm(nome).replace(/[^A-Z0-9]+/g,'-');
+const cad=terc?'T-'+id:id;
 const sit=String(g('sit')).trim(),part=String(g('part')).trim(),ns=norm(sit+' '+part);
-const c={cad,nome:nome.toUpperCase(),cargo:String(g('cargo')).trim().toUpperCase()||'—',atividade:String(g('atividade')).trim(),setor:String(g('setor')).trim().toUpperCase()||'SEM SETOR',gestor:String(g('gestor')).trim().toUpperCase(),filial:String(g('filial')).trim().replace(/\.0$/,''),jornada:String(g('jornada')).trim(),escala:String(g('escala')).trim(),sit};
+const c={cad,nome:nome.toUpperCase(),cargo:String(g('cargo')).trim().toUpperCase()||'—',atividade:String(g('atividade')).trim(),setor:String(g('setor')).trim().toUpperCase()||(terc?'TERCEIROS':'SEM SETOR'),gestor:String(g('gestor')).trim().toUpperCase(),filial:String(g('filial')).trim().replace(/\.0$/,''),jornada:String(g('jornada')).trim(),escala:String(g('escala')).trim(),sit};
+if(terc)c.empresa=emp;
 const fi=toISO(g('fi')),ff=toISO(g('ff'));if(fi&&ff){c.feriasIni=fi;c.feriasFim=ff}
 if(/INSS|AFAST|LICEN/.test(ns)){c.afastado=true;c.motivo=/INSS/.test(ns)?'INSS':tc(sit)}else if(/FERIAS/.test(norm(sit)))c.ferias=true;
 out.push(c)}
-if(!out.length)throw new Error('nenhum colaborador encontrado na planilha');
-imp={rows:out,file:file.name,sheet:best.name,skip};renderEquipe()}
+return{rows:out,skip}}
+function buildImp(){const seen=new Set(),rows=[];let skip=0;
+imp.sheets.filter(x=>x.on).forEach(sh=>{sh.parsed.rows.forEach(c=>{if(!seen.has(c.cad)){seen.add(c.cad);rows.push(c)}});skip+=sh.parsed.skip});imp.rows=rows;imp.skip=skip}
+async function lerPlanilha(file){const st=$('impSt');st.textContent='Lendo planilha…';
+try{await loadXLSX();const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});const sheets=[];
+for(const name of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:true,defval:''});
+for(let i=0;i<Math.min(rows.length,25);i++){const h=rows[i].map(norm);const temNome=h.some(x=>x==='COLABORADOR'||x==='NOME'||x.startsWith('NOME DO'));
+if(temNome&&(h.some(x=>x.startsWith('CADASTRO')||x.startsWith('MATRICULA'))||isTerc(name))){const sh={name,rows,hi:i,h};sh.parsed=parseSheet(sh);if(sh.parsed.rows.length)sheets.push(sh);break}}}
+if(!sheets.length)throw new Error('não achei uma aba com a coluna COLABORADOR (ou NOME)');
+const main=sheets.filter(x=>!isTerc(x.name)).sort((a,b)=>b.parsed.rows.length-a.parsed.rows.length)[0];
+sheets.forEach(x=>x.on=x===main||isTerc(x.name));
+imp={file:file.name,sheets};buildImp();renderEquipe()}
 catch(err){st.textContent='Não deu: '+err.message}}
 
 /* ---------- gravação ---------- */
@@ -417,7 +434,7 @@ async function setObs(cad,obs){const cur=marks[cad];if(!cur||cur.obs===obs)retur
 const VIEWS=['inicio','chamada','relatorio','equipe'];
 function view(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'inicio'}
 const TIT={inicio:'Início',chamada:'Chamada',relatorio:'Relatório',equipe:'Equipe'};
-function render(){const v=view();$('titulo').textContent=TIT[v];$('secTeams').hidden=v!=='chamada';renderFil(v);document.querySelectorAll('#turnos button').forEach(b=>{b.classList.toggle('on',b.dataset.tu===turno);b.setAttribute('aria-pressed',b.dataset.tu===turno)});VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);$('sum').hidden=v==='inicio'||v==='relatorio';document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));renderSum();
+function render(){const v=view();$('titulo').textContent=TIT[v];$('secTeams').hidden=v!=='chamada';renderFil(v);document.querySelectorAll('#turnos button').forEach(b=>{b.classList.toggle('on',b.dataset.tu===turno);b.setAttribute('aria-pressed',b.dataset.tu===turno)});document.querySelectorAll('#vinc button').forEach(b=>{b.classList.toggle('on',b.dataset.vi===vinc);b.setAttribute('aria-pressed',b.dataset.vi===vinc)});VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);$('sum').hidden=v==='inicio'||v==='relatorio';document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));renderSum();
 if(v==='inicio')renderInicio();else if(v==='chamada')renderChamada();else if(v==='relatorio')renderRelatorio();else renderEquipe()}
 
 const mq=matchMedia('(min-width:900px)');
@@ -431,12 +448,14 @@ let tema=ls.get('tema','');
 const applyTema=()=>{tema?document.documentElement.dataset.theme=tema:delete document.documentElement.dataset.theme;document.querySelectorAll('#tema button').forEach(b=>{b.classList.toggle('on',b.dataset.th===tema);b.setAttribute('aria-pressed',b.dataset.th===tema)})};
 applyTema();
 $('tema').onclick=e=>{const b=e.target.closest('button');if(b){tema=b.dataset.th;ls.set('tema',tema);applyTema()}};
-function renderFil(v){const p=[`👁 ${$('quem').selectedOptions[0]?.text||'Visão geral'}`];if(v!=='equipe'&&v!=='inicio')p.push(turno?'🕐 '+TURNO_N[turno]:'🕐 Todos os turnos');if(v==='chamada'&&team)p.push('👥 '+gName(team));
+function renderFil(v){const p=[`👁 ${$('quem').selectedOptions[0]?.text||'Visão geral'}`];if(v!=='equipe'&&v!=='inicio')p.push(turno?'🕐 '+TURNO_N[turno]:'🕐 Todos os turnos');if(vinc&&v!=='equipe')p.push(vinc==='T'?'🤝 Terceiros':'🏢 Próprios');if(v==='chamada'&&team)p.push('👥 '+gName(team));
 $('fil').innerHTML=p.map(t=>`<button type="button">${esc(t)}</button>`).join('')}
 $('fil').onclick=()=>setOpen(true);
 turno=ls.get('turno','');if(!['','M','T'].includes(turno))turno='';
 team=ls.get('setor','')||null;
 $('nome').value=ls.get('nome','');$('nome').onchange=e=>ls.set('nome',e.target.value.trim());
+vinc=ls.get('vinc','');if(!['','P','T'].includes(vinc))vinc='';
+$('vinc').onclick=e=>{const b=e.target.closest('button');if(b){vinc=b.dataset.vi;ls.set('vinc',vinc);render()}};
 $('turnos').onclick=e=>{const b=e.target.closest('button');if(b){turno=b.dataset.tu;ls.set('turno',turno);render()}};
 $('teams').onclick=e=>{const b=e.target.closest('button');if(b){team=b.dataset.t;ls.set('setor',team);q='';$('q').value='';render()}};
 $('lista').onclick=e=>{const b=e.target.closest('button[data-s]');if(b)mark(b.dataset.c,b.dataset.s)};
