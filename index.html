@@ -39,6 +39,8 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .teams{display:grid;gap:4px;max-height:46vh;overflow-y:auto}
 .tag{display:inline-block;font:600 11px/1 Inter,sans-serif;padding:4px 7px;border-radius:999px;background:light-dark(#fff2d9,#3a2a08);color:light-dark(#8a5a00,#f3c56b);vertical-align:2px}
 .abas{display:grid;gap:6px;margin:8px 0}.aba{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 10px;border:1px solid var(--ln);border-radius:10px;font-size:14px}.aba input{width:20px;height:20px}
+.btn.sm{min-height:40px;padding:0 12px;font-size:14px}
+.ps{padding:10px 0;border-bottom:1px solid var(--ln)}.ps:last-child{border:0}
 .lbl{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 .sname{font:600 18px/1.2 "Inter Tight",sans-serif;margin:4px 0 0}
 .teams button{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ln);background:transparent;border-radius:10px;padding:0 12px;min-height:44px;font-weight:600;font-size:15px}
@@ -266,10 +268,11 @@ ${m?`<div class="who">Marcado por ${esc(m.por||'—')} às ${new Date(m.em).toLo
 let relTeam=ls.get('relTeam','');
 const relList=()=>(roster||[]).filter(c=>inScope(c)&&okTurno(c)&&(!relTeam||grupo(c)===relTeam));
 const relNome=()=>relTeam?gName(relTeam):($('quem').selectedOptions[0]?.text||'Todos');
-function mensagem(){const all=relList();const r=resumo(all);
-let t=`*📋 Chamada ${new Date().toLocaleDateString('pt-BR')}*\n${relNome()}${turno?' · Turno '+TURNO_N[turno]:''}\n✅ ${r.P+r.A} de ${r.esp} presentes (${r.pct}%)  ❌ ${r.F} ausentes${r.pend?`  ⚪ ${r.pend} sem marcar`:''}\n`;
+function mensagem(){return mensagemL(relList(),relNome())}
+function mensagemL(all,titulo){const r=resumo(all);
+let t=`*📋 Chamada ${new Date().toLocaleDateString('pt-BR')}*\n${titulo}${turno?' · Turno '+TURNO_N[turno]:''}\n✅ ${r.P+r.A} de ${r.esp} presentes (${r.pct}%)  ❌ ${r.F} ausentes${r.pend?`  ⚪ ${r.pend} sem marcar`:''}\n`;
 t+=`\n*📊 QL presente × total*\n`+funcsOf(all).map(f=>{const q=ql(all.filter(c=>funcKey(c)===f));return `${funcPlural(f)}: ${q.pr}/${q.t}`}).join('\n')+(all.some(c=>c.empresa)&&all.some(c=>!c.empresa)?`\nPróprios: ${ql(all.filter(c=>!c.empresa)).pr}/${ql(all.filter(c=>!c.empresa)).t}\nTerceiros: ${ql(all.filter(c=>c.empresa)).pr}/${ql(all.filter(c=>c.empresa)).t}`:'')+`\n*Total: ${ql(all).pr}/${ql(all).t}*\n`;
-const multi=!relTeam&&new Set(all.map(grupo)).size>1;
+const multi=new Set(all.map(grupo)).size>1;
 const g={};all.forEach(c=>{const k=(multi?grupo(c):'')+'|'+funcKey(c)+'|'+turnoKey(c);(g[k]||(g[k]=[])).push(c)});
 let lastS=null;
 Object.keys(g).sort((a,b)=>{const[sa,fa,ta]=a.split('|'),[sb,fb,tb]=b.split('|');return sa.localeCompare(sb)||funcOrd(fa)-funcOrd(fb)||fa.localeCompare(fb)||ta.localeCompare(tb)}).forEach(k=>{
@@ -284,19 +287,41 @@ return `<div class="l ${cls}">${esc(lab)}</div><div class="v ${cls}">${q.pr}<sma
 const mix=all.some(c=>c.empresa)&&all.some(c=>!c.empresa);
 return `<div class="ql">${funcsOf(all).map(f=>row(funcPlural(f),all.filter(c=>funcKey(c)===f))).join('')}${mix?row('Próprios',all.filter(c=>!c.empresa),'tot')+row('Terceiros',all.filter(c=>c.empresa)):''}${row('Total',all,mix?'':'tot')}</div>`}
 
+const waBtns=(enc,sm)=>isAndroid?`<a class="btn pri${sm?' sm':''}" href="intent://send?text=${enc}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;end">${sm?'Business':'WhatsApp Business'}</a><a class="btn pri${sm?' sm':''}" style="background:var(--ok);border-color:var(--ok)" href="intent://send?text=${enc}#Intent;scheme=whatsapp;package=com.whatsapp;end">${sm?'Pessoal':'WhatsApp pessoal'}</a>`
+:`<a class="btn pri${sm?' sm':''}" target="_blank" rel="noopener" href="https://wa.me/?text=${enc}">${sm?'WhatsApp':'Enviar no WhatsApp'}</a>`;
+function ausencias(){const all=(roster||[]).filter(c=>inScope(c)&&(!vinc||(vinc==='T'?!!c.empresa:!c.empresa))),r=resumo(all),q=ql(all);
+const d=new Date().toLocaleDateString('pt-BR');let t=`RELATÓRIO DE AUSÊNCIAS – ${d}\n${$('quem').selectedOptions[0]?.text||''}${vinc?' · '+(vinc==='T'?'Terceiros':'Próprios'):''}\n\n`;
+t+=`RESUMO\nQL total: ${q.t}\nPresentes: ${q.pr} (${r.pct}% dos esperados)\nAusentes: ${r.F}\nAtrasos: ${r.A}\nAtestados: ${r.AT}\nFolga/Férias: ${r.FO}\nAfastados: ${r.AF}\nSem marcação: ${r.pend}\n`;
+const secs=[['F','AUSENTES'],['AT','ATESTADOS'],['A','ATRASOS'],['FO','FOLGAS E FÉRIAS'],['AF','AFASTADOS']];
+secs.forEach(([k,n])=>{const l=all.filter(c=>stOf(c)===k).sort((a,b)=>grupo(a).localeCompare(grupo(b))||byName(a,b));if(!l.length)return;
+t+=`\n${n} (${l.length})\n`;l.forEach(c=>{const o=marks[c.cad]?.obs;const ex=k==='AF'?(c.motivo||''):k==='FO'&&autoSt(c)==='FE'?'Férias'+(c.feriasFim?' até '+brd(c.feriasFim):''):(o||'');
+t+=`- ${tc(c.nome)}${c.empresa?' ('+c.empresa+')':''} | ${gName(grupo(c))} | ${tc(c.cargo)} | ${TURNO_N[turnoOf(c)]} ${c.jornada||''}${ex?' | '+ex:''}\n`})});
+const pend=all.filter(c=>!stOf(c));if(pend.length){t+=`\nSEM MARCAÇÃO (${pend.length})\n`;const bs={};pend.forEach(c=>(bs[grupo(c)]=(bs[grupo(c)]||0)+1));Object.entries(bs).sort().forEach(([s,n])=>t+=`- ${gName(s)}: ${n}\n`)}
+t+=`\nPOR SETOR (presentes/QL)\n`;visGroups().forEach(g=>{const l=all.filter(c=>grupo(c)===g);if(!l.length)return;const qq=ql(l),rr=resumo(l);t+=`- ${gName(g)}: ${qq.pr}/${qq.t} · ${rr.F} ausente(s)\n`});
+return t.trim()}
 function renderRelatorio(){
 if(roster===null){$('relatorio').innerHTML='<div class="empty">Carregando…</div>';return}
 const gs=visGroups();if(relTeam&&!gs.includes(relTeam))relTeam='';
 const txt=mensagem(),enc=encodeURIComponent(txt);
-const btns=isAndroid?`<a class="btn pri" href="intent://send?text=${enc}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;end">WhatsApp Business</a><a class="btn pri" style="background:var(--ok);border-color:var(--ok)" href="intent://send?text=${enc}#Intent;scheme=whatsapp;package=com.whatsapp;end">WhatsApp pessoal</a>`
-:`<a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/?text=${enc}">Enviar no WhatsApp</a>`;
+const btns=waBtns(enc,false);
 const rl=relList(),rr=resumo(rl),rq=ql(rl);
 $('relatorio').innerHTML=`${gs.length>1?`<label class="lbl">Setor do relatório<select class="sel" id="relT"><option value="">Todos${scope()==='*'?'':' ('+esc($('quem').selectedOptions[0]?.text||'')+')'}</option>${gs.map(k=>`<option value="${esc(k)}" ${relTeam===k?'selected':''}>${esc(gName(k))}</option>`).join('')}</select></label>`:''}
 <div class="kps" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="kp"><b style="color:light-dark(var(--g),#9cc4ff)">${rr.pct}%</b><span>presença</span></div><div class="kp"><b style="color:var(--ok)">${rq.pr}<small style="font-size:14px;color:var(--mut)">/${rq.t}</small></b><span>QL presente</span></div><div class="kp"><b style="color:var(--bad)">${rr.F}</b><span>ausentes</span></div><div class="kp"><b>${rr.pend}</b><span>pendentes</span></div></div>
 <div class="box"><h2>Mensagem para o WhatsApp</h2>
 <div class="bar" style="margin-top:0">${btns}${navigator.share?'<button class="btn" id="sh">Outro app…</button>':''}<button class="btn" id="cp">Copiar</button></div>
-<pre class="msg" id="msg"></pre></div>`;
+<pre class="msg" id="msg"></pre></div>
+${gs.length>1?`<div class="box"><h2>Enviar por setor</h2><div class="meta" style="margin-bottom:6px">Cada setor com a sua mensagem, pronta para o grupo dele.</div>${gs.map(g=>{const l=(roster||[]).filter(c=>inScope(c)&&okTurno(c)&&grupo(c)===g);if(!l.length)return '';const qq=ql(l),rr=resumo(l),tx=mensagemL(l,gName(g));
+return `<div class="ps"><div class="row"><b>${esc(gName(g))}</b><span class="sp"></span><span class="meta">${qq.pr}/${qq.t} · ${rr.F} aus. · ${rr.pend} pend.</span></div><div class="bar" style="margin:6px 0 0">${waBtns(encodeURIComponent(tx),true)}<button class="btn sm" data-cp="${esc(g)}">Copiar</button></div></div>`}).join('')}</div>`:''}
+<div class="box"><h2>Ausências do dia (e-mail)</h2><div class="meta">Feche o dia e envie a lista de ausentes, atestados, atrasos, folgas e afastados de todos os setores${scope()==='*'?'':' da sua visão'}.</div>
+<label class="lbl" style="margin-top:10px">Enviar para<input class="sel" id="mailTo" type="email" placeholder="email@dufrio.com.br" value="${esc(ls.get('mailTo',''))}"></label>
+<div class="bar"><a class="btn pri" id="mailBtn">Abrir no e-mail</a><button class="btn" id="cpAus">Copiar</button></div>
+<details><summary class="meta" style="cursor:pointer;min-height:32px">Ver o texto do e-mail</summary><pre class="msg" id="aus"></pre></details></div>`;
 $('msg').textContent=txt;
+const aus=ausencias(),subj=`Ausências do dia – ${new Date().toLocaleDateString('pt-BR')}`;$('aus').textContent=aus;
+const mhref=()=>`mailto:${encodeURIComponent($('mailTo').value.trim())}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(aus)}`;
+$('mailBtn').href=mhref();$('mailTo').oninput=e=>{ls.set('mailTo',e.target.value.trim());$('mailBtn').href=mhref()};
+$('cpAus').onclick=()=>navigator.clipboard.writeText(aus).then(()=>{$('cpAus').textContent='Copiado ✔'},()=>{$('cpAus').textContent='Não copiou'});
+document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const g=b.dataset.cp,l=(roster||[]).filter(c=>inScope(c)&&okTurno(c)&&grupo(c)===g);navigator.clipboard.writeText(mensagemL(l,gName(g))).then(()=>{b.textContent='Copiado ✔'},()=>{b.textContent='Não copiou'})});
 if($('sh'))$('sh').onclick=()=>navigator.share({text:txt}).catch(()=>{});
 $('cp').onclick=()=>navigator.clipboard.writeText(txt).then(()=>{$('cp').textContent='Copiado ✔'},()=>{$('cp').textContent='Não copiou'});
 if($('relT'))$('relT').onchange=e=>{relTeam=e.target.value;ls.set('relTeam',relTeam);renderRelatorio()}}
@@ -457,7 +482,7 @@ $('nome').value=ls.get('nome','');$('nome').onchange=e=>ls.set('nome',e.target.v
 vinc=ls.get('vinc','');if(!['','P','T'].includes(vinc))vinc='';
 $('vinc').onclick=e=>{const b=e.target.closest('button');if(b){vinc=b.dataset.vi;ls.set('vinc',vinc);render()}};
 $('turnos').onclick=e=>{const b=e.target.closest('button');if(b){turno=b.dataset.tu;ls.set('turno',turno);render()}};
-$('teams').onclick=e=>{const b=e.target.closest('button');if(b){team=b.dataset.t;ls.set('setor',team);q='';$('q').value='';render()}};
+$('teams').onclick=e=>{const b=e.target.closest('button');if(b){team=b.dataset.t;ls.set('setor',team);q='';$('q').value='';if(!mq.matches)setOpen(false);render()}};
 $('lista').onclick=e=>{const b=e.target.closest('button[data-s]');if(b)mark(b.dataset.c,b.dataset.s)};
 $('lista').addEventListener('change',e=>{if(e.target.dataset.o)setObs(e.target.dataset.o,e.target.value.trim())});
 $('q').oninput=e=>{q=e.target.value;renderChamada()};
