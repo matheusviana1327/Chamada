@@ -104,6 +104,11 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .vb{background:light-dark(#e9edf3,#243045);color:light-dark(#3c4a60,#c4cfe0)}.vb.t{background:light-dark(#fff2d9,#3a2a08);color:light-dark(#8a5a00,#f3c56b)}
 .sb.AT{background:light-dark(#e3f5ec,#123526);color:light-dark(#11865a,#6fe0ad)}.sb.FE{background:light-dark(#eef0f2,#2a3038);color:light-dark(#5b6570,#c8d0d8)}.sb.AF{background:light-dark(#fdecea,#3a1a17);color:light-dark(#c0392b,#ff9c90)}
 .edr td{background:var(--bg)!important}
+.pmode{margin:4px 0 8px;grid-template-columns:1fr 1.6fr!important}.pmode b{display:inline-block;min-width:22px;padding:1px 6px;border-radius:999px;background:var(--bad);color:#fff;font-size:12px;margin-left:4px}
+.pd{font-style:normal;font-size:12px;font-weight:600;color:var(--bad)}.teams button.on .pd{color:#ffd0ca}
+.empty.ok{color:var(--ok);font-weight:600}
+.pcob{border-color:var(--bad);margin-bottom:10px}.pcob .row{gap:8px}
+.psec{margin-bottom:14px}.phd{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0 8px;border-bottom:2px solid var(--bad);margin-bottom:8px;position:sticky;top:56px;background:var(--bg);z-index:5}.phd h3{font-size:17px}
 .lbl{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 .sname{font:600 18px/1.2 "Inter Tight",sans-serif;margin:4px 0 0}
 .teams button{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ln);background:transparent;border-radius:10px;padding:0 12px;min-height:44px;font-weight:600;font-size:15px}
@@ -216,6 +221,7 @@ pre.msg{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:light-dar
 <div class="wrap"><div class="sum" id="sum"></div><div class="fil" id="fil"></div></div>
 <main class="wrap" id="v-inicio" hidden><div class="pn" id="inicio"></div></main>
 <main class="wrap" id="v-chamada" hidden>
+  <div class="seg pmode" id="pmode" role="group" aria-label="O que mostrar"><button data-pm="">Setor escolhido</button><button data-pm="1">Só pendentes (todos os setores) <b id="pendN"></b></button></div>
   <h2 class="sname" id="setorNome"></h2>
   <div class="teams" id="teams"></div>
   <div class="bar"><input class="srch" id="q" placeholder="Buscar nome ou cadastro" aria-label="Buscar">
@@ -314,11 +320,40 @@ function renderSum(){const r=resumo(meus());
 $('sum').innerHTML=`<div><b>${r.pct}%</b><small>presença</small></div><div><b>${r.P+r.A}</b><small>vieram</small></div><div class="f"><b>${r.F}</b><small>ausentes</small></div><div><b>${r.pend}</b><small>pendentes</small></div>`}
 
 /* ---------- chamada ---------- */
+let pendOnly=ls.get('pendOnly','')==='1';
+const linkApp=()=>location.href.split('#')[0]+'#chamada';
+function cobranca(g,l){const resp=[...new Set(l.map(c=>c.gestor).filter(Boolean))].map(tc).join(', ');
+const porT={};l.forEach(c=>(porT[TURNO_N[turnoOf(c)]]||(porT[TURNO_N[turnoOf(c)]]=[])).push(c));
+let t=`⚠️ *Chamada pendente – ${gName(g)}*\n${opDate.toLocaleDateString('pt-BR')} · ${l.length} colaborador(es) ainda sem marcação${resp?`\nResponsável: ${resp}`:''}\n`;
+Object.entries(porT).forEach(([tu,arr])=>{t+=`\n*${tu}*\n`+arr.sort(byName).map(c=>`• ${tc(c.nome)}`).join('\n')+'\n'});
+return (t+`\nPor favor, finalize a chamada no app: ${linkApp()}`).trim()}
+function cobrancaGeral(por){let t=`⚠️ *Chamadas pendentes – ${opDate.toLocaleDateString('pt-BR')}*${turno?' · Turno '+TURNO_N[turno]:''}\n`;
+por.forEach(([g,l])=>{const resp=[...new Set(l.map(c=>c.gestor).filter(Boolean))].map(tc).join(', ');t+=`\n• *${gName(g)}*: ${l.length} sem marcação${resp?` (${resp})`:''}`});
+return t+`\n\nApp: ${linkApp()}`}
 function renderChamada(){
 const gs=visGroups();if(!gs.includes(team))team=gs[0]||null;
-$('teams').innerHTML=gs.map(k=>{const r=resumo((roster||[]).filter(c=>grupo(c)===k&&okTurno(c)));return `<button data-t="${esc(k)}" class="${k===team?'on':''}"><span>${esc(gName(k))}</span><span>${r.P+r.A}/${r.esp}</span></button>`}).join('');
+const pendL=(roster||[]).filter(c=>inScope(c)&&okTurno(c)&&!stOf(c));
+$('pendN').textContent=roster?pendL.length:'';$('todos').hidden=pendOnly;
+document.querySelectorAll('#pmode button').forEach(b=>{const on=(b.dataset.pm==='1')===pendOnly;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+$('teams').innerHTML=gs.map(k=>{const r=resumo((roster||[]).filter(c=>grupo(c)===k&&okTurno(c)));return `<button data-t="${esc(k)}" class="${k===team&&!pendOnly?'on':''}"><span>${esc(gName(k))}</span><span>${r.pend?`<em class="pd">${r.pend} pend.</em> `:''}${r.P+r.A}/${r.esp}</span></button>`}).join('');
 if(roster===null){$('lista').innerHTML='<div class="empty">Carregando equipe…</div>';return}
 const qq=norm(q);
+if(pendOnly){
+ const l=pendL.filter(c=>!qq||norm(c.nome).includes(qq)||String(c.cad).includes(qq));
+ $('setorNome').textContent=l.length?`${l.length} sem marcação`:'';
+ if(!l.length){$('lista').innerHTML=`<div class="empty ok">✅ Tudo marcado${turno?' no turno da '+TURNO_N[turno].toLowerCase():''}! Nenhum pendente.</div>`;return}
+ const by={};l.forEach(c=>(by[grupo(c)]||(by[grupo(c)]=[])).push(c));
+ const por=Object.entries(by).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));
+ const geral=cobrancaGeral(por),encG=encodeURIComponent(geral);
+ $('lista').innerHTML=`<div class="box pcob"><div class="row"><b>Resumo para cobrar todos</b><span class="sp"></span>${waBtns(encG,true)}<button class="btn sm" data-cpg>Copiar</button></div><div class="meta">${por.map(([g,arr])=>`${esc(gName(g))}: <b>${arr.length}</b>`).join(' · ')}</div></div>`+
+ por.map(([g,arr])=>{const tot=(roster||[]).filter(c=>inScope(c)&&okTurno(c)&&grupo(c)===g&&!autoSt(c)).length,resp=[...new Set(arr.map(c=>c.gestor).filter(Boolean))].map(tc).join(', ');
+ const enc=encodeURIComponent(cobranca(g,arr));
+ return `<section class="psec"><div class="phd"><div><h3>${esc(gName(g))} <span class="pd">${arr.length} de ${tot} sem marcação</span></h3>${resp?`<div class="meta">Responsável: ${esc(resp)}</div>`:''}</div><div class="bar" style="margin:0">${waBtns(enc,true)}<button class="btn sm" data-cps="${esc(g)}">Copiar cobrança</button></div></div>
+ ${arr.sort((a,b)=>turnoOf(a).localeCompare(turnoOf(b))||byName(a,b)).map(card).join('')}</section>`}).join('');
+ const cp=(b,txt)=>navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copiado ✔'},()=>{b.textContent='Não copiou'});
+ document.querySelector('[data-cpg]').onclick=e=>cp(e.target,geral);
+ document.querySelectorAll('[data-cps]').forEach(b=>b.onclick=()=>cp(b,cobranca(b.dataset.cps,by[b.dataset.cps])));
+ return}
 const list=roster.filter(c=>inScope(c)&&(qq?true:grupo(c)===team)&&okTurno(c)&&(!qq||norm(c.nome).includes(qq)||String(c.cad).includes(qq)));
 $('setorNome').textContent=qq?'Busca em todos os setores':team?gName(team):'';
 if(!list.length){$('lista').innerHTML=`<div class="empty">${roster.length?(turno?'Ninguém deste setor no turno da '+TURNO_N[turno].toLowerCase()+'.':'Ninguém encontrado.'):'Nenhum colaborador cadastrado. Importe a planilha na aba Equipe.'}</div>`;return}
@@ -672,7 +707,7 @@ let tema=ls.get('tema','');
 const applyTema=()=>{tema?document.documentElement.dataset.theme=tema:delete document.documentElement.dataset.theme;document.querySelectorAll('#tema button').forEach(b=>{b.classList.toggle('on',b.dataset.th===tema);b.setAttribute('aria-pressed',b.dataset.th===tema)})};
 applyTema();
 $('tema').onclick=e=>{const b=e.target.closest('button');if(b){tema=b.dataset.th;ls.set('tema',tema);applyTema()}};
-function renderFil(v){const p=[`👁 ${$('quem').selectedOptions[0]?.text||'Visão geral'}`];if(v!=='equipe'&&v!=='inicio')p.push(turno?'🕐 '+TURNO_N[turno]:'🕐 Todos os turnos');if(vinc&&v!=='equipe')p.push(vinc==='T'?'🤝 Terceiros':'🏢 Próprios');if(v==='chamada'&&team)p.push('👥 '+gName(team));
+function renderFil(v){const p=[`👁 ${$('quem').selectedOptions[0]?.text||'Visão geral'}`];if(v!=='equipe'&&v!=='inicio')p.push(turno?'🕐 '+TURNO_N[turno]:'🕐 Todos os turnos');if(vinc&&v!=='equipe')p.push(vinc==='T'?'🤝 Terceiros':'🏢 Próprios');if(v==='chamada')p.push(pendOnly?'⚠️ Só pendentes':team?'👥 '+gName(team):'');
 $('fil').innerHTML=p.map(t=>`<button type="button">${esc(t)}</button>`).join('')}
 $('fil').onclick=()=>setOpen(true);
 turno=ls.get('turno','');if(!['','M','T','N'].includes(turno))turno='';
@@ -681,11 +716,12 @@ $('nome').value=ls.get('nome','');$('nome').onchange=e=>ls.set('nome',e.target.v
 vinc=ls.get('vinc','');if(!['','P','T'].includes(vinc))vinc='';
 $('vinc').onclick=e=>{const b=e.target.closest('button');if(b){vinc=b.dataset.vi;ls.set('vinc',vinc);render()}};
 $('turnos').onclick=e=>{const b=e.target.closest('button');if(b){turno=b.dataset.tu;ls.set('turno',turno);render()}};
-$('teams').onclick=e=>{const b=e.target.closest('button');if(b){team=b.dataset.t;ls.set('setor',team);q='';$('q').value='';if(!mq.matches)setOpen(false);render()}};
+$('pmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;pendOnly=b.dataset.pm==='1';ls.set('pendOnly',pendOnly?'1':'');render()};
+$('teams').onclick=e=>{const b=e.target.closest('button');if(b){team=b.dataset.t;pendOnly=false;ls.set('pendOnly','');ls.set('setor',team);q='';$('q').value='';if(!mq.matches)setOpen(false);render()}};
 $('lista').onclick=e=>{const b=e.target.closest('button[data-s]');if(b)mark(b.dataset.c,b.dataset.s)};
 $('lista').addEventListener('change',e=>{if(e.target.dataset.o)setObs(e.target.dataset.o,e.target.value.trim())});
 $('q').oninput=e=>{q=e.target.value;renderChamada()};
-$('todos').onclick=async()=>{const l=(roster||[]).filter(c=>inScope(c)&&grupo(c)===team&&okTurno(c)&&!autoSt(c)&&!marks[c.cad]);for(const c of l)await mark(c.cad,'P')};
+$('todos').onclick=async()=>{if(pendOnly){msg('No modo pendentes, marque um por um (ou abra o setor).');return}const l=(roster||[]).filter(c=>inScope(c)&&grupo(c)===team&&okTurno(c)&&!autoSt(c)&&!marks[c.cad]);for(const c of l)await mark(c.cad,'P')};
 $('quem').onchange=e=>{ls.set('quem',e.target.value);relTeam='';ls.set('relTeam','');team=null;render()};
 addEventListener('hashchange',()=>{q='';$('q').value='';editing=null;render()});
 fillQuem();render();
