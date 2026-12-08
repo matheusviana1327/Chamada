@@ -42,6 +42,19 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .abas{display:grid;gap:6px;margin:8px 0}.aba{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 10px;border:1px solid var(--ln);border-radius:10px;font-size:14px}.aba input{width:20px;height:20px}
 .btn.sm{min-height:40px;padding:0 12px;font-size:14px}
 .ps{padding:10px 0;border-bottom:1px solid var(--ln)}.ps:last-child{border:0}
+.lnk{display:block;text-decoration:none;color:inherit}.lnk h2{color:light-dark(var(--g),#9cc4ff)}
+.ehd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:linear-gradient(150deg,var(--g),var(--g2));color:#fff;border-radius:18px;padding:18px}
+.ehd>div:first-child{flex:1;min-width:200px}.ehd h2{font-size:22px}.ehd p{margin:4px 0 0;opacity:.9;font-size:14px}.ehd .ef{font-size:13px;opacity:.75}
+.ekpi{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;text-align:center;min-width:104px}.ekpi b{display:block;font:700 30px/1 "Inter Tight",sans-serif}.ekpi span{font-size:12px;opacity:.85}
+.kp small{font-size:11px;color:var(--mut)}
+.cmp{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.cl{list-style:none;margin:0;padding:0;flex:1;min-width:170px;display:grid;gap:6px}.cl li{display:grid;grid-template-columns:10px minmax(0,1fr) auto 3em;gap:8px;align-items:center;font-size:14px}.cl i{width:10px;height:10px;border-radius:3px}.cl small{color:var(--mut);text-align:right}
+.hb2{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0;font-size:14px}.hb2 .trk{height:16px}.hb2>span{color:var(--ink)}.hb2 .num{color:var(--mut)}.hb2 .num b{color:var(--ink)}.hb2 em{color:var(--bad);font-style:normal;font-weight:600}
+@media(max-width:600px){.hb2{grid-template-columns:minmax(0,1fr) auto}.hb2 .trk{grid-column:1/-1;grid-row:2}}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:1px}.cnt{font-size:14px;color:var(--mut);font-weight:600}
+.al2{display:grid}.ar{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln)}.ar:last-child{border:0}
+.ar b{font-size:15px}.ar span{display:block;font-size:13px;color:var(--mut)}.ar em{font-style:normal;font-size:13px;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:4px 8px;max-width:45%;text-align:right}
+@media print{.top,.side,.scrim,#sum,#fil,.noprint{display:none!important}body.open .app{margin:0!important}body{background:#fff}.box,.kp{break-inside:avoid}.ehd,.kp,.box{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .lbl{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 .sname{font:600 18px/1.2 "Inter Tight",sans-serif;margin:4px 0 0}
 .teams button{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ln);background:transparent;border-radius:10px;padding:0 12px;min-height:44px;font-weight:600;font-size:15px}
@@ -141,7 +154,7 @@ pre.msg{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:light-dar
 <body>
 <aside class="side" id="side" aria-label="Menu">
   <div class="shd"><img id="logo" alt="Dufrio" hidden><span id="logotxt">Refrigeração Dufrio</span><button class="ib" id="fechar" aria-label="Recolher menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
-  <nav class="sec nav"><a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>Início</a><a href="#chamada" data-v="chamada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg>Chamada</a><a href="#relatorio" data-v="relatorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>Relatório</a><a href="#equipe" data-v="equipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M16 4.5a3.5 3.5 0 010 7M18 15c1.6.6 2.6 2.2 3 5"/></svg>Equipe</a></nav>
+  <nav class="sec nav"><a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>Início</a><a href="#chamada" data-v="chamada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg>Chamada</a><a href="#relatorio" data-v="relatorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>Relatório</a><a href="#email" data-v="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Relatório E-mail</a><a href="#equipe" data-v="equipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M16 4.5a3.5 3.5 0 010 7M18 15c1.6.6 2.6 2.2 3 5"/></svg>Equipe</a></nav>
   <div class="sec"><h4><label for="quem">Ver como</label></h4><select id="quem" class="sel"></select><h4 style="margin-top:12px"><label for="nome">Seu nome (fica em "marcado por")</label></h4><input id="nome" class="sel" placeholder="Ex.: Gabriel" autocomplete="name"></div>
   <div class="sec"><h4>Turno</h4><div class="seg" id="turnos" role="group" aria-label="Filtro de turno"><button data-tu="">Todos</button><button data-tu="M">Manhã</button><button data-tu="T">Tarde</button><button data-tu="N">Madrug.</button></div><h4 style="margin-top:12px">Vínculo</h4><div class="seg" id="vinc" role="group" aria-label="Filtro de vínculo"><button data-vi="">Todos</button><button data-vi="P">Próprios</button><button data-vi="T">Terceiros</button></div></div>
   <div class="sec" id="secTeams"><h4>Setor</h4><div class="teams" id="teams"></div></div>
@@ -161,6 +174,7 @@ pre.msg{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:light-dar
   <div id="lista"></div>
 </main>
 <main class="wrap" id="v-relatorio" hidden><div class="pn" id="relatorio"></div></main>
+<main class="wrap" id="v-email" hidden><div class="pn" id="email"></div></main>
 <main class="wrap" id="v-equipe" hidden><div class="pn" id="equipe"></div></main>
 </div>
 
@@ -318,19 +332,51 @@ $('relatorio').innerHTML=`${gs.length>1?`<label class="lbl">Setor do relatório<
 <pre class="msg" id="msg"></pre></div>
 ${gs.length>1?`<div class="box"><h2>Enviar por setor</h2><div class="meta" style="margin-bottom:6px">Cada setor com a sua mensagem, pronta para o grupo dele.</div>${gs.map(g=>{const l=(roster||[]).filter(c=>inScope(c)&&okTurno(c)&&grupo(c)===g);if(!l.length)return '';const qq=ql(l),rr=resumo(l),tx=mensagemL(l,gName(g));
 return `<div class="ps"><div class="row"><b>${esc(gName(g))}</b><span class="sp"></span><span class="meta">${qq.pr}/${qq.t} · ${rr.F} aus. · ${rr.pend} pend.</span></div><div class="bar" style="margin:6px 0 0">${waBtns(encodeURIComponent(tx),true)}<button class="btn sm" data-cp="${esc(g)}">Copiar</button></div></div>`}).join('')}</div>`:''}
-<div class="box"><h2>Ausências do dia (e-mail)</h2><div class="meta">Feche o dia e envie a lista de ausentes, atestados, atrasos, folgas e afastados de todos os setores${scope()==='*'?'':' da sua visão'}.</div>
-<label class="lbl" style="margin-top:10px">Enviar para<input class="sel" id="mailTo" type="email" placeholder="email@dufrio.com.br" value="${esc(ls.get('mailTo',''))}"></label>
-<div class="bar"><a class="btn pri" id="mailBtn">Abrir no e-mail</a><button class="btn" id="cpAus">Copiar</button></div>
-<details><summary class="meta" style="cursor:pointer;min-height:32px">Ver o texto do e-mail</summary><pre class="msg" id="aus"></pre></details></div>`;
+<a class="box lnk" href="#email"><h2>Relatório E-mail →</h2><div class="meta">Painel com todas as ausências e indicadores do dia, pronto para mandar por e-mail.</div></a>`;
 $('msg').textContent=txt;
-const aus=ausencias(),subj=`Ausências do dia – ${opDate.toLocaleDateString('pt-BR')}`;$('aus').textContent=aus;
-const mhref=()=>`mailto:${encodeURIComponent($('mailTo').value.trim())}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(aus)}`;
-$('mailBtn').href=mhref();$('mailTo').oninput=e=>{ls.set('mailTo',e.target.value.trim());$('mailBtn').href=mhref()};
-$('cpAus').onclick=()=>navigator.clipboard.writeText(aus).then(()=>{$('cpAus').textContent='Copiado ✔'},()=>{$('cpAus').textContent='Não copiou'});
 document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const g=b.dataset.cp,l=(roster||[]).filter(c=>inScope(c)&&okTurno(c)&&grupo(c)===g);navigator.clipboard.writeText(mensagemL(l,gName(g))).then(()=>{b.textContent='Copiado ✔'},()=>{b.textContent='Não copiou'})});
 if($('sh'))$('sh').onclick=()=>navigator.share({text:txt}).catch(()=>{});
 $('cp').onclick=()=>navigator.clipboard.writeText(txt).then(()=>{$('cp').textContent='Copiado ✔'},()=>{$('cp').textContent='Não copiou'});
 if($('relT'))$('relT').onchange=e=>{relTeam=e.target.value;ls.set('relTeam',relTeam);renderRelatorio()}}
+
+/* ---------- relatório e-mail ---------- */
+const occTipos=[['F','Ausentes'],['AT','Atestados'],['A','Atrasos'],['FO','Folgas e férias'],['AF','Afastados']];
+function renderEmail(){
+if(roster===null){$('email').innerHTML='<div class="empty">Carregando…</div>';return}
+const all=(roster||[]).filter(c=>inScope(c)&&okTurno(c)),r=resumo(all),q=ql(all);
+const abs=r.esp?Math.round((r.F+r.AT)/r.esp*100):0,feitas=r.tot-r.AF-r.FO-r.pend,base=r.tot-r.AF-r.FO,prog=base?Math.round(feitas/base*100):0;
+const d=opDate.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+const filtros=[$('quem').selectedOptions[0]?.text||'',turno?'Turno '+TURNO_N[turno]:'Todos os turnos',vinc?(vinc==='T'?'Terceiros':'Próprios'):''].filter(Boolean).join(' · ');
+const seg=[...ST.map(x=>({n:x.t,v:r[x.k],c:x.c})),{n:'Afastados',v:r.AF,c:'#9aa5b5'},{n:'Sem marcação',v:r.pend,c:'var(--ln)'}].filter(x=>x.v);
+let off=0;const C=2*Math.PI*52;const ring=seg.map(x=>{const len=C*x.v/r.tot,el=`<circle cx="64" cy="64" r="52" fill="none" stroke="${x.c}" stroke-width="16" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 64 64)"/>`;off+=len;return el}).join('');
+const setores=visGroups().map(g=>{const l=all.filter(c=>grupo(c)===g);if(!l.length)return null;const rr=resumo(l),qq=ql(l);return{g,rr,qq}}).filter(Boolean).sort((a,b)=>a.rr.pct-b.rr.pct);
+const kc=(n,l,c,sub='')=>`<div class="kp"><b style="color:${c}">${n}</b><span>${l}${sub?`<br><small>${sub}</small>`:''}</span></div>`;
+$('email').innerHTML=`
+<section class="ehd"><div><h2>Relatório de ausências</h2><p>${esc(d)}</p><p class="ef">${esc(filtros)}</p></div>
+<div class="ekpi"><b>${r.pct}%</b><span>presença</span></div><div class="ekpi"><b>${abs}%</b><span>absenteísmo</span></div></section>
+<div class="kps">${kc(q.t,'QL total','light-dark(var(--g),#9cc4ff)')}${kc(q.pr,'Presentes','var(--ok)',`de ${r.esp} esperados`)}${kc(r.F,'Ausentes','var(--bad)')}${kc(r.AT,'Atestados','var(--info)')}${kc(r.A,'Atrasos','var(--warn)')}${kc(r.FO,'Folga/Férias','var(--off)')}${kc(r.AF,'Afastados','var(--off)')}${kc(r.pend,'Sem marcação','var(--mut)',`chamada ${prog}% feita`)}</div>
+<div class="g2">
+ <div class="box"><h2>Composição do dia</h2><div class="cmp"><svg viewBox="0 0 128 128" width="150" height="150" aria-hidden="true"><circle cx="64" cy="64" r="52" fill="none" stroke="var(--ln)" stroke-width="16"/>${ring}<text x="64" y="62" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">${r.tot}</text><text x="64" y="80" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">pessoas</text></svg>
+ <ul class="cl">${seg.map(x=>`<li><i style="background:${x.c}"></i><span>${x.n}</span><b>${x.v}</b><small>${Math.round(x.v/r.tot*100)}%</small></li>`).join('')}</ul></div></div>
+ <div class="box"><h2>Por turno</h2>${['M','T','N'].map(t=>{const l=all.filter(c=>turnoOf(c)===t);if(!l.length)return '';const rr=resumo(l),qq=ql(l);return `<div class="tu"><div class="row"><b>${TURNO_N[t]}</b><span class="sp"></span><span class="num"><b>${qq.pr}</b>/${qq.t} · ${rr.F} aus. · ${rr.AT} atest.</span></div>${stack(rr)}</div>`}).join('')}
+ <div class="lg">${ST.map(x=>`<span style="--c:${x.c}">${x.t}</span>`).join('')}</div></div>
+</div>
+<div class="box"><h2>Presença por setor <small class="meta">(do menor para o maior)</small></h2>
+${setores.map(({g,rr,qq})=>`<div class="hb2"><span>${esc(gName(g))}</span><div class="trk">${ST.map(x=>rr[x.k]?`<i style="width:${rr[x.k]/rr.tot*100}%;background:${x.c}"></i>`:'').join('')}</div><span class="num"><b>${rr.pct}%</b> · ${qq.pr}/${qq.t}${rr.F?` · <em>${rr.F} aus.</em>`:''}</span></div>`).join('')}</div>
+${occTipos.map(([k,n])=>{const l=all.filter(c=>stOf(c)===k).sort((a,b)=>grupo(a).localeCompare(grupo(b))||byName(a,b));if(!l.length)return '';const col=k==='AF'?'var(--off)':SM[k].c;
+return `<div class="box"><h2><i class="dot" style="background:${col}"></i>${n} <span class="cnt">${l.length}</span></h2><div class="al2">${l.map(c=>{const o=marks[c.cad]?.obs,ex=k==='AF'?(c.motivo||''):autoSt(c)==='FE'?'Férias'+(c.feriasFim?' até '+brd(c.feriasFim):''):(o||'');
+return `<div class="ar"><div><b>${esc(tc(c.nome))}</b>${c.empresa?` <span class="tag">${esc(c.empresa)}</span>`:''}<span>${esc(gName(grupo(c)))} · ${esc(tc(c.cargo))} · ${TURNO_N[turnoOf(c)]} ${esc(c.jornada||'')}</span></div>${ex?`<em>${esc(ex)}</em>`:''}</div>`}).join('')}</div></div>`}).join('')}
+${r.pend?`<div class="box"><h2><i class="dot" style="background:var(--ln)"></i>Sem marcação <span class="cnt">${r.pend}</span></h2><div class="meta">${setores.filter(x=>x.rr.pend).map(x=>`${esc(gName(x.g))}: ${x.rr.pend}`).join(' · ')}</div></div>`:''}
+<div class="box noprint"><h2>Enviar por e-mail</h2>
+<label class="lbl">Para (separe vários com vírgula)<input class="sel" id="mailTo" type="email" multiple placeholder="email@dufrio.com.br" value="${esc(ls.get('mailTo',''))}"></label>
+<div class="bar"><a class="btn pri" id="mailBtn">Abrir no e-mail</a><button class="btn" id="cpAus">Copiar texto</button><button class="btn" id="pdf">Salvar PDF / imprimir</button></div>
+<div class="meta">Dica: "Salvar PDF" gera este painel como arquivo para anexar no e-mail.</div>
+<details><summary class="meta" style="cursor:pointer;min-height:32px">Ver o texto do e-mail</summary><pre class="msg" id="aus"></pre></details></div>`;
+const aus=ausencias(),subj=`Ausências do dia – ${opDate.toLocaleDateString('pt-BR')}`;$('aus').textContent=aus;
+const mhref=()=>`mailto:${$('mailTo').value.trim().split(/[,;\s]+/).filter(Boolean).map(encodeURIComponent).join(',')}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(aus)}`;
+$('mailBtn').href=mhref();$('mailTo').oninput=e=>{ls.set('mailTo',e.target.value.trim());$('mailBtn').href=mhref()};
+$('cpAus').onclick=()=>navigator.clipboard.writeText(aus).then(()=>{$('cpAus').textContent='Copiado ✔'},()=>{$('cpAus').textContent='Não copiou'});
+$('pdf').onclick=()=>{try{window.print()}catch(e){}}}
 
 /* ---------- início ---------- */
 function renderInicio(){
@@ -462,11 +508,11 @@ try{await ref.set(v)}catch(e){msg('Não salvou: '+e.message)}}
 async function setObs(cad,obs){const cur=marks[cad];if(!cur||cur.obs===obs)return;const v={...cur,obs,por:meuNome(),em:Date.now()};marks[cad]=v;if(db)try{await db.doc(`chamada/${today}_${cad}`).set(v)}catch(e){msg('Erro: '+e.message)}}
 
 /* ---------- navegação ---------- */
-const VIEWS=['inicio','chamada','relatorio','equipe'];
+const VIEWS=['inicio','chamada','relatorio','email','equipe'];
 function view(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'inicio'}
-const TIT={inicio:'Início',chamada:'Chamada',relatorio:'Relatório',equipe:'Equipe'};
-function render(){const v=view();$('titulo').textContent=TIT[v];$('secTeams').hidden=v!=='chamada';renderFil(v);document.querySelectorAll('#turnos button').forEach(b=>{b.classList.toggle('on',b.dataset.tu===turno);b.setAttribute('aria-pressed',b.dataset.tu===turno)});document.querySelectorAll('#vinc button').forEach(b=>{b.classList.toggle('on',b.dataset.vi===vinc);b.setAttribute('aria-pressed',b.dataset.vi===vinc)});VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);$('sum').hidden=v==='inicio'||v==='relatorio';document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));renderSum();
-if(v==='inicio')renderInicio();else if(v==='chamada')renderChamada();else if(v==='relatorio')renderRelatorio();else renderEquipe()}
+const TIT={inicio:'Início',chamada:'Chamada',relatorio:'Relatório',email:'Relatório E-mail',equipe:'Equipe'};
+function render(){const v=view();$('titulo').textContent=TIT[v];$('secTeams').hidden=v!=='chamada';renderFil(v);document.querySelectorAll('#turnos button').forEach(b=>{b.classList.toggle('on',b.dataset.tu===turno);b.setAttribute('aria-pressed',b.dataset.tu===turno)});document.querySelectorAll('#vinc button').forEach(b=>{b.classList.toggle('on',b.dataset.vi===vinc);b.setAttribute('aria-pressed',b.dataset.vi===vinc)});VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);$('sum').hidden=v==='inicio'||v==='relatorio'||v==='email';document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));renderSum();
+if(v==='inicio')renderInicio();else if(v==='chamada')renderChamada();else if(v==='relatorio')renderRelatorio();else if(v==='email')renderEmail();else renderEquipe()}
 
 const mq=matchMedia('(min-width:900px)');
 const setOpen=o=>{document.body.classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o);if(mq.matches)ls.set('side',o?'1':'0')};
