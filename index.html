@@ -552,6 +552,7 @@ const cnt=(f)=>roster.filter(f).length;
 const opt=(v,t,cur)=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${esc(t)}</option>`;
 const dl=(id,arr)=>`<datalist id="${id}">${[...new Set(arr)].filter(Boolean).sort().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
 $('equipe').innerHTML=`<details class="box" ${imp?'open':''}><summary class="sumh"><h2>Atualizar base pela planilha</h2><span class="meta">Importar o QL (.xlsx) — substitui a base</span></summary>${impBox().replace(/^<div class="box">/,'<div>')}</details>
+<details class="box" ${vinc2?'open':''}><summary class="sumh"><h2>Vincular líder e gestor</h2><span class="meta">Cole a tabela do Excel (Supervisor · Líder · Colaborador)</span></summary>${vincBox()}</details>
 <div class="box eqbox">
 <div class="row"><h2 style="margin:0">Equipe <span class="cnt">${l.length===roster.length?roster.length:l.length+' de '+roster.length}</span></h2><span class="sp"></span><button class="btn pri" id="novo">+ Novo colaborador</button></div>
 ${editing==='_new'?form({filial:'8',escala:'SEG a SEX'},true):''}
@@ -595,7 +596,7 @@ $('novo').onclick=()=>{editing='_new';delSure=null;renderEquipe()};
 document.querySelectorAll('.eqf [data-f]').forEach(s=>s.onchange=()=>{eqF[s.dataset.f]=s.value;renderEquipe()});
 $('ckAll').onchange=e=>{l.forEach(c=>e.target.checked?sel.add(c.cad):sel.delete(c.cad));bulkDel=false;renderEquipe()};
 if($('bClr'))$('bClr').onclick=()=>{sel.clear();bulkDel=false;renderEquipe()};
-if($('bApl'))$('bApl').onclick=aplicarMassa;
+if($('bApl'))$('bApl').onclick=aplicarMassa;bindVinc();
 if($('bDel'))$('bDel').onclick=()=>{if(!bulkDel){bulkDel=true;renderEquipe();return}const ids=[...sel];roster=roster.filter(c=>!sel.has(c.cad));sel.clear();bulkDel=false;saveRoster();if(db)ids.forEach(id=>db.doc(`chamada/${today}_${id}`).delete().catch(()=>{}));fillQuem();render()};
 bindImp()}
 function aplicarMassa(){const v=id=>($(id)?.value||'').trim();let emp=v('b_vinc');
@@ -628,6 +629,40 @@ if(f.get('sit')==='af'){c.afastado=true;c.motivo=String(f.get('motivo')||'').tri
 if(f.get('sit')==='fe'){c.ferias=true}
 if(roster.some(x=>x.cad===c.cad&&x.cad!==old)){msg('Já existe alguém com o cadastro '+c.cad);return}
 roster=old?roster.map(x=>x.cad===old?c:x):[...roster,c];editing=null;saveRoster();fillQuem();render()});
+
+/* ---------- vincular líder/gestor colando do Excel ---------- */
+let vinc2=null;
+const PART=new Set(['DE','DA','DO','DOS','DAS','E']);
+const nkey=s=>norm(s).replace(/[^A-Z ]/g,' ').split(/\s+/).filter(w=>w&&!PART.has(w)).join(' ');
+const limpaSup=s=>String(s||'').replace(/\(.*?\)/g,'').replace(/\s+/g,' ').trim().toUpperCase();
+function vincBox(){
+if(!vinc2)return `<div class="meta" style="margin:8px 0">No Excel, selecione as colunas com o cabeçalho (ex.: <b>Supervisor</b>, <b>Líder</b>, <b>Colaborador</b>, <b>Título do Cargo</b>), copie (Ctrl+C) e cole aqui (Ctrl+V). O app acha cada colaborador pelo nome.</div>
+<textarea class="sel ta" id="vtxt" rows="5" placeholder="Supervisor&#9;Líder&#9;Colaborador&#9;Título do Cargo&#10;MATHEUS HENRIQUE VIANA DA SILVA&#9;GABRIEL VIANNA DE SA&#9;ANDERSON ALVES DOS SANTOS&#9;AUXILIAR DE LOGISTICA"></textarea>
+<div class="bar"><button class="btn pri" id="vLer">Conferir</button><span class="meta" id="vMsg"></span></div>`;
+const v=vinc2;
+return `<div class="kps" style="margin:10px 0"><div class="kp"><b>${v.rows.length}</b><span>linhas lidas</span></div><div class="kp"><b style="color:var(--ok)">${v.ok.length}</b><span>encontrados</span></div><div class="kp"><b style="color:var(--warn)">${v.muda}</b><span>vão mudar</span></div><div class="kp"><b style="color:var(--bad)">${v.nf.length}</b><span>não achados</span></div></div>
+<div class="meta">Colunas usadas: colaborador = <b>${esc(v.hd.nome)}</b>${v.hd.lider?` · líder = <b>${esc(v.hd.lider)}</b>`:''}${v.hd.gestor?` · gestor = <b>${esc(v.hd.gestor)}</b>`:''}</div>
+${v.nf.length?`<details style="margin-top:8px"><summary class="meta" style="cursor:pointer">Ver os ${v.nf.length} não achados na base</summary><p class="meta">${v.nf.map(esc).join(' · ')}</p></details>`:''}
+<label class="aba" style="margin-top:10px"><input type="checkbox" id="vGes" ${v.hd.gestor?'checked':'disabled'}><span>Atualizar também o <b>gestor</b> (coluna ${esc(v.hd.gestor||'—')}, sem o texto entre parênteses)</span></label>
+<label class="aba"><input type="checkbox" id="vCfg" checked><span>Adicionar os líderes e gestores novos na <b>Configuração</b></span></label>
+<div class="bar"><button class="btn pri" id="vApl">Aplicar em ${v.ok.length} colaboradores</button><button class="btn" id="vNo">Cancelar</button></div>`}
+function lerVinculo(txt){const linhas=txt.split(/\r?\n/).map(l=>l.split('\t'));let hi=linhas.findIndex(r=>r.some(c=>/COLABORADOR|^NOME$/.test(norm(c))));
+if(hi<0)return 'Não achei o cabeçalho com a coluna "Colaborador". Copie junto a linha do cabeçalho.';
+const h=linhas[hi].map(norm),find=alts=>h.findIndex(x=>alts.some(a=>x===a||x.startsWith(a)));
+const iN=h.findIndex(x=>/COLABORADOR|^NOME$/.test(x)),iL=find(['LIDER','LIDERANCA'])>=0?find(['LIDER','LIDERANCA']):find(['GESTOR']),iG=find(['SUPERVISOR','SUPERVISAO'])>=0?find(['SUPERVISOR','SUPERVISAO']):(find(['LIDER','LIDERANCA'])>=0?find(['GESTOR','GESTORES']):-1);
+if(iL<0&&iG<0)return 'Não achei a coluna de Líder (ou Gestor).';
+const idx=new Map();roster.forEach(c=>{const k=nkey(c.nome);idx.set(k,idx.has(k)?null:c)});
+const rows=[],ok=[],nf=[];let muda=0;
+for(const r of linhas.slice(hi+1)){const nome=String(r[iN]||'').trim();if(!nome)continue;const lider=iL>=0?limpaSup(r[iL]):'',gestor=iG>=0?limpaSup(r[iG]):'';rows.push({nome,lider,gestor});
+const c=idx.get(nkey(nome));if(!c){nf.push(tc(nome));continue}ok.push({cad:c.cad,lider,gestor});if((lider&&c.lider!==lider)||(gestor&&c.gestor!==gestor))muda++}
+return{rows,ok,nf,muda,hd:{nome:linhas[hi][iN],lider:iL>=0?linhas[hi][iL]:'',gestor:iG>=0?linhas[hi][iG]:''}}}
+function bindVinc(){
+if($('vLer'))$('vLer').onclick=()=>{const r=lerVinculo($('vtxt').value);if(typeof r==='string'){$('vMsg').textContent=r;return}if(!r.rows.length){$('vMsg').textContent='Nenhuma linha com colaborador.';return}vinc2=r;renderEquipe()};
+if($('vNo'))$('vNo').onclick=()=>{vinc2=null;renderEquipe()};
+if($('vApl'))$('vApl').onclick=()=>{const ges=$('vGes').checked&&!$('vGes').disabled,addCfg=$('vCfg').checked,m=new Map(vinc2.ok.map(x=>[x.cad,x]));
+roster=roster.map(c=>{const x=m.get(c.cad);if(!x)return c;const o={...c};if(x.lider)o.lider=x.lider;if(ges&&x.gestor)o.gestor=x.gestor;return o});
+if(addCfg){const L=new Set(cfg.liderancas),G=new Set(cfg.gestores);vinc2.ok.forEach(x=>{if(x.lider)L.add(x.lider);if(ges&&x.gestor)G.add(x.gestor)});cfg.liderancas=[...L].sort();cfg.gestores=[...G].sort();saveCfg()}
+const n=vinc2.ok.length;vinc2=null;saveRoster();fillQuem();render();msg(`Líder${ges?' e gestor':''} vinculados em ${n} colaboradores ✔`)}}
 
 /* ---------- configuração (base de validação) ---------- */
 const CFG_UI=[['gestores','Gestores','Quem aparece em "Gestor" e no filtro "Ver como".','gestor',true],['liderancas','Lideranças','Líderes de cada equipe. Viram filtro em "Ver como" e na Equipe.','lider',true],['horarios','Horários','Jornadas no formato 07:00-17:00. O turno é calculado pela entrada.','jornada',false],['escalas','Escalas','Ex.: SEG A SEX, TER A SÁB, 12x36.','escala',false]];
