@@ -82,8 +82,8 @@ body.open .scrim{opacity:1;pointer-events:auto}
 /* equipe em tabela */
 #v-equipe.wrap{max-width:1360px}
 .sumh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;cursor:pointer;list-style:none}.sumh::-webkit-details-marker{display:none}.sumh h2{font-size:16px;margin:0}.sumh::before{content:"▸";color:var(--mut)}details[open]>.sumh::before{content:"▾"}
-.eqf{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 4px}
-@media(max-width:800px){.eqf{grid-template-columns:repeat(2,minmax(0,1fr))}.eqf>label:first-child{grid-column:1/-1}}
+.eqf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+@media(max-width:800px){.eqf{grid-template-columns:repeat(2,minmax(0,1fr))}}.eqf>label:first-child{grid-column:span 1}
 .kf{color:light-dark(var(--g),#9cc4ff);font-weight:600}.kf .sel{border-color:light-dark(#9dbbe6,#2c4a7a);background:light-dark(#eef4fc,#13264a)}.kfl{color:light-dark(var(--g),#9cc4ff)}
 .bulk{border:2px solid var(--g);border-radius:14px;padding:12px;margin:10px 0;background:light-dark(#f3f7fd,#0f1d33)}.bulk .row{gap:10px}
 .bg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}@media(max-width:800px){.bg{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -109,6 +109,11 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .empty.ok{color:var(--ok);font-weight:600}
 .pcob{border-color:var(--bad);margin-bottom:10px}.pcob .row{gap:8px}
 .psec{margin-bottom:14px}.phd{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0 8px;border-bottom:2px solid var(--bad);margin-bottom:8px;position:sticky;top:56px;background:var(--bg);z-index:5}.phd h3{font-size:17px}
+.cfgg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:800px){.cfgg{grid-template-columns:minmax(0,1fr)}}
+.cadd{display:flex;gap:8px;margin:10px 0}.cadd .sel{flex:1}
+.cl2{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto}.cl2 li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln);font-size:14px}.cl2 li>span{flex:1}.cl2 small{color:var(--mut);font-size:12px;white-space:nowrap}
+.x{border:0;background:transparent;width:36px;height:36px;border-radius:8px;font-size:20px;color:var(--mut)}.x:hover{background:light-dark(#fdecea,#3a1a17);color:var(--bad)}
+.frm select{border:1px solid var(--ln);background:var(--card);border-radius:9px;min-height:44px;padding:0 10px;font-size:16px;color:var(--ink)}.frm .kf select{border-color:light-dark(#9dbbe6,#2c4a7a);background:light-dark(#eef4fc,#13264a)}
 .lbl{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 .sname{font:600 18px/1.2 "Inter Tight",sans-serif;margin:4px 0 0}
 .teams button{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ln);background:transparent;border-radius:10px;padding:0 12px;min-height:44px;font-weight:600;font-size:15px}
@@ -208,7 +213,7 @@ pre.msg{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:light-dar
 <body>
 <aside class="side" id="side" aria-label="Menu">
   <div class="shd"><img id="logo" alt="Dufrio" hidden><span id="logotxt">Refrigeração Dufrio</span><button class="ib" id="fechar" aria-label="Recolher menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
-  <nav class="sec nav"><a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>Início</a><a href="#chamada" data-v="chamada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg>Chamada</a><a href="#relatorio" data-v="relatorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>Relatório</a><a href="#email" data-v="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Relatório E-mail</a><a href="#equipe" data-v="equipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M16 4.5a3.5 3.5 0 010 7M18 15c1.6.6 2.6 2.2 3 5"/></svg>Equipe</a></nav>
+  <nav class="sec nav"><a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>Início</a><a href="#chamada" data-v="chamada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg>Chamada</a><a href="#relatorio" data-v="relatorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>Relatório</a><a href="#email" data-v="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Relatório E-mail</a><a href="#equipe" data-v="equipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M16 4.5a3.5 3.5 0 010 7M18 15c1.6.6 2.6 2.2 3 5"/></svg>Equipe</a><a href="#config" data-v="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Configuração</a></nav>
   <div class="sec"><h4><label for="quem">Ver como</label></h4><select id="quem" class="sel"></select><h4 style="margin-top:12px"><label for="nome">Seu nome (fica em "marcado por")</label></h4><input id="nome" class="sel" placeholder="Ex.: Gabriel" autocomplete="name"></div>
   <div class="sec"><h4>Turno</h4><div class="seg" id="turnos" role="group" aria-label="Filtro de turno"><button data-tu="">Todos</button><button data-tu="M">Manhã</button><button data-tu="T">Tarde</button><button data-tu="N">Madrug.</button></div><h4 style="margin-top:12px">Vínculo</h4><div class="seg" id="vinc" role="group" aria-label="Filtro de vínculo"><button data-vi="">Todos</button><button data-vi="P">Próprios</button><button data-vi="T">Terceiros</button></div></div>
   <div class="sec" id="secTeams"><h4>Setor</h4><div class="teams" id="teams"></div></div>
@@ -230,6 +235,7 @@ pre.msg{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:light-dar
 </main>
 <main class="wrap" id="v-relatorio" hidden><div class="pn" id="relatorio"></div></main>
 <main class="wrap" id="v-email" hidden><div class="pn" id="email"></div></main>
+<main class="wrap" id="v-config" hidden><div class="pn" id="config"></div></main>
 <main class="wrap" id="v-equipe" hidden><div class="pn" id="equipe"></div></main>
 </div>
 
@@ -293,13 +299,16 @@ const ws=norm(c.atividade).split(/[\s\/-]+/).filter(w=>w&&!['GESTAO','ADM','DE',
 const hit=ws.length&&outros.find(s=>norm(s).startsWith(ws[0].slice(0,4)));g=hit||(norm(c.setor).startsWith('SUPERV')?'SUPERVISÃO':'LIDERANÇA')}
 grpCache.set(c.cad,g);return g}
 const gName=g=>tc(g);
+let cfg={gestores:[],liderancas:[],escalas:[],horarios:[]};
+const CFGK={gestor:'gestores',lider:'liderancas',escala:'escalas',jornada:'horarios'};
+const optsFor=k=>{const base=cfg[CFGK[k]]||[];return base.length?[...base]:[...new Set((roster||[]).map(c=>c[k]).filter(Boolean))].sort()};
 const scope=()=>$('quem').value||'*';
-const inScope=c=>{const s=scope();return s==='*'||(s.startsWith('G:')&&c.gestor===s.slice(2))||(s.startsWith('S:')&&grupo(c)===s.slice(2))};
+const inScope=c=>{const s=scope();return s==='*'||(s.startsWith('G:')&&c.gestor===s.slice(2))||(s.startsWith('L:')&&c.lider===s.slice(2))||(s.startsWith('S:')&&grupo(c)===s.slice(2))};
 const isAdm=()=>scope()==='*';
 const meuNome=()=>($('nome').value.trim()||'Sem nome');
 const visGroups=()=>[...new Set((roster||[]).filter(inScope).map(grupo))].sort((a,b)=>a.localeCompare(b));
-function fillQuem(){const sel=$('quem'),cur=ls.get('quem','*');const gs=[...new Set((roster||[]).map(c=>c.gestor).filter(Boolean))].sort();const ss=[...new Set((roster||[]).map(grupo))].sort();
-sel.innerHTML=`<option value="*">Visão geral (todos)</option><optgroup label="Gestor">${gs.map(g=>`<option value="G:${esc(g)}">${esc(tc(g))}</option>`).join('')}</optgroup><optgroup label="Setor">${ss.map(s=>`<option value="S:${esc(s)}">${esc(gName(s))}</option>`).join('')}</optgroup>`;
+function fillQuem(){const sel=$('quem'),cur=ls.get('quem','*');const gs=[...new Set([...(cfg.gestores||[]),...(roster||[]).map(c=>c.gestor)].filter(Boolean))].sort();const lds=[...new Set([...(cfg.liderancas||[]),...(roster||[]).map(c=>c.lider)].filter(Boolean))].sort();const ss=[...new Set((roster||[]).map(grupo))].sort();
+sel.innerHTML=`<option value="*">Visão geral (todos)</option><optgroup label="Gestor">${gs.map(g=>`<option value="G:${esc(g)}">${esc(tc(g))}</option>`).join('')}</optgroup>${lds.length?`<optgroup label="Liderança">${lds.map(g=>`<option value="L:${esc(g)}">${esc(tc(g))}</option>`).join('')}</optgroup>`:''}<optgroup label="Setor">${ss.map(s=>`<option value="S:${esc(s)}">${esc(gName(s))}</option>`).join('')}</optgroup>`;
 sel.value=[...sel.options].some(o=>o.value===cur)?cur:'*'}
 
 /* ---------- status ---------- */
@@ -515,22 +524,23 @@ duo(x=>{const occ=x.all.filter(c=>!autoSt(c)&&['F','A','AT'].includes(stOf(c))).
 function stack(r){return `<div class="trk" style="margin:6px 0 12px;height:14px">${ST.map(x=>r[x.k]?`<i style="width:${r[x.k]/r.tot*100}%;background:${x.c}"></i>`:'').join('')}${r.AF?`<i style="width:${r.AF/r.tot*100}%;background:var(--off);opacity:.5"></i>`:''}</div>`}
 
 /* ---------- equipe: edição ---------- */
-const FIELDS=[['nome','Nome','full'],['cad','Cadastro'],['cargo','Função'],['setor','Setor'],['atividade','Atividade'],['gestor','Gestor','full'],['jornada','Horário (ex.: 07:00-17:00)'],['escala','Escala (ex.: SEG a SEX)'],['filial','Filial'],['empresa','Empresa (terceiro)']];
+const FIELDS=[['nome','Nome','full'],['cad','Cadastro'],['cargo','Função'],['setor','Setor'],['atividade','Atividade'],['gestor','Gestor'],['lider','Liderança'],['jornada','Horário'],['escala','Escala'],['filial','Filial'],['empresa','Empresa (terceiro)']];
 function form(c,isNew){const dl=(id,arr)=>`<datalist id="${id}">${[...new Set(arr)].filter(Boolean).sort().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
 const lists={cargo:'dlc',setor:'dls',gestor:'dlg'};
-return `<form class="frm" data-f="${isNew?'':esc(c.cad)}">${FIELDS.map(([k,l,cl])=>`<label class="${cl||''}">${l}<input name="${k}" value="${esc(c[k]||'')}" ${k==='nome'||k==='cad'||k==='setor'?'required':''} ${lists[k]?`list="${lists[k]}"`:''} ${k==='cad'||k==='filial'?'inputmode="numeric"':''}></label>`).join('')}
+const selF=(k,l)=>{const o=optsFor(k),v=c[k]||'';return `<label class="kf">${l}<select name="${k}"><option value="">${k==='lider'?'— sem liderança —':'— escolher —'}</option>${o.map(x=>`<option value="${esc(x)}" ${x===v?'selected':''}>${esc(k==='gestor'||k==='lider'?tc(x):x)}</option>`).join('')}${v&&!o.includes(v)?`<option value="${esc(v)}" selected>${esc(v)} (fora da base)</option>`:''}</select></label>`};
+return `<form class="frm" data-f="${isNew?'':esc(c.cad)}">${FIELDS.map(([k,l,cl])=>CFGK[k]?selF(k,l):`<label class="${cl||''}">${l}<input name="${k}" value="${esc(c[k]||'')}" ${k==='nome'||k==='cad'||k==='setor'?'required':''} ${lists[k]?`list="${lists[k]}"`:''} ${k==='cad'||k==='filial'?'inputmode="numeric"':''}></label>`).join('')}
 ${dl('dlc',(roster||[]).map(funcKey))}${dl('dls',(roster||[]).map(x=>x.setor))}${dl('dlg',(roster||[]).map(x=>x.gestor))}
 <label>Situação<select name="sit"><option value="">Ativo</option><option value="fe" ${c.ferias?'selected':''}>Férias</option><option value="af" ${c.afastado?'selected':''}>Afastado</option></select></label>
 <label>Motivo (afastamento)<input name="motivo" value="${esc(c.motivo||'')}" placeholder="Ex.: INSS"></label>
-<div class="bar full" style="margin:4px 0 0"><button class="btn pri">${isNew?'Adicionar':'Salvar'}</button><button type="button" class="btn" data-x>Cancelar</button>
+${isAdm()?`<div class="full meta">Gestor, liderança, horário e escala vêm da tela <a href="#config">Configuração</a>.</div>`:''}<div class="bar full" style="margin:4px 0 0"><button class="btn pri">${isNew?'Adicionar':'Salvar'}</button><button type="button" class="btn" data-x>Cancelar</button>
 ${isNew?'':`<span class="sp"></span><button type="button" class="btn del ${delSure===c.cad?'sure':''}" data-del="${esc(c.cad)}">${delSure===c.cad?'Confirmar exclusão':'Excluir'}</button>`}</div></form>`}
 
-let eqF={setor:'',turno:'',vinc:'',sit:''},sel=new Set(),bulkDel=false;
+let eqF={setor:'',turno:'',vinc:'',sit:'',gestor:'',lider:''},sel=new Set(),bulkDel=false;
 const hue=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))%360;return h};
 const sitOf=c=>c.afastado?'AF':(c.ferias||emFerias(c))?'FE':'AT';
 const SIT_N={AT:'Ativo',FE:'Férias',AF:'Afastado'};
 function eqList(){const qq=norm(q);return roster.filter(c=>(!qq||norm(c.nome).includes(qq)||String(c.cad).includes(qq)||norm(c.cargo).includes(qq))
-&&(!eqF.setor||grupo(c)===eqF.setor)&&(!eqF.turno||turnoOf(c)===eqF.turno)&&(!eqF.vinc||(eqF.vinc==='P'?!c.empresa:c.empresa===eqF.vinc))&&(!eqF.sit||sitOf(c)===eqF.sit))
+&&(!eqF.setor||grupo(c)===eqF.setor)&&(!eqF.turno||turnoOf(c)===eqF.turno)&&(!eqF.vinc||(eqF.vinc==='P'?!c.empresa:c.empresa===eqF.vinc))&&(!eqF.sit||sitOf(c)===eqF.sit)&&(!eqF.gestor||c.gestor===eqF.gestor)&&(!eqF.lider||(eqF.lider==='_none'?!c.lider:c.lider===eqF.lider)))
 .sort((a,b)=>grupo(a).localeCompare(grupo(b))||turnoOf(a).localeCompare(turnoOf(b))||byName(a,b))}
 function renderEquipe(){
 if(roster===null){$('equipe').innerHTML='<div class="empty">Carregando…</div>';return}
@@ -550,30 +560,33 @@ ${editing==='_new'?form({filial:'8',escala:'SEG a SEX'},true):''}
  <label class="lbl kf">Setor<select class="sel" data-f="setor">${opt('','Todos ('+setores.length+')',eqF.setor)}${setores.map(s=>opt(s,gName(s)+' · '+cnt(c=>grupo(c)===s),eqF.setor)).join('')}</select></label>
  <label class="lbl kf">Turno<select class="sel" data-f="turno">${opt('','Todos',eqF.turno)}${['M','T','N'].map(t=>opt(t,TURNO_N[t]+' · '+cnt(c=>turnoOf(c)===t),eqF.turno)).join('')}</select></label>
  <label class="lbl kf">Vínculo<select class="sel" data-f="vinc">${opt('','Todos',eqF.vinc)}${opt('P','Próprios · '+cnt(c=>!c.empresa),eqF.vinc)}${emps.map(e=>opt(e,e+' · '+cnt(c=>c.empresa===e),eqF.vinc)).join('')}</select></label>
+ <label class="lbl kf">Gestor<select class="sel" data-f="gestor">${opt('','Todos',eqF.gestor)}${[...new Set([...cfg.gestores,...roster.map(c=>c.gestor)].filter(Boolean))].sort().map(g=>opt(g,tc(g)+' · '+cnt(c=>c.gestor===g),eqF.gestor)).join('')}</select></label>
+ <label class="lbl kf">Liderança<select class="sel" data-f="lider">${opt('','Todas',eqF.lider)}${[...new Set([...cfg.liderancas,...roster.map(c=>c.lider)].filter(Boolean))].sort().map(g=>opt(g,tc(g)+' · '+cnt(c=>c.lider===g),eqF.lider)).join('')}${opt('_none','Sem liderança · '+cnt(c=>!c.lider),eqF.lider)}</select></label>
  <label class="lbl">Situação<select class="sel" data-f="sit">${opt('','Todas',eqF.sit)}${Object.entries(SIT_N).map(([k,n])=>opt(k,n+' · '+cnt(c=>sitOf(c)===k),eqF.sit)).join('')}</select></label>
 </div>
 ${sel.size?`<div class="bulk"><div class="row"><b>${sel.size} selecionado(s)</b><span class="meta">Preencha só o que quer mudar e toque em Aplicar.</span><span class="sp"></span><button class="btn sm" id="bClr">Limpar seleção</button></div>
 <div class="bg">
  <label class="lbl kf">Setor<input class="sel" id="b_setor" list="dlS" placeholder="manter"></label>
- <label class="lbl kf">Horário (define o turno)<input class="sel" id="b_jornada" placeholder="manter · ex.: 22:00-06:00"></label>
+<label class="lbl kf">Horário (define o turno)<select class="sel" id="b_jornada"><option value="">manter</option>${optsFor('jornada').map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></label>
  <label class="lbl kf">Vínculo<select class="sel" id="b_vinc"><option value="">manter</option><option value="P">Próprio</option>${emps.map(e=>`<option value="${esc(e)}">${esc(e)}</option>`).join('')}<option value="_novo">Outra empresa…</option></select></label>
- <label class="lbl">Escala<input class="sel" id="b_escala" placeholder="manter"></label>
- <label class="lbl">Gestor<input class="sel" id="b_gestor" list="dlG" placeholder="manter"></label>
+<label class="lbl ">Escala<select class="sel" id="b_escala"><option value="">manter</option>${optsFor('escala').map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></label>
+ <label class="lbl kf">Gestor<select class="sel" id="b_gestor"><option value="">manter</option>${optsFor('gestor').map(x=>`<option value="${esc(x)}">${esc(tc(x))}</option>`).join('')}</select></label>
+ <label class="lbl kf">Liderança<select class="sel" id="b_lider"><option value="">manter</option>${optsFor('lider').map(x=>`<option value="${esc(x)}">${esc(tc(x))}</option>`).join('')}<option value="_none">— sem liderança —</option></select></label>
  <label class="lbl">Função<input class="sel" id="b_cargo" list="dlC" placeholder="manter"></label>
  <label class="lbl">Situação<select class="sel" id="b_sit"><option value="">manter</option><option value="AT">Ativo</option><option value="FE">Férias</option><option value="AF">Afastado</option></select></label>
  <label class="lbl">Motivo (afastado)<input class="sel" id="b_motivo" placeholder="ex.: INSS"></label>
 </div>
 <div class="bar"><button class="btn pri" id="bApl">Aplicar a ${sel.size}</button><span class="sp"></span><button class="btn del ${bulkDel?'sure':''}" id="bDel">${bulkDel?'Confirmar: excluir '+sel.size:'Excluir selecionados'}</button></div></div>`:''}
-${dl('dlS',roster.map(c=>c.setor))}${dl('dlG',roster.map(c=>c.gestor))}${dl('dlC',roster.map(funcKey))}${dl('dlJ',roster.map(c=>c.jornada))}${dl('dlE',roster.map(c=>c.empresa))}
-<div class="meta" style="margin:6px 0">As colunas em destaque (<b class="kfl">Setor · Turno · Vínculo</b>) são as que viram filtro no app. Dá para editar direto na tabela: a mudança é salva ao sair do campo.</div>
-<div class="tw2"><table class="eqt"><thead><tr><th class="ck"><input type="checkbox" id="ckAll" ${allSel?'checked':''} aria-label="Selecionar todos os filtrados"></th><th>Colaborador</th><th class="k">Setor</th><th class="k">Horário · Turno</th><th class="k">Vínculo</th><th>Função</th><th>Escala</th><th>Gestor</th><th>Situação</th><th></th></tr></thead>
+${dl('dlS',roster.map(c=>c.setor))}${dl('dlG',roster.map(c=>c.gestor))}${dl('dlC',roster.map(funcKey))}${dl('dlJ',optsFor('jornada'))}${dl('dlE',roster.map(c=>c.empresa))}
+<div class="meta" style="margin:6px 0">As colunas em destaque (<b class="kfl">Setor · Turno · Vínculo · Gestor · Liderança</b>) são as que viram filtro no app. Dá para editar direto na tabela: a mudança é salva ao sair do campo.</div>
+<div class="tw2"><table class="eqt"><thead><tr><th class="ck"><input type="checkbox" id="ckAll" ${allSel?'checked':''} aria-label="Selecionar todos os filtrados"></th><th>Colaborador</th><th class="k">Setor</th><th class="k">Horário · Turno</th><th class="k">Vínculo</th><th class="k">Gestor · Liderança</th><th>Função</th><th>Escala</th><th>Situação</th><th></th></tr></thead>
 <tbody>${l.map(c=>{const t=turnoOf(c),s=sitOf(c),g=grupo(c);return `<tr class="${sel.has(c.cad)?'on':''}">
 <td class="ck"><input type="checkbox" data-sel="${esc(c.cad)}" ${sel.has(c.cad)?'checked':''} aria-label="Selecionar ${esc(c.nome)}"></td>
 <td><b>${esc(tc(c.nome))}</b><small>${esc(String(c.cad).replace(/^T-/,''))}${c.filial?' · Filial '+esc(c.filial):''}</small></td>
 <td class="k"><span class="chip" style="--h:${hue(g)}">${esc(gName(g))}</span><input class="ie" data-ie="setor" data-c="${esc(c.cad)}" list="dlS" value="${esc(c.setor)}" aria-label="Setor"></td>
 <td class="k"><span class="tb ${t}">${TURNO_N[t]}</span><input class="ie" data-ie="jornada" data-c="${esc(c.cad)}" list="dlJ" value="${esc(c.jornada||'')}" aria-label="Horário"></td>
 <td class="k"><span class="vb ${c.empresa?'t':''}">${c.empresa?esc(c.empresa):'Próprio'}</span><input class="ie" data-ie="empresa" data-c="${esc(c.cad)}" list="dlE" value="${esc(c.empresa||'')}" placeholder="Próprio" aria-label="Empresa (vazio = próprio)"></td>
-<td>${esc(tc(c.cargo))}</td><td>${esc(c.escala||'')}</td><td>${esc(tc(c.gestor||''))}</td>
+<td class="k">${esc(tc(c.gestor||'—'))}<small>${c.lider?'Líder: '+esc(tc(c.lider)):'<span style="color:var(--warn)">sem liderança</span>'}</small></td><td>${esc(tc(c.cargo))}</td><td>${esc(c.escala||'')}</td>
 <td><span class="sb ${s}">${SIT_N[s]}</span>${c.afastado&&c.motivo?`<small>${esc(c.motivo)}</small>`:s==='FE'&&c.feriasFim?`<small>até ${brd(c.feriasFim)}</small>`:''}</td>
 <td><button class="btn sm" data-ed="${esc(c.cad)}">${editing===c.cad?'Fechar':'Editar'}</button></td></tr>
 ${editing===c.cad?`<tr class="edr"><td colspan="10">${form(c,false)}</td></tr>`:''}`}).join('')||`<tr><td colspan="10" class="meta" style="padding:16px">Ninguém com esses filtros.</td></tr>`}</tbody></table></div></div>`;
@@ -587,12 +600,12 @@ if($('bDel'))$('bDel').onclick=()=>{if(!bulkDel){bulkDel=true;renderEquipe();ret
 bindImp()}
 function aplicarMassa(){const v=id=>($(id)?.value||'').trim();let emp=v('b_vinc');
 if(!$('b_vinc'))emp=v('b_vinc_n');
-const ch={};['setor','jornada','escala','gestor','cargo'].forEach(k=>{const x=v('b_'+k);if(x)ch[k]=['setor','gestor','cargo'].includes(k)?x.toUpperCase():x});
+const ch={};let semLid=false;['setor','jornada','escala','gestor','cargo','lider'].forEach(k=>{const x=v('b_'+k);if(k==='lider'&&x==='_none'){semLid=true;return}if(x)ch[k]=['setor','gestor','cargo','lider'].includes(k)?x.toUpperCase():x});
 const sit=v('b_sit'),mot=v('b_motivo');
-if(!Object.keys(ch).length&&!emp&&!sit){msg('Nada para aplicar: preencha algum campo.');return}
+if(!Object.keys(ch).length&&!emp&&!sit&&!semLid){msg('Nada para aplicar: preencha algum campo.');return}
 
 roster=roster.map(c=>{if(!sel.has(c.cad))return c;const o={...c,...ch};
-if(emp==='P')delete o.empresa;else if(emp)o.empresa=emp;
+if(emp==='P')delete o.empresa;else if(emp)o.empresa=emp;if(semLid)delete o.lider;
 if(sit){delete o.afastado;delete o.ferias;o.motivo='';if(sit==='AF'){o.afastado=true;o.motivo=mot}if(sit==='FE')o.ferias=true;if(sit==='AT'){delete o.feriasIni;delete o.feriasFim}}
 return o});
 const n=sel.size;sel.clear();saveRoster();fillQuem();render();msg(`Alteração aplicada em ${n} colaborador(es) ✔`)}
@@ -609,12 +622,28 @@ else if(b.dataset.del){const cad=b.dataset.del;if(delSure!==cad){delSure=cad;ren
 roster=roster.filter(c=>c.cad!==cad);editing=null;delSure=null;saveRoster();if(db)db.doc(`chamada/${today}_${cad}`).delete().catch(()=>{});render()}});
 $('equipe').addEventListener('submit',e=>{if(!e.target.classList.contains('frm'))return;e.preventDefault();const f=new FormData(e.target),old=e.target.dataset.f;
 const prev=old?roster.find(x=>x.cad===old):{};const c={...prev};FIELDS.forEach(([k])=>c[k]=String(f.get(k)||'').trim());
-['cargo','nome','setor','gestor'].forEach(k=>c[k]=c[k].toUpperCase());if(!c.empresa)delete c.empresa;
+['cargo','nome','setor','gestor','lider'].forEach(k=>c[k]=c[k].toUpperCase());if(!c.empresa)delete c.empresa;if(!c.lider)delete c.lider;
 delete c.afastado;delete c.ferias;c.motivo='';
 if(f.get('sit')==='af'){c.afastado=true;c.motivo=String(f.get('motivo')||'').trim()}
 if(f.get('sit')==='fe'){c.ferias=true}
 if(roster.some(x=>x.cad===c.cad&&x.cad!==old)){msg('Já existe alguém com o cadastro '+c.cad);return}
 roster=old?roster.map(x=>x.cad===old?c:x):[...roster,c];editing=null;saveRoster();fillQuem();render()});
+
+/* ---------- configuração (base de validação) ---------- */
+const CFG_UI=[['gestores','Gestores','Quem aparece em "Gestor" e no filtro "Ver como".','gestor',true],['liderancas','Lideranças','Líderes de cada equipe. Viram filtro em "Ver como" e na Equipe.','lider',true],['horarios','Horários','Jornadas no formato 07:00-17:00. O turno é calculado pela entrada.','jornada',false],['escalas','Escalas','Ex.: SEG A SEX, TER A SÁB, 12x36.','escala',false]];
+const cfgNorm=(k,v)=>{v=String(v||'').trim().replace(/\s+/g,' ');if(k==='horarios'){const m=v.match(/^(\d{1,2})[:h]?(\d{2})?\s*(?:-|às|a|as)\s*(\d{1,2})[:h]?(\d{2})?$/i);if(m)v=`${m[1].padStart(2,'0')}:${m[2]||'00'}-${m[3].padStart(2,'0')}:${m[4]||'00'}`}else v=v.toUpperCase();return v};
+async function saveCfg(){if(!db){msg('Sem conexão: configuração não salva.');return}try{await db.doc('cadastro/config').set({...cfg,atualizado:Date.now()});msg('Configuração salva ✔')}catch(e){msg('Não foi possível salvar: '+e.message)}}
+function renderConfig(){
+if(!isAdm()){$('config').innerHTML='<div class="box meta">Para mexer na configuração, escolha "Visão geral (todos)" em "Ver como", no menu.</div>';return}
+$('config').innerHTML=`<div class="meta">Esta é a base de validação: os valores daqui viram as opções de escolha na tela Equipe (criar, editar e edição em massa). Funciona como a lista de validação de dados do Excel.</div>
+<div class="cfgg">${CFG_UI.map(([k,t,d,f,up])=>{const l=cfg[k]||[],uso=v=>(roster||[]).filter(c=>c[f]===v).length,naBase=[...new Set((roster||[]).map(c=>c[f]).filter(Boolean))].filter(v=>!l.includes(v));
+return `<section class="box cfg"><div class="row"><h2 style="margin:0">${t} <span class="cnt">${l.length}</span></h2><span class="sp"></span>${naBase.length?`<button class="btn sm" data-pull="${k}">Puxar da base (${naBase.length})</button>`:''}</div><div class="meta">${d}</div>
+<form class="cadd" data-add="${k}"><input class="sel" name="v" placeholder="${k==='horarios'?'07:00-17:00':k==='escalas'?'SEG A SEX':'Nome completo'}" ${k==='gestores'||k==='liderancas'?'list="dlCfg'+k+'"':''} required><button class="btn pri sm">Adicionar</button></form>
+${k==='liderancas'||k==='gestores'?`<datalist id="dlCfg${k}">${[...new Set((roster||[]).map(c=>c.nome))].sort().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`:''}
+<ul class="cl2">${l.map(v=>`<li><span>${esc(up?tc(v):v)}${k==='horarios'?` <span class="tb ${turnoOf({jornada:v})}">${TURNO_N[turnoOf({jornada:v})]}</span>`:''}</span><small>${uso(v)} pessoa${uso(v)===1?'':'s'}</small><button class="x" data-rm="${k}" data-v="${esc(v)}" aria-label="Remover ${esc(v)}">×</button></li>`).join('')||'<li class="meta">Nenhum item ainda.</li>'}</ul></section>`}).join('')}</div>`;
+document.querySelectorAll('[data-add]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const k=f.dataset.add,v=cfgNorm(k,f.v.value);if(!v)return;if(!(cfg[k]||[]).includes(v)){cfg[k]=[...(cfg[k]||[]),v].sort();saveCfg()}fillQuem();renderConfig();document.querySelector(`[data-add="${k}"] input`).focus()});
+document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const k=b.dataset.rm;cfg[k]=(cfg[k]||[]).filter(x=>x!==b.dataset.v);saveCfg();fillQuem();renderConfig()});
+document.querySelectorAll('[data-pull]').forEach(b=>b.onclick=()=>{const k=b.dataset.pull,f=CFG_UI.find(x=>x[0]===k)[3];cfg[k]=[...new Set([...(cfg[k]||[]),...(roster||[]).map(c=>c[f]).filter(Boolean)])].sort();saveCfg();fillQuem();renderConfig()})}
 
 /* ---------- importação da planilha ---------- */
 function impBox(){
@@ -636,11 +665,11 @@ ${imp.skip?`<p class="meta">${imp.skip} linha(s) sem nome ou cadastro foram igno
 <div class="meta">As marcações de hoje continuam valendo para quem permanecer na base.</div></div>`}
 function bindImp(){
 if($('arq'))$('arq').onchange=e=>{const f=e.target.files[0];if(f)lerPlanilha(f)};
-if($('impOk'))$('impOk').onclick=()=>{if(!imp.rows.length)return;roster=imp.rows;imp=null;grpCache.clear();saveRoster();fillQuem();render()};
+if($('impOk'))$('impOk').onclick=()=>{if(!imp.rows.length)return;const old=new Map(roster.map(c=>[c.cad,c]));roster=imp.rows.map(c=>{const o=old.get(c.cad);return o&&!c.lider&&o.lider?{...c,lider:o.lider}:c});imp=null;grpCache.clear();saveRoster();fillQuem();render()};
 if($('impNo'))$('impNo').onclick=()=>{imp=null;renderEquipe()};
 document.querySelectorAll('[data-sh]').forEach(cb=>cb.onchange=()=>{imp.sheets[+cb.dataset.sh].on=cb.checked;buildImp();renderEquipe()})}
 function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=()=>no(new Error('não consegui carregar o leitor de planilhas (verifique a internet)'));document.head.appendChild(s)})}
-const HMAP={cad:['CADASTRO','MATRICULA'],nome:['COLABORADOR','NOME'],cargo:['TIPO DE CARGO','CARGO','FUNCAO'],atividade:['ATIVIDADE'],setor:['SETOR'],gestor:['GESTORES','GESTOR'],sit:['SITUACAO'],filial:['COD. FILIAL','COD FILIAL','FILIAL'],jornada:['JORNADA','HORARIO'],escala:['ESCALA'],part:['PARTICULARIDADES'],fi:['INICIO FERIAS1','INICIO FERIAS'],ff:['FIM FERIAS1','FIM FERIAS']};
+const HMAP={cad:['CADASTRO','MATRICULA'],nome:['COLABORADOR','NOME'],cargo:['TIPO DE CARGO','CARGO','FUNCAO'],atividade:['ATIVIDADE'],setor:['SETOR'],gestor:['GESTORES','GESTOR'],sit:['SITUACAO'],filial:['COD. FILIAL','COD FILIAL','FILIAL'],jornada:['JORNADA','HORARIO'],escala:['ESCALA'],part:['PARTICULARIDADES'],lider:['LIDERANCA','LIDER','LIDER IMEDIATO','LIDERES'],fi:['INICIO FERIAS1','INICIO FERIAS'],ff:['FIM FERIAS1','FIM FERIAS']};
 function toISO(v){if(v==null||v==='')return '';if(typeof v==='number'){if(v<20000)return '';const d=new Date(Math.round((v-25569)*864e5));return ymd(new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()))}
 if(v instanceof Date)return ymd(v);const m=String(v).match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(!m)return '';const y=m[3].length===2?'20'+m[3]:m[3];return `${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`}
 const isTerc=n=>/CELERE|TERCEIR/.test(norm(n));
@@ -652,8 +681,8 @@ if(!nome){if(id)skip++;continue}
 if(!id)id=norm(nome).replace(/[^A-Z0-9]+/g,'-');
 const cad=terc?'T-'+id:id;
 const sit=String(g('sit')).trim(),part=String(g('part')).trim(),ns=norm(sit+' '+part);
-const c={cad,nome:nome.toUpperCase(),cargo:String(g('cargo')).trim().toUpperCase()||'—',atividade:String(g('atividade')).trim(),setor:String(g('setor')).trim().toUpperCase()||(terc?'TERCEIROS':'SEM SETOR'),gestor:String(g('gestor')).trim().toUpperCase(),filial:String(g('filial')).trim().replace(/\.0$/,''),jornada:String(g('jornada')).trim(),escala:String(g('escala')).trim(),sit};
-if(terc)c.empresa=emp;
+const lid=String(g('lider')).trim().toUpperCase();const c={cad,nome:nome.toUpperCase(),cargo:String(g('cargo')).trim().toUpperCase()||'—',atividade:String(g('atividade')).trim(),setor:String(g('setor')).trim().toUpperCase()||(terc?'TERCEIROS':'SEM SETOR'),gestor:String(g('gestor')).trim().toUpperCase(),filial:String(g('filial')).trim().replace(/\.0$/,''),jornada:String(g('jornada')).trim(),escala:String(g('escala')).trim(),sit};
+if(terc)c.empresa=emp;if(lid)c.lider=lid;
 const fi=toISO(g('fi')),ff=toISO(g('ff'));if(fi&&ff){c.feriasIni=fi;c.feriasFim=ff}
 if(/INSS|AFAST|LICEN/.test(ns)){c.afastado=true;c.motivo=/INSS/.test(ns)?'INSS':tc(sit)}else if(/FERIAS/.test(norm(sit)))c.ferias=true;
 out.push(c)}
@@ -682,11 +711,11 @@ try{await ref.set(v)}catch(e){msg('Não salvou: '+e.message)}}
 async function setObs(cad,obs){const cur=marks[cad];if(!cur||cur.obs===obs)return;const v={...cur,obs,por:meuNome(),em:Date.now()};marks[cad]=v;if(db)try{await db.doc(`chamada/${today}_${cad}`).set(v)}catch(e){msg('Erro: '+e.message)}}
 
 /* ---------- navegação ---------- */
-const VIEWS=['inicio','chamada','relatorio','email','equipe'];
+const VIEWS=['inicio','chamada','relatorio','email','equipe','config'];
 function view(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'inicio'}
-const TIT={inicio:'Início',chamada:'Chamada',relatorio:'Relatório',email:'Relatório E-mail',equipe:'Equipe'};
-function render(){const v=view();$('titulo').textContent=TIT[v];$('secTeams').hidden=v!=='chamada';renderFil(v);document.querySelectorAll('#turnos button').forEach(b=>{b.classList.toggle('on',b.dataset.tu===turno);b.setAttribute('aria-pressed',b.dataset.tu===turno)});document.querySelectorAll('#vinc button').forEach(b=>{b.classList.toggle('on',b.dataset.vi===vinc);b.setAttribute('aria-pressed',b.dataset.vi===vinc)});VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);$('sum').hidden=v==='inicio'||v==='relatorio'||v==='email'||v==='equipe';document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));renderSum();
-if(v==='inicio')renderInicio();else if(v==='chamada')renderChamada();else if(v==='relatorio')renderRelatorio();else if(v==='email')renderEmail();else renderEquipe()}
+const TIT={inicio:'Início',chamada:'Chamada',relatorio:'Relatório',email:'Relatório E-mail',equipe:'Equipe',config:'Configuração'};
+function render(){const v=view();$('titulo').textContent=TIT[v];$('secTeams').hidden=v!=='chamada';renderFil(v);document.querySelectorAll('#turnos button').forEach(b=>{b.classList.toggle('on',b.dataset.tu===turno);b.setAttribute('aria-pressed',b.dataset.tu===turno)});document.querySelectorAll('#vinc button').forEach(b=>{b.classList.toggle('on',b.dataset.vi===vinc);b.setAttribute('aria-pressed',b.dataset.vi===vinc)});VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);$('sum').hidden=v!=='chamada';document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));renderSum();
+if(v==='inicio')renderInicio();else if(v==='chamada')renderChamada();else if(v==='relatorio')renderRelatorio();else if(v==='email')renderEmail();else if(v==='config')renderConfig();else renderEquipe()}
 
 const mq=matchMedia('(min-width:900px)');
 const setOpen=o=>{document.body.classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o);if(mq.matches)ls.set('side',o?'1':'0')};
@@ -699,7 +728,7 @@ let tema=ls.get('tema','');
 const applyTema=()=>{tema?document.documentElement.dataset.theme=tema:delete document.documentElement.dataset.theme;document.querySelectorAll('#tema button').forEach(b=>{b.classList.toggle('on',b.dataset.th===tema);b.setAttribute('aria-pressed',b.dataset.th===tema)})};
 applyTema();
 $('tema').onclick=e=>{const b=e.target.closest('button');if(b){tema=b.dataset.th;ls.set('tema',tema);applyTema()}};
-function renderFil(v){const p=[`👁 ${$('quem').selectedOptions[0]?.text||'Visão geral'}`];if(v!=='equipe'&&v!=='inicio')p.push(turno?'🕐 '+TURNO_N[turno]:'🕐 Todos os turnos');if(vinc&&v!=='equipe')p.push(vinc==='T'?'🤝 Terceiros':'🏢 Próprios');if(v==='chamada')p.push(pendOnly?'⚠️ Só pendentes':team?'👥 '+gName(team):'');
+function renderFil(v){const p=[`👁 ${$('quem').selectedOptions[0]?.text||'Visão geral'}`];if(v!=='equipe'&&v!=='inicio'&&v!=='config')p.push(turno?'🕐 '+TURNO_N[turno]:'🕐 Todos os turnos');if(vinc&&v!=='equipe')p.push(vinc==='T'?'🤝 Terceiros':'🏢 Próprios');if(v==='chamada')p.push(pendOnly?'⚠️ Só pendentes':team?'👥 '+gName(team):'');
 $('fil').innerHTML=p.map(t=>`<button type="button">${esc(t)}</button>`).join('')}
 $('fil').onclick=()=>setOpen(true);
 turno=ls.get('turno','');if(!['','M','T','N'].includes(turno))turno='';
@@ -722,6 +751,7 @@ const timer=setTimeout(()=>{if(roster===null)msg('A base está demorando para re
 try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore()}catch(e){clearTimeout(timer);msg('Erro ao conectar: '+e.message)}
 if(db){
 db.doc('cadastro/lista').onSnapshot(s=>{if(s.exists){roster=(s.data().colaboradores||[]).map(fix);clearTimeout(timer)}else if(!s.metadata.fromCache){clearTimeout(timer);roster=SEED.map(fix);saveRoster()}grpCache.clear();fillQuem();render()},e=>msg('Erro: '+e.message));
+db.doc('cadastro/config').onSnapshot(s=>{if(s.exists){const d=s.data();cfg={gestores:d.gestores||[],liderancas:d.liderancas||[],escalas:d.escalas||[],horarios:d.horarios||[]}}fillQuem();if(view()==='config'||view()==='equipe')render()},()=>{});
 db.collection('chamada').where('data','==',today).onSnapshot(qs=>{const n={};qs.docs.forEach(d=>{const v=d.data();n[v.cad]=v});marks=n;
 msg('Atualizado em tempo real · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));render()},e=>msg('Erro ao ler chamada: '+e.message));
 /* apaga chamadas de dias anteriores (não guarda histórico) */
