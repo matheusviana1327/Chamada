@@ -110,7 +110,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .pcob{border-color:var(--bad);margin-bottom:10px}.pcob .row{gap:8px}
 .psec{margin-bottom:14px}.phd{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0 8px;border-bottom:2px solid var(--bad);margin-bottom:8px;position:sticky;top:56px;background:var(--bg);z-index:5}.phd h3{font-size:17px}
 .cfgg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:800px){.cfgg{grid-template-columns:minmax(0,1fr)}}
-.cadd{display:flex;gap:8px;margin:10px 0}.cadd .sel{flex:1}
+.cadd{display:grid;gap:8px;margin:10px 0}.cadd .ta{min-height:84px;padding:10px 12px;font:15px/1.4 Inter,sans-serif;resize:vertical;width:100%}.cadb{display:flex;gap:10px;align-items:center}
 .cl2{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto}.cl2 li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln);font-size:14px}.cl2 li>span{flex:1}.cl2 small{color:var(--mut);font-size:12px;white-space:nowrap}
 .x{border:0;background:transparent;width:36px;height:36px;border-radius:8px;font-size:20px;color:var(--mut)}.x:hover{background:light-dark(#fdecea,#3a1a17);color:var(--bad)}
 .frm select{border:1px solid var(--ln);background:var(--card);border-radius:9px;min-height:44px;padding:0 10px;font-size:16px;color:var(--ink)}.frm .kf select{border-color:light-dark(#9dbbe6,#2c4a7a);background:light-dark(#eef4fc,#13264a)}
@@ -638,10 +638,15 @@ if(!isAdm()){$('config').innerHTML='<div class="box meta">Para mexer na configur
 $('config').innerHTML=`<div class="meta">Esta é a base de validação: os valores daqui viram as opções de escolha na tela Equipe (criar, editar e edição em massa). Funciona como a lista de validação de dados do Excel.</div>
 <div class="cfgg">${CFG_UI.map(([k,t,d,f,up])=>{const l=cfg[k]||[],uso=v=>(roster||[]).filter(c=>c[f]===v).length,naBase=[...new Set((roster||[]).map(c=>c[f]).filter(Boolean))].filter(v=>!l.includes(v));
 return `<section class="box cfg"><div class="row"><h2 style="margin:0">${t} <span class="cnt">${l.length}</span></h2><span class="sp"></span>${naBase.length?`<button class="btn sm" data-pull="${k}">Puxar da base (${naBase.length})</button>`:''}</div><div class="meta">${d}</div>
-<form class="cadd" data-add="${k}"><input class="sel" name="v" placeholder="${k==='horarios'?'07:00-17:00':k==='escalas'?'SEG A SEX':'Nome completo'}" ${k==='gestores'||k==='liderancas'?'list="dlCfg'+k+'"':''} required><button class="btn pri sm">Adicionar</button></form>
+<form class="cadd" data-add="${k}"><textarea class="sel ta" name="v" rows="3" placeholder="Um por linha. Pode colar uma lista inteira:
+${k==='horarios'?'07:00-17:00\n11:50-21:50\n22:00-06:00':k==='escalas'?'SEG A SEX\nTER A SÁB':'NOME COMPLETO 1\nNOME COMPLETO 2'}" required></textarea><div class="cadb"><button class="btn pri sm">Adicionar</button><span class="meta" data-res="${k}"></span></div></form>
 ${k==='liderancas'||k==='gestores'?`<datalist id="dlCfg${k}">${[...new Set((roster||[]).map(c=>c.nome))].sort().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`:''}
 <ul class="cl2">${l.map(v=>`<li><span>${esc(up?tc(v):v)}${k==='horarios'?` <span class="tb ${turnoOf({jornada:v})}">${TURNO_N[turnoOf({jornada:v})]}</span>`:''}</span><small>${uso(v)} pessoa${uso(v)===1?'':'s'}</small><button class="x" data-rm="${k}" data-v="${esc(v)}" aria-label="Remover ${esc(v)}">×</button></li>`).join('')||'<li class="meta">Nenhum item ainda.</li>'}</ul></section>`}).join('')}</div>`;
-document.querySelectorAll('[data-add]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const k=f.dataset.add,v=cfgNorm(k,f.v.value);if(!v)return;if(!(cfg[k]||[]).includes(v)){cfg[k]=[...(cfg[k]||[]),v].sort();saveCfg()}fillQuem();renderConfig();document.querySelector(`[data-add="${k}"] input`).focus()});
+document.querySelectorAll('[data-add]').forEach(f=>{f.onsubmit=e=>{e.preventDefault();const k=f.dataset.add,cur=new Set(cfg[k]||[]);
+const vals=[...new Set(f.v.value.split(/\r?\n|;|\t/).map(x=>cfgNorm(k,x)).filter(Boolean))],novos=vals.filter(x=>!cur.has(x));
+if(novos.length){cfg[k]=[...cur,...novos].sort();saveCfg()}fillQuem();renderConfig();
+const r=document.querySelector(`[data-res="${k}"]`);r.textContent=`${novos.length} adicionado(s)${vals.length-novos.length?` · ${vals.length-novos.length} já existia(m)`:''}`;document.querySelector(`[data-add="${k}"] textarea`).focus()};
+f.v.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();f.requestSubmit()}}});
 document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const k=b.dataset.rm;cfg[k]=(cfg[k]||[]).filter(x=>x!==b.dataset.v);saveCfg();fillQuem();renderConfig()});
 document.querySelectorAll('[data-pull]').forEach(b=>b.onclick=()=>{const k=b.dataset.pull,f=CFG_UI.find(x=>x[0]===k)[3];cfg[k]=[...new Set([...(cfg[k]||[]),...(roster||[]).map(c=>c[f]).filter(Boolean)])].sort();saveCfg();fillQuem();renderConfig()})}
 
