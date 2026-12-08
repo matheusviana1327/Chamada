@@ -55,6 +55,30 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .al2{display:grid}.ar{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln)}.ar:last-child{border:0}
 .ar b{font-size:15px}.ar span{display:block;font-size:13px;color:var(--mut)}.ar em{font-style:normal;font-size:13px;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:4px 8px;max-width:45%;text-align:right}
 @media print{.top,.side,.scrim,#sum,#fil,.noprint{display:none!important}body.open .app{margin:0!important}body{background:#fff}.box,.kp{break-inside:avoid}.ehd,.kp,.box{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* painel e-mail (cores fixas claras para copiar como imagem) */
+.etools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.blk{display:grid;gap:8px}.bh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bh h2{font-size:18px}
+.hs{overflow-x:auto;padding-bottom:4px}
+.dash{width:100%;min-width:1080px;background:#fff;color:#0f1e33;border:1px solid #e3e9f2;border-radius:16px;overflow:hidden;font-family:Inter,Arial,sans-serif;color-scheme:light}
+.dhd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;background:linear-gradient(150deg,#0b4ea2,#1b6fd1);color:#fff;padding:18px 22px}
+.dhd h3{font:700 26px/1.1 "Inter Tight",Arial,sans-serif;margin:0}.dhd p{margin:4px 0 0;opacity:.9}.dhd p::first-letter{text-transform:uppercase}.dfl{text-align:right;font-size:13px;opacity:.95}.dfl span{opacity:.75;font-size:12px}
+.dg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;padding:14px;background:#f4f7fb}
+.dc{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:12px 14px}.dc h4{margin:0 0 8px;font:600 14px Inter,Arial,sans-serif}.dc h4 span{font-weight:400;color:#62718a;font-size:12px}
+.dbig{grid-column:span 2;display:grid;gap:8px}.db{border-radius:10px;padding:8px 12px;background:#eef4fc}.db b{display:block;font:700 26px/1 "Inter Tight",Arial,sans-serif;color:#0b4ea2}.db span{font-size:13px;font-weight:600}.db small{display:block;font-size:11px;color:#62718a}.db.red{background:#fdecea}.db.red b{color:#e2483a}
+.dks{grid-column:span 4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-content:start}.dk{border:1px solid #e3e9f2;border-radius:10px;padding:8px}.dk b{display:block;font:700 24px/1.1 "Inter Tight",Arial,sans-serif}.dk span{font-size:11px;color:#62718a}
+.dg>.dc:nth-child(3){grid-column:span 3}.dg>.dc:nth-child(4){grid-column:span 3}
+#v-email.wrap{max-width:1240px}
+.dcmp{grid-template-columns:128px minmax(0,1fr);align-items:center}
+.dcmp{display:grid;justify-items:center;gap:6px}.dcmp ul{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:3px;font-size:12px}.dcmp li{display:flex;align-items:center;gap:6px}.dcmp li b{margin-left:auto}.dcmp i,.dlg i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.dtu{margin-bottom:10px}.dtu>.dtl{display:flex;align-items:baseline;gap:8px;font-size:13px}.dtu span{color:#62718a;flex:1}.dtu strong{font:700 18px "Inter Tight",Arial,sans-serif}.dtu em,.dsr em{color:#e2483a;font-style:normal;font-weight:600}
+.dtrk{height:12px;border-radius:6px;background:#e3e9f2;display:flex;overflow:hidden;margin-top:4px}.dtrk i{display:block;height:100%}
+.dset{grid-column:span 12}.dsg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px}.dsr{display:grid;grid-template-columns:150px minmax(0,1fr) 44px 92px;gap:8px;align-items:center;font-size:13px}.dsr .dtrk{margin:0}.dsr b{text-align:right}.dsr small{color:#62718a;white-space:nowrap}
+.dlg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#62718a;margin-top:10px}.dlg span{display:flex;align-items:center;gap:5px}
+.tcap{background:#fff;color:#0f1e33;border:1px solid #e3e9f2;border-radius:14px;padding:12px;min-width:1080px;color-scheme:light}.tct{font:600 15px Inter,Arial,sans-serif;margin-bottom:8px}.tct span{font-weight:400;font-size:12px;color:#62718a;margin-left:8px}
+.et{width:100%;border-collapse:collapse;font-size:13px}.et th{background:#0b4ea2;color:#fff;text-align:left;padding:8px 10px;font-weight:600;white-space:nowrap}.et td{padding:7px 10px;border-bottom:1px solid #e3e9f2;vertical-align:top}.et tr:nth-child(even) td{background:#f7f9fc}.et td.n{color:#62718a;width:30px}
+#tabF .et th{background:#4b5a70}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:600;font-size:12px;color:#fff;background:var(--c);white-space:nowrap}
+@media print{.hs{overflow:visible}.dash,.tcap{width:auto;min-width:0}.blk{break-inside:avoid}}
 .lbl{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 .sname{font:600 18px/1.2 "Inter Tight",sans-serif;margin:4px 0 0}
 .teams button{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ln);background:transparent;border-radius:10px;padding:0 12px;min-height:44px;font-weight:600;font-size:15px}
@@ -339,44 +363,82 @@ if($('sh'))$('sh').onclick=()=>navigator.share({text:txt}).catch(()=>{});
 $('cp').onclick=()=>navigator.clipboard.writeText(txt).then(()=>{$('cp').textContent='Copiado ✔'},()=>{$('cp').textContent='Não copiou'});
 if($('relT'))$('relT').onchange=e=>{relTeam=e.target.value;ls.set('relTeam',relTeam);renderRelatorio()}}
 
-/* ---------- relatório e-mail ---------- */
-const occTipos=[['F','Ausentes'],['AT','Atestados'],['A','Atrasos'],['FO','Folgas e férias'],['AF','Afastados']];
+/* ---------- relatório e-mail (painel para PC) ---------- */
+const FIX={ok:'#11865a',bad:'#e2483a',warn:'#c27a00',info:'#2563c9',off:'#7a8580',af:'#9aa5b5',ln:'#e3e9f2'};
+const STC={P:FIX.ok,F:FIX.bad,A:FIX.warn,AT:FIX.info,FO:FIX.off};
+const hojeBR=()=>opDate.toLocaleDateString('pt-BR');
+function fixos(all){return all.filter(c=>autoSt(c)).sort((a,b)=>(c=>c.afastado?0:1)(a)-(c=>c.afastado?0:1)(b)||grupo(a).localeCompare(grupo(b))||byName(a,b))}
+function ocorr(all){const o={F:0,AT:1,A:2,FO:3};return all.filter(c=>!autoSt(c)&&['F','AT','A','FO'].includes(stOf(c))).sort((a,b)=>o[stOf(a)]-o[stOf(b)]||grupo(a).localeCompare(grupo(b))||byName(a,b))}
+const fixoTipo=c=>c.afastado?(c.motivo||'Afastado'):'Férias';
+const fixoPer=c=>c.afastado?'':(c.feriasIni&&c.feriasFim?`${brd(c.feriasIni)} a ${brd(c.feriasFim)}`:'');
+function tabAus(all){return{head:['Nome','Cadastro','Setor','Função','Turno','Ocorrência','Motivo / observação','Marcado por'],
+rows:ocorr(all).map(c=>{const m=marks[c.cad]||{};return[tc(c.nome)+(c.empresa?' ('+c.empresa+')':''),String(c.cad).replace(/^T-/,''),gName(grupo(c)),tc(c.cargo),`${TURNO_N[turnoOf(c)]} ${c.jornada||''}`.trim(),SM[stOf(c)].t,m.obs||'',m.por?`${m.por} ${new Date(m.em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`:'']}),
+st:ocorr(all).map(stOf)}}
+function tabFix(all){return{head:['Nome','Cadastro','Setor','Função','Turno','Situação','Período / retorno','Observação'],
+rows:fixos(all).map(c=>[tc(c.nome)+(c.empresa?' ('+c.empresa+')':''),String(c.cad).replace(/^T-/,''),gName(grupo(c)),tc(c.cargo),`${TURNO_N[turnoOf(c)]} ${c.jornada||''}`.trim(),fixoTipo(c),fixoPer(c),c.sit&&norm(c.sit)!=='TRABALHANDO'?tc(c.sit):'']),
+st:fixos(all).map(c=>c.afastado?'AF':'FO')}}
+const thtml=(t,titulo,cor)=>`<table style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:13px;min-width:600px"><caption style="text-align:left;font-weight:bold;font-size:15px;padding:6px 0;color:#0f1e33">${esc(titulo)}</caption><thead><tr>${t.head.map(h=>`<th style="background:${cor};color:#fff;text-align:left;padding:7px 10px;border:1px solid ${cor}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r,i)=>`<tr style="background:${i%2?'#f4f7fb':'#ffffff'}">${r.map((v,j)=>`<td style="padding:6px 10px;border:1px solid #dde5ef;color:${j===5?(STC[t.st[i]]||FIX.af):'#0f1e33'};${j===5?'font-weight:bold;':''}">${esc(v)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${t.head.length}" style="padding:8px 10px;border:1px solid #dde5ef;color:#62718a">Nenhum registro.</td></tr>`}</tbody></table>`;
+const ttsv=t=>[t.head,...t.rows].map(r=>r.map(v=>String(v).replace(/\t|\n/g,' ')).join('\t')).join('\n');
+function onTable(t,el){return `<div class="tw"><table class="et"><thead><tr><th>#</th>${t.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r,i)=>`<tr><td class="n">${i+1}</td>${r.map((v,j)=>j===5?`<td><span class="pill" style="--c:${STC[t.st[i]]||FIX.af}">${esc(v)}</span></td>`:`<td>${esc(v)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${t.head.length+1}" class="meta" style="padding:14px">Nenhum registro hoje.</td></tr>`}</tbody></table></div>`}
+function loadH2C(){return window.html2canvas?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=ok;s.onerror=()=>no(new Error('sem internet para gerar a imagem'));document.head.appendChild(s)})}
+async function snap(id){await loadH2C();const el=$(id);const cv=await html2canvas(el,{backgroundColor:'#ffffff',scale:2,useCORS:true,windowWidth:Math.max(el.scrollWidth,1200)});return await new Promise(r=>cv.toBlob(r,'image/png'))}
+function baixar(blob,nome){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+async function copiarImg(id,btn,nome){const t=btn.textContent;btn.textContent='Gerando…';
+try{if(navigator.clipboard&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'image/png':snap(id)})]);btn.textContent='Imagem copiada ✔'}else{baixar(await snap(id),nome);btn.textContent='Imagem baixada ✔'}}
+catch(e){try{baixar(await snap(id),nome);btn.textContent='Imagem baixada ✔'}catch(e2){btn.textContent='Não deu: '+e2.message}}
+setTimeout(()=>btn.textContent=t,2500)}
+async function copiarTab(t,titulo,cor,btn){const html=thtml(t,titulo,cor),txt=ttsv(t),o=btn.textContent;
+try{if(window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})])}else await navigator.clipboard.writeText(txt);btn.textContent='Tabela copiada ✔'}
+catch(e){try{await navigator.clipboard.writeText(txt);btn.textContent='Copiada (texto) ✔'}catch(e2){btn.textContent='Não copiou'}}
+setTimeout(()=>btn.textContent=o,2500)}
+
 function renderEmail(){
 if(roster===null){$('email').innerHTML='<div class="empty">Carregando…</div>';return}
 const all=(roster||[]).filter(c=>inScope(c)&&okTurno(c)),r=resumo(all),q=ql(all);
-const abs=r.esp?Math.round((r.F+r.AT)/r.esp*100):0,feitas=r.tot-r.AF-r.FO-r.pend,base=r.tot-r.AF-r.FO,prog=base?Math.round(feitas/base*100):0;
+const abs=r.esp?Math.round((r.F+r.AT)/r.esp*100):0,base=r.tot-r.AF-r.FO,prog=base?Math.round((base-r.pend)/base*100):0;
 const d=opDate.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
 const filtros=[$('quem').selectedOptions[0]?.text||'',turno?'Turno '+TURNO_N[turno]:'Todos os turnos',vinc?(vinc==='T'?'Terceiros':'Próprios'):''].filter(Boolean).join(' · ');
-const seg=[...ST.map(x=>({n:x.t,v:r[x.k],c:x.c})),{n:'Afastados',v:r.AF,c:'#9aa5b5'},{n:'Sem marcação',v:r.pend,c:'var(--ln)'}].filter(x=>x.v);
-let off=0;const C=2*Math.PI*52;const ring=seg.map(x=>{const len=C*x.v/r.tot,el=`<circle cx="64" cy="64" r="52" fill="none" stroke="${x.c}" stroke-width="16" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 64 64)"/>`;off+=len;return el}).join('');
-const setores=visGroups().map(g=>{const l=all.filter(c=>grupo(c)===g);if(!l.length)return null;const rr=resumo(l),qq=ql(l);return{g,rr,qq}}).filter(Boolean).sort((a,b)=>a.rr.pct-b.rr.pct);
-const kc=(n,l,c,sub='')=>`<div class="kp"><b style="color:${c}">${n}</b><span>${l}${sub?`<br><small>${sub}</small>`:''}</span></div>`;
+const seg=[{n:'Presentes',v:r.P,c:FIX.ok},{n:'Atrasos',v:r.A,c:FIX.warn},{n:'Ausentes',v:r.F,c:FIX.bad},{n:'Atestados',v:r.AT,c:FIX.info},{n:'Folga/Férias',v:r.FO,c:FIX.off},{n:'Afastados',v:r.AF,c:FIX.af},{n:'Sem marcação',v:r.pend,c:FIX.ln}].filter(x=>x.v);
+let off=0;const C=2*Math.PI*52;const ring=seg.map(x=>{const len=C*x.v/(r.tot||1),el=`<circle cx="64" cy="64" r="52" fill="none" stroke="${x.c}" stroke-width="18" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 64 64)"/>`;off+=len;return el}).join('');
+const setores=visGroups().map(g=>{const l=all.filter(c=>grupo(c)===g);if(!l.length)return null;return{g,rr:resumo(l),qq:ql(l)}}).filter(Boolean).sort((a,b)=>a.rr.pct-b.rr.pct||a.g.localeCompare(b.g));
+const bar=rr=>`<div class="dtrk">${[['P',FIX.ok],['A',FIX.warn],['F',FIX.bad],['AT',FIX.info],['FO',FIX.off],['AF',FIX.af]].map(([k,c])=>rr[k]?`<i style="width:${rr[k]/rr.tot*100}%;background:${c}"></i>`:'').join('')}</div>`;
+const kc=(n,l,c,sub='')=>`<div class="dk"><b style="color:${c}">${n}</b><span>${l}</span>${sub?`<small>${sub}</small>`:''}</div>`;
+const tA=tabAus(all),tF=tabFix(all);
 $('email').innerHTML=`
-<section class="ehd"><div><h2>Relatório de ausências</h2><p>${esc(d)}</p><p class="ef">${esc(filtros)}</p></div>
-<div class="ekpi"><b>${r.pct}%</b><span>presença</span></div><div class="ekpi"><b>${abs}%</b><span>absenteísmo</span></div></section>
-<div class="kps">${kc(q.t,'QL total','light-dark(var(--g),#9cc4ff)')}${kc(q.pr,'Presentes','var(--ok)',`de ${r.esp} esperados`)}${kc(r.F,'Ausentes','var(--bad)')}${kc(r.AT,'Atestados','var(--info)')}${kc(r.A,'Atrasos','var(--warn)')}${kc(r.FO,'Folga/Férias','var(--off)')}${kc(r.AF,'Afastados','var(--off)')}${kc(r.pend,'Sem marcação','var(--mut)',`chamada ${prog}% feita`)}</div>
-<div class="g2">
- <div class="box"><h2>Composição do dia</h2><div class="cmp"><svg viewBox="0 0 128 128" width="150" height="150" aria-hidden="true"><circle cx="64" cy="64" r="52" fill="none" stroke="var(--ln)" stroke-width="16"/>${ring}<text x="64" y="62" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">${r.tot}</text><text x="64" y="80" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">pessoas</text></svg>
- <ul class="cl">${seg.map(x=>`<li><i style="background:${x.c}"></i><span>${x.n}</span><b>${x.v}</b><small>${Math.round(x.v/r.tot*100)}%</small></li>`).join('')}</ul></div></div>
- <div class="box"><h2>Por turno</h2>${['M','T','N'].map(t=>{const l=all.filter(c=>turnoOf(c)===t);if(!l.length)return '';const rr=resumo(l),qq=ql(l);return `<div class="tu"><div class="row"><b>${TURNO_N[t]}</b><span class="sp"></span><span class="num"><b>${qq.pr}</b>/${qq.t} · ${rr.F} aus. · ${rr.AT} atest.</span></div>${stack(rr)}</div>`}).join('')}
- <div class="lg">${ST.map(x=>`<span style="--c:${x.c}">${x.t}</span>`).join('')}</div></div>
-</div>
-<div class="box"><h2>Presença por setor <small class="meta">(do menor para o maior)</small></h2>
-${setores.map(({g,rr,qq})=>`<div class="hb2"><span>${esc(gName(g))}</span><div class="trk">${ST.map(x=>rr[x.k]?`<i style="width:${rr[x.k]/rr.tot*100}%;background:${x.c}"></i>`:'').join('')}</div><span class="num"><b>${rr.pct}%</b> · ${qq.pr}/${qq.t}${rr.F?` · <em>${rr.F} aus.</em>`:''}</span></div>`).join('')}</div>
-${occTipos.map(([k,n])=>{const l=all.filter(c=>stOf(c)===k).sort((a,b)=>grupo(a).localeCompare(grupo(b))||byName(a,b));if(!l.length)return '';const col=k==='AF'?'var(--off)':SM[k].c;
-return `<div class="box"><h2><i class="dot" style="background:${col}"></i>${n} <span class="cnt">${l.length}</span></h2><div class="al2">${l.map(c=>{const o=marks[c.cad]?.obs,ex=k==='AF'?(c.motivo||''):autoSt(c)==='FE'?'Férias'+(c.feriasFim?' até '+brd(c.feriasFim):''):(o||'');
-return `<div class="ar"><div><b>${esc(tc(c.nome))}</b>${c.empresa?` <span class="tag">${esc(c.empresa)}</span>`:''}<span>${esc(gName(grupo(c)))} · ${esc(tc(c.cargo))} · ${TURNO_N[turnoOf(c)]} ${esc(c.jornada||'')}</span></div>${ex?`<em>${esc(ex)}</em>`:''}</div>`}).join('')}</div></div>`}).join('')}
-${r.pend?`<div class="box"><h2><i class="dot" style="background:var(--ln)"></i>Sem marcação <span class="cnt">${r.pend}</span></h2><div class="meta">${setores.filter(x=>x.rr.pend).map(x=>`${esc(gName(x.g))}: ${x.rr.pend}`).join(' · ')}</div></div>`:''}
-<div class="box noprint"><h2>Enviar por e-mail</h2>
+<div class="etools noprint"><div class="meta">Painel pensado para o computador. No celular, arraste para o lado para ver tudo.</div><button class="btn" id="pdf">Salvar tudo em PDF</button></div>
+
+<section class="blk"><div class="bh"><h2>1 · Indicadores do dia</h2><span class="sp"></span><button class="btn sm" data-img="dash">Copiar imagem</button></div>
+<div class="hs"><div class="dash" id="dash">
+ <div class="dhd"><div><h3>Presença do dia</h3><p>${esc(d)}</p></div><div class="dfl">${esc(filtros)}<br><span>Refrigeração Dufrio · atualizado às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span></div></div>
+ <div class="dg">
+  <div class="dc dbig"><div class="db"><b>${r.pct}%</b><span>presença</span><small>${q.pr} de ${r.esp} esperados</small></div><div class="db red"><b>${abs}%</b><span>absenteísmo</span><small>ausentes + atestados</small></div><div class="db"><b>${prog}%</b><span>chamada feita</span><small>${r.pend} sem marcação</small></div></div>
+  <div class="dc dks">${kc(q.t,'QL total','#0b4ea2')}${kc(r.P,'Presentes',FIX.ok)}${kc(r.F,'Ausentes',FIX.bad)}${kc(r.AT,'Atestados',FIX.info)}${kc(r.A,'Atrasos',FIX.warn)}${kc(r.FO,'Folga/Férias',FIX.off)}${kc(r.AF,'Afastados',FIX.af)}${kc(r.pend,'Sem marcação','#62718a')}</div>
+  <div class="dc"><h4>Composição</h4><div class="dcmp"><svg viewBox="0 0 128 128" width="128" height="128"><circle cx="64" cy="64" r="52" fill="none" stroke="${FIX.ln}" stroke-width="18"/>${ring}<text x="64" y="62" text-anchor="middle" font-size="24" font-weight="700" fill="#0f1e33" font-family="Arial">${r.tot}</text><text x="64" y="80" text-anchor="middle" font-size="11" fill="#62718a" font-family="Arial">pessoas</text></svg>
+   <ul>${seg.map(x=>`<li><i style="background:${x.c}"></i>${x.n}<b>${x.v}</b></li>`).join('')}</ul></div></div>
+  <div class="dc"><h4>Por turno</h4>${['M','T','N'].map(t=>{const l=all.filter(c=>turnoOf(c)===t);if(!l.length)return '';const rr=resumo(l),qq=ql(l);return `<div class="dtu"><div class="dtl"><b>${TURNO_N[t]}</b><span>${qq.pr}/${qq.t} · <em>${rr.F} aus.</em> · ${rr.AT} atest.</span><strong>${rr.pct}%</strong></div>${bar(rr)}</div>`}).join('')}</div>
+  <div class="dc dset"><h4>Presença por setor <span>do menor para o maior</span></h4><div class="dsg">${setores.map(({g,rr,qq})=>`<div class="dsr"><span>${esc(gName(g))}</span>${bar(rr)}<b>${rr.pct}%</b><small>${qq.pr}/${qq.t}${rr.F?` · <em>${rr.F} aus.</em>`:''}</small></div>`).join('')}</div>
+   <div class="dlg">${[['Presente',FIX.ok],['Atraso',FIX.warn],['Ausente',FIX.bad],['Atestado',FIX.info],['Folga/Férias',FIX.off],['Afastado',FIX.af]].map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div></div>
+ </div></div></div></section>
+
+<section class="blk"><div class="bh"><h2>2 · Ausências do dia <span class="cnt">${tA.rows.length}</span></h2><span class="sp"></span><button class="btn sm" data-tab="A">Copiar tabela</button><button class="btn sm" data-img="tabA">Copiar imagem</button></div>
+<div class="meta">Ausentes, atestados, atrasos e folgas marcadas hoje, com o motivo escrito pelo líder.</div>
+<div class="hs"><div class="tcap" id="tabA"><div class="tct">Ausências do dia – ${hojeBR()} <span>${esc(filtros)}</span></div>${onTable(tA)}</div></div></section>
+
+<section class="blk"><div class="bh"><h2>3 · Afastados e férias <span class="cnt">${tF.rows.length}</span></h2><span class="sp"></span><button class="btn sm" data-tab="F">Copiar tabela</button><button class="btn sm" data-img="tabF">Copiar imagem</button></div>
+<div class="meta">Quem está fora por período fixo (INSS, afastamento, férias). Vem da planilha ou da aba Equipe, e não entra na conta de presença.</div>
+<div class="hs"><div class="tcap" id="tabF"><div class="tct">Afastados e férias – ${hojeBR()} <span>${esc(filtros)}</span></div>${onTable(tF)}</div></div></section>
+
+<section class="blk noprint"><div class="bh"><h2>Enviar por e-mail</h2></div>
 <label class="lbl">Para (separe vários com vírgula)<input class="sel" id="mailTo" type="email" multiple placeholder="email@dufrio.com.br" value="${esc(ls.get('mailTo',''))}"></label>
-<div class="bar"><a class="btn pri" id="mailBtn">Abrir no e-mail</a><button class="btn" id="cpAus">Copiar texto</button><button class="btn" id="pdf">Salvar PDF / imprimir</button></div>
-<div class="meta">Dica: "Salvar PDF" gera este painel como arquivo para anexar no e-mail.</div>
-<details><summary class="meta" style="cursor:pointer;min-height:32px">Ver o texto do e-mail</summary><pre class="msg" id="aus"></pre></details></div>`;
-const aus=ausencias(),subj=`Ausências do dia – ${opDate.toLocaleDateString('pt-BR')}`;$('aus').textContent=aus;
+<div class="bar"><a class="btn pri" id="mailBtn">Abrir e-mail com o resumo</a><button class="btn" id="cpAus">Copiar resumo em texto</button></div>
+<div class="meta">Fluxo sugerido: abra o e-mail, depois copie e cole aqui o painel (imagem) e as duas tabelas. No Outlook e no Gmail, a tabela colada mantém as cores.</div></section>`;
+const aus=ausencias(),subj=`Presença e ausências – ${hojeBR()}`;
 const mhref=()=>`mailto:${$('mailTo').value.trim().split(/[,;\s]+/).filter(Boolean).map(encodeURIComponent).join(',')}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(aus)}`;
 $('mailBtn').href=mhref();$('mailTo').oninput=e=>{ls.set('mailTo',e.target.value.trim());$('mailBtn').href=mhref()};
 $('cpAus').onclick=()=>navigator.clipboard.writeText(aus).then(()=>{$('cpAus').textContent='Copiado ✔'},()=>{$('cpAus').textContent='Não copiou'});
-$('pdf').onclick=()=>{try{window.print()}catch(e){}}}
+$('pdf').onclick=()=>{try{window.print()}catch(e){}};
+document.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>copiarImg(b.dataset.img,b,`${b.dataset.img}-${today}.png`));
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>b.dataset.tab==='A'?copiarTab(tA,`Ausências do dia – ${hojeBR()}`,'#0b4ea2',b):copiarTab(tF,`Afastados e férias – ${hojeBR()}`,'#4b5a70',b))}
 
 /* ---------- início ---------- */
 function renderInicio(){
