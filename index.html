@@ -607,7 +607,7 @@ document.querySelectorAll('.eqf [data-f]').forEach(s=>s.onchange=()=>{eqF[s.data
 $('ckAll').onchange=e=>{l.forEach(c=>e.target.checked?sel.add(c.cad):sel.delete(c.cad));bulkDel=false;renderEquipe()};
 if($('bClr'))$('bClr').onclick=()=>{sel.clear();bulkDel=false;renderEquipe()};
 if($('bApl'))$('bApl').onclick=aplicarMassa;bindVinc();
-if($('bDel'))$('bDel').onclick=()=>{if(!bulkDel){bulkDel=true;renderEquipe();return}const ids=[...sel];roster=roster.filter(c=>!sel.has(c.cad));sel.clear();bulkDel=false;saveRoster();if(db)ids.forEach(id=>db.doc(`chamada/${today}_${id}`).delete().catch(()=>{}));fillQuem();render()};
+if($('bDel'))$('bDel').onclick=()=>{if(!bulkDel){bulkDel=true;renderEquipe();return}const ids=[...sel];roster=roster.filter(c=>!sel.has(c.cad));sel.clear();bulkDel=false;saveRoster();fillQuem();render()};
 bindImp()}
 function aplicarMassa(){const v=id=>($(id)?.value||'').trim();let emp=v('b_vinc');
 if(!$('b_vinc'))emp=v('b_vinc_n');
@@ -630,7 +630,7 @@ $('equipe').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 if(b.dataset.ed){editing=editing===b.dataset.ed?null:b.dataset.ed;delSure=null;renderEquipe()}
 else if(b.hasAttribute('data-x')){editing=null;delSure=null;renderEquipe()}
 else if(b.dataset.del){const cad=b.dataset.del;if(delSure!==cad){delSure=cad;renderEquipe();return}
-roster=roster.filter(c=>c.cad!==cad);editing=null;delSure=null;saveRoster();if(db)db.doc(`chamada/${today}_${cad}`).delete().catch(()=>{});render()}});
+roster=roster.filter(c=>c.cad!==cad);editing=null;delSure=null;saveRoster();render()}});
 $('equipe').addEventListener('submit',e=>{if(!e.target.classList.contains('frm'))return;e.preventDefault();const f=new FormData(e.target),old=e.target.dataset.f;
 const prev=old?roster.find(x=>x.cad===old):{};const c={...prev};FIELDS.forEach(([k])=>c[k]=String(f.get(k)||'').trim());
 ['cargo','nome','setor','gestor','lider'].forEach(k=>c[k]=c[k].toUpperCase());if(!c.empresa)delete c.empresa;if(!c.lider)delete c.lider;
@@ -753,12 +753,25 @@ catch(err){st.textContent='Não deu: '+err.message}}
 /* ---------- gravação ---------- */
 function msg(m){$('sync').textContent=m}
 async function saveRoster(){grpCache.clear();if(!db){msg('Sem conexão: alteração não salva.');return}try{await db.doc('cadastro/lista').set({colaboradores:roster,atualizado:Date.now()});msg('Equipe salva ✔')}catch(e){msg('Não foi possível salvar: '+e.message)}}
-async function mark(cad,s){const c=roster.find(x=>x.cad===cad),cur=marks[cad],ref=db&&db.doc(`chamada/${today}_${cad}`);
-if(cur?.s===s){delete marks[cad];render();if(ref)try{await ref.delete()}catch(e){msg('Erro: '+e.message)}return}
-const v={data:today,cad,s,setor:c.setor,obs:s==='P'?'':(cur?.obs||''),por:meuNome(),em:Date.now()};marks[cad]=v;render();
-if(!ref){msg('Sem conexão: marcação não salva.');return}
-try{await ref.set(v)}catch(e){msg('Não salvou: '+e.message)}}
-async function setObs(cad,obs){const cur=marks[cad];if(!cur||cur.obs===obs)return;const v={...cur,obs,por:meuNome(),em:Date.now()};marks[cad]=v;if(db)try{await db.doc(`chamada/${today}_${cad}`).set(v)}catch(e){msg('Erro: '+e.message)}}
+/* marcações: 1 documento por setor por dia (chamada/AAAA-MM-DD_SETOR), cada pessoa é um campo dentro de "m" */
+const skey=st=>norm(st||'SEM SETOR').replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'')||'SEM_SETOR';
+const docDia=c=>`${today}_${skey(c.setor)}`;
+const FP=(...p)=>new firebase.firestore.FieldPath(...p);
+async function gravar(c,v){const id=docDia(c),cur=marks[c.cad],ops=[];
+const ref=db.doc('chamada/'+id);
+if(v)ops.push(ref.set({data:today,setor:c.setor,m:{[c.cad]:v}},{merge:true}));
+if(cur&&cur._doc&&(cur._doc!==id||!v)){const old=db.doc('chamada/'+cur._doc);ops.push(cur._old?old.delete():old.update(FP('m',c.cad),firebase.firestore.FieldValue.delete()))}
+await Promise.all(ops)}
+const limpa=v=>{const{_doc,_old,...r}=v;return r};
+async function mark(cad,s){const c=roster.find(x=>x.cad===cad),cur=marks[cad];
+if(!db){msg('Sem conexão com a base: marcação não salva.');return}
+if(cur?.s===s){delete marks[cad];render();try{await gravar(c,null)}catch(e){msg('Erro: '+e.message)}return}
+const v={s,obs:s==='P'?'':(cur?.obs||''),por:meuNome(),em:Date.now()};marks[cad]={...v,_doc:cur?._doc,_old:cur?._old};render();
+try{await gravar(c,v)}catch(e){msg('Não salvou: '+e.message)}}
+async function setObs(cad,obs){const cur=marks[cad];if(!cur||cur.obs===obs||!db)return;const c=roster.find(x=>x.cad===cad);const v={...limpa(cur),obs,por:meuNome(),em:Date.now()};marks[cad]={...v,_doc:cur._doc,_old:cur._old};try{await gravar(c,v)}catch(e){msg('Erro: '+e.message)}}
+async function marcarVarios(list,s){if(!db||!list.length)return;const por=meuNome(),em=Date.now(),by={};
+list.forEach(c=>{const v={s,obs:'',por,em};marks[c.cad]={...v,_doc:marks[c.cad]?._doc,_old:marks[c.cad]?._old};(by[docDia(c)]||(by[docDia(c)]={setor:c.setor,m:{}})).m[c.cad]=v});render();
+try{await Promise.all(Object.entries(by).map(([id,x])=>db.doc('chamada/'+id).set({data:today,setor:x.setor,m:x.m},{merge:true})))}catch(e){msg('Não salvou: '+e.message)}}
 
 /* ---------- navegação ---------- */
 const VIEWS=['inicio','chamada','relatorio','email','equipe','config'];
@@ -792,21 +805,29 @@ $('teams').onclick=e=>{const b=e.target.closest('button');if(b){team=b.dataset.t
 $('lista').onclick=e=>{const b=e.target.closest('button[data-s]');if(b)mark(b.dataset.c,b.dataset.s)};
 $('lista').addEventListener('change',e=>{if(e.target.dataset.o)setObs(e.target.dataset.o,e.target.value.trim())});
 $('q').oninput=e=>{q=e.target.value;renderChamada()};
-$('todos').onclick=async()=>{if(pendOnly){msg('No modo pendentes, marque um por um (ou abra o setor).');return}const l=(roster||[]).filter(c=>inScope(c)&&grupo(c)===team&&okTurno(c)&&!autoSt(c)&&!marks[c.cad]);for(const c of l)await mark(c.cad,'P')};
+$('todos').onclick=async()=>{if(pendOnly){msg('No modo pendentes, marque um por um (ou abra o setor).');return}const l=(roster||[]).filter(c=>inScope(c)&&grupo(c)===team&&okTurno(c)&&!autoSt(c)&&!marks[c.cad]);await marcarVarios(l,'P')};
 $('fSup').onchange=e=>{ls.set('fSup',e.target.value);ls.set('fLid','');relTeam='';ls.set('relTeam','');team=null;fillQuem();render()};
 $('fLid').onchange=e=>{ls.set('fLid',e.target.value);relTeam='';ls.set('relTeam','');team=null;fillQuem();render()};
 addEventListener('hashchange',()=>{q='';$('q').value='';editing=null;render()});
 fillQuem();render();
 
 const timer=setTimeout(()=>{if(roster===null)msg('A base está demorando para responder. Verifique a internet.')},10000);
-try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore()}catch(e){clearTimeout(timer);msg('Erro ao conectar: '+e.message)}
+try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();
+/* guarda a base no aparelho: reabrir o app não baixa tudo de novo e marcações sem sinal ficam salvas até enviar */
+db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){clearTimeout(timer);msg('Erro ao conectar: '+e.message)}
+let pend=false,online=navigator.onLine;
+const status=()=>msg(!online?'📴 Sem internet · as marcações ficam guardadas no aparelho e são enviadas quando voltar':pend?'⏳ Enviando marcações…':'Atualizado em tempo real · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));
+addEventListener('online',()=>{online=true;status()});addEventListener('offline',()=>{online=false;status()});
 if(db){
 db.doc('cadastro/lista').onSnapshot(s=>{if(s.exists){roster=(s.data().colaboradores||[]).map(fix);clearTimeout(timer)}else if(!s.metadata.fromCache){clearTimeout(timer);roster=SEED.map(fix);saveRoster()}grpCache.clear();fillQuem();render()},e=>msg('Erro: '+e.message));
 db.doc('cadastro/config').onSnapshot(s=>{if(s.exists){const d=s.data();cfg={gestores:d.gestores||[],liderancas:d.liderancas||[],escalas:d.escalas||[],horarios:d.horarios||[]}}fillQuem();if(view()==='config'||view()==='equipe')render()},()=>{});
-db.collection('chamada').where('data','==',today).onSnapshot(qs=>{const n={};qs.docs.forEach(d=>{const v=d.data();n[v.cad]=v});marks=n;
-msg('Atualizado em tempo real · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));render()},e=>msg('Erro ao ler chamada: '+e.message));
+db.collection('chamada').where('data','==',today).onSnapshot({includeMetadataChanges:true},qs=>{const n={};
+qs.docs.forEach(d=>{const v=d.data();
+ if(v.m){for(const[cad,x]of Object.entries(v.m)){if(!n[cad]||(x.em||0)>(n[cad].em||0))n[cad]={...x,_doc:d.id}}}
+ else if(v.cad&&v.s){if(!n[v.cad]||(v.em||0)>(n[v.cad].em||0))n[v.cad]={s:v.s,obs:v.obs||'',por:v.por,em:v.em,_doc:d.id,_old:true}}});
+marks=n;pend=qs.metadata.hasPendingWrites;status();render()},e=>msg('Erro ao ler chamada: '+e.message));
 /* apaga chamadas de dias anteriores (não guarda histórico) */
-db.collection('chamada').where('data','<',today).get().then(qs=>qs.docs.forEach(d=>d.ref.delete())).catch(()=>{});
+if(ls.get('limpeza','')!==today)db.collection('chamada').where('data','<',today).get({source:'server'}).then(qs=>{qs.docs.forEach(d=>d.ref.delete());ls.set('limpeza',today)}).catch(()=>{});
 }
 }
 </script>
