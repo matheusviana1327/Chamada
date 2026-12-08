@@ -104,7 +104,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .vb{background:light-dark(#e9edf3,#243045);color:light-dark(#3c4a60,#c4cfe0)}.vb.t{background:light-dark(#fff2d9,#3a2a08);color:light-dark(#8a5a00,#f3c56b)}
 .sb.AT{background:light-dark(#e3f5ec,#123526);color:light-dark(#11865a,#6fe0ad)}.sb.FE{background:light-dark(#eef0f2,#2a3038);color:light-dark(#5b6570,#c8d0d8)}.sb.AF{background:light-dark(#fdecea,#3a1a17);color:light-dark(#c0392b,#ff9c90)}
 .edr td{background:var(--bg)!important}
-.pmode{margin:4px 0 8px;grid-template-columns:1fr 1.6fr!important}.pmode b{display:inline-block;min-width:22px;padding:1px 6px;border-radius:999px;background:var(--bad);color:#fff;font-size:12px;margin-left:4px}
+.pmode{margin:4px 0 8px;grid-template-columns:1fr 1fr!important}.pg2{display:flex;justify-content:space-between;font-size:14px;color:var(--ink);margin-top:18px}.pmode b{display:inline-block;min-width:22px;padding:1px 6px;border-radius:999px;background:var(--bad);color:#fff;font-size:12px;margin-left:4px}
 .pd{font-style:normal;font-size:12px;font-weight:600;color:var(--bad)}.teams button.on .pd{color:#ffd0ca}
 .empty.ok{color:var(--ok);font-weight:600}
 .pcob{border-color:var(--bad);margin-bottom:10px}.pcob .row{gap:8px}
@@ -221,7 +221,7 @@ pre.msg{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:light-dar
 <div class="wrap"><div class="sum" id="sum"></div><div class="fil" id="fil"></div></div>
 <main class="wrap" id="v-inicio" hidden><div class="pn" id="inicio"></div></main>
 <main class="wrap" id="v-chamada" hidden>
-  <div class="seg pmode" id="pmode" role="group" aria-label="O que mostrar"><button data-pm="">Setor escolhido</button><button data-pm="1">Só pendentes (todos os setores) <b id="pendN"></b></button></div>
+  <div class="seg pmode" id="pmode" role="group" aria-label="O que mostrar"><button data-pm="">Setor escolhido</button><button data-pm="1">Só pendentes <b id="pendN"></b></button></div>
   <h2 class="sname" id="setorNome"></h2>
   <div class="teams" id="teams"></div>
   <div class="bar"><input class="srch" id="q" placeholder="Buscar nome ou cadastro" aria-label="Buscar">
@@ -344,15 +344,7 @@ if(pendOnly){
  if(!l.length){$('lista').innerHTML=`<div class="empty ok">✅ Tudo marcado${turno?' no turno da '+TURNO_N[turno].toLowerCase():''}! Nenhum pendente.</div>`;return}
  const by={};l.forEach(c=>(by[grupo(c)]||(by[grupo(c)]=[])).push(c));
  const por=Object.entries(by).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));
- const geral=cobrancaGeral(por),encG=encodeURIComponent(geral);
- $('lista').innerHTML=`<div class="box pcob"><div class="row"><b>Resumo para cobrar todos</b><span class="sp"></span>${waBtns(encG,true)}<button class="btn sm" data-cpg>Copiar</button></div><div class="meta">${por.map(([g,arr])=>`${esc(gName(g))}: <b>${arr.length}</b>`).join(' · ')}</div></div>`+
- por.map(([g,arr])=>{const tot=(roster||[]).filter(c=>inScope(c)&&okTurno(c)&&grupo(c)===g&&!autoSt(c)).length,resp=[...new Set(arr.map(c=>c.gestor).filter(Boolean))].map(tc).join(', ');
- const enc=encodeURIComponent(cobranca(g,arr));
- return `<section class="psec"><div class="phd"><div><h3>${esc(gName(g))} <span class="pd">${arr.length} de ${tot} sem marcação</span></h3>${resp?`<div class="meta">Responsável: ${esc(resp)}</div>`:''}</div><div class="bar" style="margin:0">${waBtns(enc,true)}<button class="btn sm" data-cps="${esc(g)}">Copiar cobrança</button></div></div>
- ${arr.sort((a,b)=>turnoOf(a).localeCompare(turnoOf(b))||byName(a,b)).map(card).join('')}</section>`}).join('');
- const cp=(b,txt)=>navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copiado ✔'},()=>{b.textContent='Não copiou'});
- document.querySelector('[data-cpg]').onclick=e=>cp(e.target,geral);
- document.querySelectorAll('[data-cps]').forEach(b=>b.onclick=()=>cp(b,cobranca(b.dataset.cps,by[b.dataset.cps])));
+ $('lista').innerHTML=por.map(([g,arr])=>`<div class="grp pg2"><span>${esc(gName(g))}</span><span class="pd">${arr.length} pendente${arr.length>1?'s':''}</span></div>`+arr.sort((a,b)=>turnoOf(a).localeCompare(turnoOf(b))||byName(a,b)).map(card).join('')).join('');
  return}
 const list=roster.filter(c=>inScope(c)&&(qq?true:grupo(c)===team)&&okTurno(c)&&(!qq||norm(c.nome).includes(qq)||String(c.cad).includes(qq)));
 $('setorNome').textContent=qq?'Busca em todos os setores':team?gName(team):'';
