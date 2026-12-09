@@ -114,6 +114,7 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .cl2{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto}.cl2 li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln);font-size:14px}.cl2 li>span{flex:1}.cl2 small{color:var(--mut);font-size:12px;white-space:nowrap}
 .x{border:0;background:transparent;width:36px;height:36px;border-radius:8px;font-size:20px;color:var(--mut)}.x:hover{background:light-dark(#fdecea,#3a1a17);color:var(--bad)}
 .frm select{border:1px solid var(--ln);background:var(--card);border-radius:9px;min-height:44px;padding:0 10px;font-size:16px;color:var(--ink)}.frm .kf select{border-color:light-dark(#9dbbe6,#2c4a7a);background:light-dark(#eef4fc,#13264a)}
+.kps.k5{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:600px){.kps.k5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .lbl{display:grid;gap:4px;font-size:13px;color:var(--mut)}
 .sname{font:600 18px/1.2 "Inter Tight",sans-serif;margin:4px 0 0}
 .teams button{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ln);background:transparent;border-radius:10px;padding:0 12px;min-height:44px;font-weight:600;font-size:15px}
@@ -215,7 +216,7 @@ pre.msg{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:light-dar
   <div class="shd"><img id="logo" alt="Dufrio" hidden><span id="logotxt">Refrigeração Dufrio</span><button class="ib" id="fechar" aria-label="Recolher menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
   <nav class="sec nav"><a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>Início</a><a href="#chamada" data-v="chamada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg>Chamada</a><a href="#relatorio" data-v="relatorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>Relatório</a><a href="#email" data-v="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Relatório E-mail</a><a href="#equipe" data-v="equipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M16 4.5a3.5 3.5 0 010 7M18 15c1.6.6 2.6 2.2 3 5"/></svg>Equipe</a><a href="#config" data-v="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Configuração</a></nav>
   <div class="sec"><h4><label for="fSup">Supervisor</label></h4><select id="fSup" class="sel"></select><h4 style="margin-top:12px"><label for="fLid">Líder</label></h4><select id="fLid" class="sel"></select><div class="meta" id="fInfo" style="margin-top:6px"></div></div>
-  <div class="sec"><h4>Turno</h4><div class="seg" id="turnos" role="group" aria-label="Filtro de turno"><button data-tu="">Todos</button><button data-tu="M">Manhã</button><button data-tu="T">Tarde</button><button data-tu="N">Madrug.</button></div><h4 style="margin-top:12px">Vínculo</h4><div class="seg" id="vinc" role="group" aria-label="Filtro de vínculo"><button data-vi="">Todos</button><button data-vi="P">Próprios</button><button data-vi="T">Terceiros</button></div></div>
+  <div class="sec"><h4>Turno <span style="font-weight:400">· toque em mais de um para somar</span></h4><div class="seg" id="turnos" role="group" aria-label="Filtro de turno"><button data-tu="">Todos</button><button data-tu="M">Manhã</button><button data-tu="T">Tarde</button><button data-tu="N">Madrug.</button></div><h4 style="margin-top:12px">Vínculo</h4><div class="seg" id="vinc" role="group" aria-label="Filtro de vínculo"><button data-vi="">Todos</button><button data-vi="P">Próprios</button><button data-vi="T">Terceiros</button></div></div>
   <div class="sec" id="secTeams"><h4>Setor</h4><div class="teams" id="teams"></div></div>
   <div class="sec"><h4>Tema</h4><div class="seg" id="tema" role="group" aria-label="Tema"><button data-th="">Auto</button><button data-th="light">Claro</button><button data-th="dark">Escuro</button></div></div>
   <div class="sfoot" id="sync">Conectando à base…</div>
@@ -284,7 +285,9 @@ const TURNO_N={M:'Manhã',T:'Tarde',N:'Madrugada'};
 /* Manhã: entra entre 05:00 e 11:49 · Tarde: 11:50 a 21:59 · Madrugada: 22:00 a 04:59 */
 const turnoOf=c=>{const m=String(c.jornada||'').match(/(\d{1,2})[:h](\d{2})/);if(!m)return 'M';const x=+m[1]*60+ +m[2];return x>=22*60||x<5*60?'N':x>=11*60+50?'T':'M'};
 let vinc='';
-const okTurno=c=>(!turno||turnoOf(c)===turno)&&(!vinc||(vinc==='T'?!!c.empresa:!c.empresa));
+/* turno pode ter mais de um selecionado, ex.: 'MT' = Manhã + Tarde */
+const turnoNome=()=>turno.split('').map(t=>TURNO_N[t]).join(' + ');
+const okTurno=c=>(!turno||turno.includes(turnoOf(c)))&&(!vinc||(vinc==='T'?!!c.empresa:!c.empresa));
 if(LOGO.startsWith('data:image')){$('logo').src=LOGO;$('logo').hidden=false;$('logotxt').hidden=true}
 $('hoje').textContent=opDate.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});
 
@@ -346,7 +349,7 @@ const porT={};l.forEach(c=>(porT[TURNO_N[turnoOf(c)]]||(porT[TURNO_N[turnoOf(c)]
 let t=`⚠️ *Chamada pendente – ${gName(g)}*\n${opDate.toLocaleDateString('pt-BR')} · ${l.length} colaborador(es) ainda sem marcação${resp?`\nResponsável: ${resp}`:''}\n`;
 Object.entries(porT).forEach(([tu,arr])=>{t+=`\n*${tu}*\n`+arr.sort(byName).map(c=>`• ${tc(c.nome)}`).join('\n')+'\n'});
 return (t+`\nPor favor, finalize a chamada no app: ${linkApp()}`).trim()}
-function cobrancaGeral(por){let t=`⚠️ *Chamadas pendentes – ${opDate.toLocaleDateString('pt-BR')}*${turno?' · Turno '+TURNO_N[turno]:''}\n`;
+function cobrancaGeral(por){let t=`⚠️ *Chamadas pendentes – ${opDate.toLocaleDateString('pt-BR')}*${turno?' · Turno '+turnoNome():''}\n`;
 por.forEach(([g,l])=>{const resp=[...new Set(l.map(c=>c.gestor).filter(Boolean))].map(tc).join(', ');t+=`\n• *${gName(g)}*: ${l.length} sem marcação${resp?` (${resp})`:''}`});
 return t+`\n\nApp: ${linkApp()}`}
 function renderChamada(){
@@ -360,14 +363,14 @@ const qq=norm(q);
 if(pendOnly){
  const l=pendL.filter(c=>!qq||norm(c.nome).includes(qq)||String(c.cad).includes(qq));
  $('setorNome').textContent=l.length?`${l.length} sem marcação`:'';
- if(!l.length){$('lista').innerHTML=`<div class="empty ok">✅ Tudo marcado${turno?' no turno da '+TURNO_N[turno].toLowerCase():''}! Nenhum pendente.</div>`;return}
+ if(!l.length){$('lista').innerHTML=`<div class="empty ok">✅ Tudo marcado${turno?' no turno da '+turnoNome().toLowerCase():''}! Nenhum pendente.</div>`;return}
  const by={};l.forEach(c=>(by[grupo(c)]||(by[grupo(c)]=[])).push(c));
  const por=Object.entries(by).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]));
  $('lista').innerHTML=por.map(([g,arr])=>`<div class="grp pg2"><span>${esc(gName(g))}</span><span class="pd">${arr.length} pendente${arr.length>1?'s':''}</span></div>`+arr.sort((a,b)=>turnoOf(a).localeCompare(turnoOf(b))||byName(a,b)).map(card).join('')).join('');
  return}
 const list=roster.filter(c=>inScope(c)&&(qq?true:grupo(c)===team)&&okTurno(c)&&(!qq||norm(c.nome).includes(qq)||String(c.cad).includes(qq)));
 $('setorNome').textContent=qq?'Busca em todos os setores':team?gName(team):'';
-if(!list.length){$('lista').innerHTML=`<div class="empty">${roster.length?(turno?'Ninguém deste setor no turno da '+TURNO_N[turno].toLowerCase()+'.':'Ninguém encontrado.'):'Nenhum colaborador cadastrado. Importe a planilha na aba Equipe.'}</div>`;return}
+if(!list.length){$('lista').innerHTML=`<div class="empty">${roster.length?(turno?'Ninguém deste setor no turno da '+turnoNome().toLowerCase()+'.':'Ninguém encontrado.'):'Nenhum colaborador cadastrado. Importe a planilha na aba Equipe.'}</div>`;return}
 const groups={};list.forEach(c=>{(groups[turnoKey(c)]||(groups[turnoKey(c)]=[])).push(c)});
 $('lista').innerHTML=Object.keys(groups).sort().map(t=>`<div class="grp">${TURNO_N[turnoOf(groups[t][0])]} · ${esc(t)} · ${groups[t].length}</div>`+groups[t].sort(byName).map(card).join('')).join('')}
 
@@ -385,7 +388,7 @@ const relList=()=>(roster||[]).filter(c=>inScope(c)&&okTurno(c)&&(!relTeam||grup
 const relNome=()=>relTeam?gName(relTeam):(escopoNome());
 function mensagem(){return mensagemL(relList(),relNome())}
 function mensagemL(all,titulo){const r=resumo(all);
-let t=`*📋 Chamada ${opDate.toLocaleDateString('pt-BR')}*\n${titulo}${turno?' · Turno '+TURNO_N[turno]:''}\n✅ ${r.P+r.A} de ${r.esp} presentes (${r.pct}%)  ❌ ${r.F} ausentes${r.pend?`  ⚪ ${r.pend} sem marcar`:''}\n`;
+let t=`*📋 Chamada ${opDate.toLocaleDateString('pt-BR')}*\n${titulo}${turno?' · Turno '+turnoNome():''}\n✅ ${r.P+r.A} de ${r.esp} presentes (${r.pct}%)  ❌ ${r.F} ausentes${r.pend?`  ⚪ ${r.pend} sem marcar`:''}\n`;
 t+=`\n*📊 QL presente × total*\n`+funcsOf(all).map(f=>{const q=ql(all.filter(c=>funcKey(c)===f));return `${funcPlural(f)}: ${q.pr}/${q.t}`}).join('\n')+(all.some(c=>c.empresa)&&all.some(c=>!c.empresa)?`\nPróprios: ${ql(all.filter(c=>!c.empresa)).pr}/${ql(all.filter(c=>!c.empresa)).t}\nTerceiros: ${ql(all.filter(c=>c.empresa)).pr}/${ql(all.filter(c=>c.empresa)).t}`:'')+`\n*Total: ${ql(all).pr}/${ql(all).t}*\n`;
 const multi=new Set(all.map(grupo)).size>1;
 const g={};all.forEach(c=>{const k=(multi?grupo(c):'')+'|'+funcKey(c)+'|'+turnoKey(c);(g[k]||(g[k]=[])).push(c)});
@@ -421,7 +424,7 @@ const txt=mensagem(),enc=encodeURIComponent(txt);
 const btns=waBtns(enc,false);
 const rl=relList(),rr=resumo(rl),rq=ql(rl);
 $('relatorio').innerHTML=`${gs.length>1?`<label class="lbl">Setor do relatório<select class="sel" id="relT"><option value="">Todos${scope()==='*'?'':' ('+esc(escopoNome())+')'}</option>${gs.map(k=>`<option value="${esc(k)}" ${relTeam===k?'selected':''}>${esc(gName(k))}</option>`).join('')}</select></label>`:''}
-<div class="kps" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="kp"><b style="color:light-dark(var(--g),#9cc4ff)">${rr.pct}%</b><span>presença</span></div><div class="kp"><b style="color:var(--ok)">${rq.pr}<small style="font-size:14px;color:var(--mut)">/${rq.t}</small></b><span>QL presente</span></div><div class="kp"><b style="color:var(--bad)">${rr.F}</b><span>ausentes</span></div><div class="kp"><b>${rr.pend}</b><span>pendentes</span></div></div>
+<div class="kps k5"><div class="kp"><b style="color:light-dark(var(--g),#9cc4ff)">${rr.pct}%</b><span>presença</span></div><div class="kp"><b style="color:var(--ok)">${rq.pr}<small style="font-size:14px;color:var(--mut)">/${rq.t}</small></b><span>QL presente</span></div><div class="kp"><b style="color:var(--bad)">${rr.F}</b><span>ausentes</span></div><div class="kp"><b style="color:var(--info)">${rr.AT}</b><span>atestados</span></div><div class="kp"><b>${rr.pend}</b><span>pendentes</span></div></div>
 <div class="box"><h2>Mensagem para o WhatsApp</h2>
 <div class="bar" style="margin-top:0">${btns}${navigator.share?'<button class="btn" id="sh">Outro app…</button>':''}<button class="btn" id="cp">Copiar</button></div>
 <pre class="msg" id="msg"></pre></div>
@@ -468,7 +471,7 @@ if(roster===null){$('email').innerHTML='<div class="empty">Carregando…</div>';
 const all=(roster||[]).filter(c=>inScope(c)&&okTurno(c)),r=resumo(all),q=ql(all);
 const abs=r.esp?Math.round((r.F+r.AT)/r.esp*100):0,base=r.tot-r.AF-r.FO,prog=base?Math.round((base-r.pend)/base*100):0;
 const d=opDate.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
-const filtros=[escopoNome(),turno?'Turno '+TURNO_N[turno]:'Todos os turnos',vinc?(vinc==='T'?'Terceiros':'Próprios'):''].filter(Boolean).join(' · ');
+const filtros=[escopoNome(),turno?'Turno '+turnoNome():'Todos os turnos',vinc?(vinc==='T'?'Terceiros':'Próprios'):''].filter(Boolean).join(' · ');
 const seg=[{n:'Presentes',v:r.P,c:FIX.ok},{n:'Atrasos',v:r.A,c:FIX.warn},{n:'Ausentes',v:r.F,c:FIX.bad},{n:'Atestados',v:r.AT,c:FIX.info},{n:'Folga/Férias',v:r.FO,c:FIX.off},{n:'Afastados',v:r.AF,c:FIX.af},{n:'Sem marcação',v:r.pend,c:FIX.ln}].filter(x=>x.v);
 let off=0;const C=2*Math.PI*52;const ring=seg.map(x=>{const len=C*x.v/(r.tot||1),el=`<circle cx="64" cy="64" r="52" fill="none" stroke="${x.c}" stroke-width="18" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 64 64)"/>`;off+=len;return el}).join('');
 const setores=visGroups().map(g=>{const l=all.filter(c=>grupo(c)===g);if(!l.length)return null;return{g,rr:resumo(l),qq:ql(l)}}).filter(Boolean).sort((a,b)=>a.rr.pct-b.rr.pct||a.g.localeCompare(b.g));
@@ -777,7 +780,7 @@ try{await Promise.all(Object.entries(by).map(([id,x])=>db.doc('chamada/'+id).set
 const VIEWS=['inicio','chamada','relatorio','email','equipe','config'];
 function view(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'inicio'}
 const TIT={inicio:'Início',chamada:'Chamada',relatorio:'Relatório',email:'Relatório E-mail',equipe:'Equipe',config:'Configuração'};
-function render(){const v=view();$('titulo').textContent=TIT[v];$('secTeams').hidden=v!=='chamada';renderFil(v);document.querySelectorAll('#turnos button').forEach(b=>{b.classList.toggle('on',b.dataset.tu===turno);b.setAttribute('aria-pressed',b.dataset.tu===turno)});document.querySelectorAll('#vinc button').forEach(b=>{b.classList.toggle('on',b.dataset.vi===vinc);b.setAttribute('aria-pressed',b.dataset.vi===vinc)});VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);$('sum').hidden=v!=='chamada';document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));renderSum();
+function render(){const v=view();$('titulo').textContent=TIT[v];$('secTeams').hidden=v!=='chamada';renderFil(v);document.querySelectorAll('#turnos button').forEach(b=>{const on=b.dataset.tu?turno.includes(b.dataset.tu):!turno;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.querySelectorAll('#vinc button').forEach(b=>{b.classList.toggle('on',b.dataset.vi===vinc);b.setAttribute('aria-pressed',b.dataset.vi===vinc)});VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);$('sum').hidden=v!=='chamada';document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));renderSum();
 if(v==='inicio')renderInicio();else if(v==='chamada')renderChamada();else if(v==='relatorio')renderRelatorio();else if(v==='email')renderEmail();else if(v==='config')renderConfig();else renderEquipe()}
 
 const mq=matchMedia('(min-width:900px)');
@@ -791,15 +794,15 @@ let tema=ls.get('tema','');
 const applyTema=()=>{tema?document.documentElement.dataset.theme=tema:delete document.documentElement.dataset.theme;document.querySelectorAll('#tema button').forEach(b=>{b.classList.toggle('on',b.dataset.th===tema);b.setAttribute('aria-pressed',b.dataset.th===tema)})};
 applyTema();
 $('tema').onclick=e=>{const b=e.target.closest('button');if(b){tema=b.dataset.th;ls.set('tema',tema);applyTema()}};
-function renderFil(v){const p=v==='equipe'||v==='config'?[]:[`👁 ${escopoNome()}`];if(v!=='equipe'&&v!=='inicio'&&v!=='config')p.push(turno?'🕐 '+TURNO_N[turno]:'🕐 Todos os turnos');if(vinc&&v!=='equipe')p.push(vinc==='T'?'🤝 Terceiros':'🏢 Próprios');if(v==='chamada')p.push(pendOnly?'⚠️ Só pendentes':team?'👥 '+gName(team):'');
+function renderFil(v){const p=v==='equipe'||v==='config'?[]:[`👁 ${escopoNome()}`];if(v!=='equipe'&&v!=='inicio'&&v!=='config')p.push(turno?'🕐 '+turnoNome():'🕐 Todos os turnos');if(vinc&&v!=='equipe')p.push(vinc==='T'?'🤝 Terceiros':'🏢 Próprios');if(v==='chamada')p.push(pendOnly?'⚠️ Só pendentes':team?'👥 '+gName(team):'');
 $('fil').innerHTML=p.filter(Boolean).map(t=>`<button type="button">${esc(t)}</button>`).join('')}
 $('fil').onclick=()=>setOpen(true);
-turno=ls.get('turno','');if(!['','M','T','N'].includes(turno))turno='';
+turno=ls.get('turno','');turno=['M','T','N'].filter(t=>turno.includes(t)).join('');if(turno.length===3)turno='';
 team=ls.get('setor','')||null;
 
 vinc=ls.get('vinc','');if(!['','P','T'].includes(vinc))vinc='';
 $('vinc').onclick=e=>{const b=e.target.closest('button');if(b){vinc=b.dataset.vi;ls.set('vinc',vinc);render()}};
-$('turnos').onclick=e=>{const b=e.target.closest('button');if(b){turno=b.dataset.tu;ls.set('turno',turno);render()}};
+$('turnos').onclick=e=>{const b=e.target.closest('button');if(b){const t=b.dataset.tu;if(!t)turno='';else{const set=new Set(turno.split('').filter(Boolean));set.has(t)?set.delete(t):set.add(t);turno=['M','T','N'].filter(x=>set.has(x)).join('');if(turno.length===3)turno=''}ls.set('turno',turno);render()}};
 $('pmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;pendOnly=b.dataset.pm==='1';ls.set('pendOnly',pendOnly?'1':'');render()};
 $('teams').onclick=e=>{const b=e.target.closest('button');if(b){team=b.dataset.t;pendOnly=false;ls.set('pendOnly','');ls.set('setor',team);q='';$('q').value='';if(!mq.matches)setOpen(false);render()}};
 $('lista').onclick=e=>{const b=e.target.closest('button[data-s]');if(b)mark(b.dataset.c,b.dataset.s)};
