@@ -216,7 +216,7 @@ pre.msg{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;background:light-dar
   <div class="shd"><img id="logo" alt="Dufrio" hidden><span id="logotxt">Refrigeração Dufrio</span><button class="ib" id="fechar" aria-label="Recolher menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
   <nav class="sec nav"><a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>Início</a><a href="#chamada" data-v="chamada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="3"/></svg>Chamada</a><a href="#relatorio" data-v="relatorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>Relatório</a><a href="#email" data-v="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Relatório E-mail</a><a href="#equipe" data-v="equipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M16 4.5a3.5 3.5 0 010 7M18 15c1.6.6 2.6 2.2 3 5"/></svg>Equipe</a><a href="#config" data-v="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Configuração</a></nav>
   <div class="sec"><h4><label for="fSup">Supervisor</label></h4><select id="fSup" class="sel"></select><h4 style="margin-top:12px"><label for="fLid">Líder</label></h4><select id="fLid" class="sel"></select><div class="meta" id="fInfo" style="margin-top:6px"></div></div>
-  <div class="sec"><h4>Turno <span style="font-weight:400">· toque em mais de um para somar</span></h4><div class="seg" id="turnos" role="group" aria-label="Filtro de turno"><button data-tu="">Todos</button><button data-tu="M">Manhã</button><button data-tu="T">Tarde</button><button data-tu="N">Madrug.</button></div><h4 style="margin-top:12px">Vínculo</h4><div class="seg" id="vinc" role="group" aria-label="Filtro de vínculo"><button data-vi="">Todos</button><button data-vi="P">Próprios</button><button data-vi="T">Terceiros</button></div></div>
+  <div class="sec"><h4>Turno <span style="font-weight:400">· toque em mais de um para somar</span></h4><div class="seg" id="turnos" role="group" aria-label="Filtro de turno"><button data-tu="">Todos</button><button data-tu="M">Manhã</button><button data-tu="T">Tarde</button><button data-tu="N">Madrug.</button></div><h4 style="margin-top:12px">Vínculo</h4><div class="seg" id="vinc" role="group" aria-label="Filtro de vínculo"><button data-vi="">Todos</button><button data-vi="P">Dufrio</button><button data-vi="T">Célere</button></div></div>
   <div class="sec" id="secTeams"><h4>Setor</h4><div class="teams" id="teams"></div></div>
   <div class="sec"><h4>Tema</h4><div class="seg" id="tema" role="group" aria-label="Tema"><button data-th="">Auto</button><button data-th="light">Claro</button><button data-th="dark">Escuro</button></div></div>
   <div class="sfoot" id="sync">Conectando à base…</div>
@@ -287,7 +287,10 @@ const turnoOf=c=>{const m=String(c.jornada||'').match(/(\d{1,2})[:h](\d{2})/);if
 let vinc='';
 /* turno pode ter mais de um selecionado, ex.: 'MT' = Manhã + Tarde */
 const turnoNome=()=>turno.split('').map(t=>TURNO_N[t]).join(' + ');
-const okTurno=c=>(!turno||turno.includes(turnoOf(c)))&&(!vinc||(vinc==='T'?!!c.empresa:!c.empresa));
+/* vínculo: Dufrio (próprio, empresa vazia ou DUFRIO) × Célere/terceiro (qualquer outra empresa) */
+const isTerc=c=>!!c.empresa&&norm(c.empresa)!=='DUFRIO';
+const VINC_N={P:'Dufrio',T:'Célere'};
+const okTurno=c=>(!turno||turno.includes(turnoOf(c)))&&(!vinc||(vinc==='T'?isTerc(c):!isTerc(c)));
 if(LOGO.startsWith('data:image')){$('logo').src=LOGO;$('logo').hidden=false;$('logotxt').hidden=true}
 $('hoje').textContent=opDate.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});
 
@@ -375,7 +378,7 @@ const groups={};list.forEach(c=>{(groups[turnoKey(c)]||(groups[turnoKey(c)]=[]))
 $('lista').innerHTML=Object.keys(groups).sort().map(t=>`<div class="grp">${TURNO_N[turnoOf(groups[t][0])]} · ${esc(t)} · ${groups[t].length}</div>`+groups[t].sort(byName).map(card).join('')).join('')}
 
 function card(c){const a=autoSt(c),m=marks[c.cad],s=a?null:m?.s,col=a?'var(--off)':s?SM[s].c:'var(--ln)';
-return `<div class="card" style="border-left-color:${col}"><h3>${esc(c.nome)}${c.empresa?` <span class="tag">${esc(c.empresa)}</span>`:''}</h3>
+return `<div class="card" style="border-left-color:${col}"><h3>${esc(c.nome)}${isTerc(c)?` <span class="tag">${esc(c.empresa)}</span>`:''}</h3>
 <div class="meta">${esc(c.cargo)}${c.atividade?' · '+esc(c.atividade):''}${c.escala?' · '+esc(c.escala):''}${c.filial?' · Filial '+esc(c.filial):''}</div>
 ${a?`<div class="who">${esc(autoTxt(c))} · não entra na conta</div>`:`
 <div class="chips">${ST.map(x=>`<button data-c="${esc(c.cad)}" data-s="${x.k}" class="${s===x.k?'on':''}" style="${s===x.k?'background:'+x.c:''}" aria-pressed="${s===x.k}">${x.s}</button>`).join('')}</div>
@@ -388,8 +391,8 @@ const relList=()=>(roster||[]).filter(c=>inScope(c)&&okTurno(c)&&(!relTeam||grup
 const relNome=()=>relTeam?gName(relTeam):(escopoNome());
 function mensagem(){return mensagemL(relList(),relNome())}
 function mensagemL(all,titulo){const r=resumo(all);
-let t=`*📋 Chamada ${opDate.toLocaleDateString('pt-BR')}*\n${titulo}${turno?' · Turno '+turnoNome():''}\n✅ ${r.P+r.A} de ${r.esp} presentes (${r.pct}%)  ❌ ${r.F} ausentes${r.pend?`  ⚪ ${r.pend} sem marcar`:''}\n`;
-t+=`\n*📊 QL presente × total*\n`+funcsOf(all).map(f=>{const q=ql(all.filter(c=>funcKey(c)===f));return `${funcPlural(f)}: ${q.pr}/${q.t}`}).join('\n')+(all.some(c=>c.empresa)&&all.some(c=>!c.empresa)?`\nPróprios: ${ql(all.filter(c=>!c.empresa)).pr}/${ql(all.filter(c=>!c.empresa)).t}\nTerceiros: ${ql(all.filter(c=>c.empresa)).pr}/${ql(all.filter(c=>c.empresa)).t}`:'')+`\n*Total: ${ql(all).pr}/${ql(all).t}*\n`;
+let t=`*📋 Chamada ${opDate.toLocaleDateString('pt-BR')}*\n${titulo}${turno?' · Turno '+turnoNome():''}${vinc?' · '+VINC_N[vinc]:''}\n✅ ${r.P+r.A} de ${r.esp} presentes (${r.pct}%)  ❌ ${r.F} ausentes${r.pend?`  ⚪ ${r.pend} sem marcar`:''}\n`;
+t+=`\n*📊 QL presente × total*\n`+funcsOf(all).map(f=>{const q=ql(all.filter(c=>funcKey(c)===f));return `${funcPlural(f)}: ${q.pr}/${q.t}`}).join('\n')+(all.some(isTerc)&&all.some(c=>!isTerc(c))?`\nDufrio: ${ql(all.filter(c=>!isTerc(c))).pr}/${ql(all.filter(c=>!isTerc(c))).t}\nCélere: ${ql(all.filter(isTerc)).pr}/${ql(all.filter(isTerc)).t}`:'')+`\n*Total: ${ql(all).pr}/${ql(all).t}*\n`;
 const multi=new Set(all.map(grupo)).size>1;
 const g={};all.forEach(c=>{const k=(multi?grupo(c):'')+'|'+funcKey(c)+'|'+turnoKey(c);(g[k]||(g[k]=[])).push(c)});
 let lastS=null;
@@ -398,22 +401,22 @@ const[sg,f,tu]=k.split('|');if(multi&&sg!==lastS){t+=`\n━━━ *${gName(sg).t
 t+=`\n*${funcPlural(f)} – ${tu}*\n`;
 g[k].sort(byName).forEach(c=>{const s=stOf(c),o=marks[c.cad]?.obs,a=autoSt(c);
 const lab=a==='AF'?`⛔ - Afastado${c.motivo?' ('+c.motivo+')':''}`:a==='FE'?`🏖️ - Férias${c.feriasFim?' (até '+brd(c.feriasFim)+')':''}`:s?`${SM[s].e} - ${SM[s].t}${o?' ('+o+')':''}`:'⚪ - Não marcado';
-t+=`${tc(c.nome)}${c.empresa?' ('+c.empresa+')':''} ${lab}\n`})});return t.trim()}
+t+=`${tc(c.nome)}${isTerc(c)?' ('+c.empresa+')':''} ${lab}\n`})});return t.trim()}
 
 function qlBox(all){const row=(lab,l,cls='')=>{const q=ql(l),p=q.t?Math.round(q.pr/q.t*100):0;
 return `<div class="l ${cls}">${esc(lab)}</div><div class="v ${cls}">${q.pr}<small>/${q.t}</small></div><div class="m"><i style="width:${p}%"></i></div>`};
-const mix=all.some(c=>c.empresa)&&all.some(c=>!c.empresa);
-return `<div class="ql">${funcsOf(all).map(f=>row(funcPlural(f),all.filter(c=>funcKey(c)===f))).join('')}${mix?row('Próprios',all.filter(c=>!c.empresa),'tot')+row('Terceiros',all.filter(c=>c.empresa)):''}${row('Total',all,mix?'':'tot')}</div>`}
+const mix=all.some(isTerc)&&all.some(c=>!isTerc(c));
+return `<div class="ql">${funcsOf(all).map(f=>row(funcPlural(f),all.filter(c=>funcKey(c)===f))).join('')}${mix?row('Dufrio',all.filter(c=>!isTerc(c)),'tot')+row('Célere',all.filter(isTerc)):''}${row('Total',all,mix?'':'tot')}</div>`}
 
 const waBtns=(enc,sm)=>isAndroid?`<a class="btn pri${sm?' sm':''}" href="intent://send?text=${enc}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;end">${sm?'Business':'WhatsApp Business'}</a><a class="btn pri${sm?' sm':''}" style="background:var(--ok);border-color:var(--ok)" href="intent://send?text=${enc}#Intent;scheme=whatsapp;package=com.whatsapp;end">${sm?'Pessoal':'WhatsApp pessoal'}</a>`
 :`<a class="btn pri${sm?' sm':''}" target="_blank" rel="noopener" href="https://wa.me/?text=${enc}">${sm?'WhatsApp':'Enviar no WhatsApp'}</a>`;
-function ausencias(){const all=(roster||[]).filter(c=>inScope(c)&&(!vinc||(vinc==='T'?!!c.empresa:!c.empresa))),r=resumo(all),q=ql(all);
-const d=opDate.toLocaleDateString('pt-BR');let t=`RELATÓRIO DE AUSÊNCIAS – ${d}\n${escopoNome()}${vinc?' · '+(vinc==='T'?'Terceiros':'Próprios'):''}\n\n`;
+function ausencias(){const all=(roster||[]).filter(c=>inScope(c)&&(!vinc||(vinc==='T'?isTerc(c):!isTerc(c)))),r=resumo(all),q=ql(all);
+const d=opDate.toLocaleDateString('pt-BR');let t=`RELATÓRIO DE AUSÊNCIAS – ${d}\n${escopoNome()}${vinc?' · '+VINC_N[vinc]:''}\n\n`;
 t+=`RESUMO\nQL total: ${q.t}\nPresentes: ${q.pr} (${r.pct}% dos esperados)\nAusentes: ${r.F}\nAtrasos: ${r.A}\nAtestados: ${r.AT}\nFolga/Férias: ${r.FO}\nAfastados: ${r.AF}\nSem marcação: ${r.pend}\n`;
 const secs=[['F','AUSENTES'],['AT','ATESTADOS'],['A','ATRASOS'],['FO','FOLGAS E FÉRIAS'],['AF','AFASTADOS']];
 secs.forEach(([k,n])=>{const l=all.filter(c=>stOf(c)===k).sort((a,b)=>grupo(a).localeCompare(grupo(b))||byName(a,b));if(!l.length)return;
 t+=`\n${n} (${l.length})\n`;l.forEach(c=>{const o=marks[c.cad]?.obs;const ex=k==='AF'?(c.motivo||''):k==='FO'&&autoSt(c)==='FE'?'Férias'+(c.feriasFim?' até '+brd(c.feriasFim):''):(o||'');
-t+=`- ${tc(c.nome)}${c.empresa?' ('+c.empresa+')':''} | ${gName(grupo(c))} | ${tc(c.cargo)} | ${TURNO_N[turnoOf(c)]} ${c.jornada||''}${ex?' | '+ex:''}\n`})});
+t+=`- ${tc(c.nome)}${isTerc(c)?' ('+c.empresa+')':''} | ${gName(grupo(c))} | ${tc(c.cargo)} | ${TURNO_N[turnoOf(c)]} ${c.jornada||''}${ex?' | '+ex:''}\n`})});
 const pend=all.filter(c=>!stOf(c));if(pend.length){t+=`\nSEM MARCAÇÃO (${pend.length})\n`;const bs={};pend.forEach(c=>(bs[grupo(c)]=(bs[grupo(c)]||0)+1));Object.entries(bs).sort().forEach(([s,n])=>t+=`- ${gName(s)}: ${n}\n`)}
 t+=`\nPOR SETOR (presentes/QL)\n`;visGroups().forEach(g=>{const l=all.filter(c=>grupo(c)===g);if(!l.length)return;const qq=ql(l),rr=resumo(l);t+=`- ${gName(g)}: ${qq.pr}/${qq.t} · ${rr.F} ausente(s)\n`});
 return t.trim()}
@@ -446,10 +449,10 @@ function ocorr(all){const o={F:0,AT:1,A:2,FO:3};return all.filter(c=>!autoSt(c)&
 const fixoTipo=c=>c.afastado?(c.motivo||'Afastado'):'Férias';
 const fixoPer=c=>c.afastado?'':(c.feriasIni&&c.feriasFim?`${brd(c.feriasIni)} a ${brd(c.feriasFim)}`:'');
 function tabAus(all){return{head:['Nome','Cadastro','Setor','Função','Turno','Ocorrência','Motivo / observação','Marcado por'],
-rows:ocorr(all).map(c=>{const m=marks[c.cad]||{};return[tc(c.nome)+(c.empresa?' ('+c.empresa+')':''),String(c.cad).replace(/^T-/,''),gName(grupo(c)),tc(c.cargo),`${TURNO_N[turnoOf(c)]} ${c.jornada||''}`.trim(),SM[stOf(c)].t,m.obs||'',m.por?`${m.por} ${new Date(m.em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`:'']}),
+rows:ocorr(all).map(c=>{const m=marks[c.cad]||{};return[tc(c.nome)+(isTerc(c)?' ('+c.empresa+')':''),String(c.cad).replace(/^T-/,''),gName(grupo(c)),tc(c.cargo),`${TURNO_N[turnoOf(c)]} ${c.jornada||''}`.trim(),SM[stOf(c)].t,m.obs||'',m.por?`${m.por} ${new Date(m.em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`:'']}),
 st:ocorr(all).map(stOf)}}
 function tabFix(all){return{head:['Nome','Cadastro','Setor','Função','Turno','Situação','Período / retorno','Observação'],
-rows:fixos(all).map(c=>[tc(c.nome)+(c.empresa?' ('+c.empresa+')':''),String(c.cad).replace(/^T-/,''),gName(grupo(c)),tc(c.cargo),`${TURNO_N[turnoOf(c)]} ${c.jornada||''}`.trim(),fixoTipo(c),fixoPer(c),c.sit&&norm(c.sit)!=='TRABALHANDO'?tc(c.sit):'']),
+rows:fixos(all).map(c=>[tc(c.nome)+(isTerc(c)?' ('+c.empresa+')':''),String(c.cad).replace(/^T-/,''),gName(grupo(c)),tc(c.cargo),`${TURNO_N[turnoOf(c)]} ${c.jornada||''}`.trim(),fixoTipo(c),fixoPer(c),c.sit&&norm(c.sit)!=='TRABALHANDO'?tc(c.sit):'']),
 st:fixos(all).map(c=>c.afastado?'AF':'FO')}}
 const thtml=(t,titulo,cor)=>`<table style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:13px;min-width:600px"><caption style="text-align:left;font-weight:bold;font-size:15px;padding:6px 0;color:#0f1e33">${esc(titulo)}</caption><thead><tr>${t.head.map(h=>`<th style="background:${cor};color:#fff;text-align:left;padding:7px 10px;border:1px solid ${cor}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r,i)=>`<tr style="background:${i%2?'#f4f7fb':'#ffffff'}">${r.map((v,j)=>`<td style="padding:6px 10px;border:1px solid #dde5ef;color:${j===5?(STC[t.st[i]]||FIX.af):'#0f1e33'};${j===5?'font-weight:bold;':''}">${esc(v)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${t.head.length}" style="padding:8px 10px;border:1px solid #dde5ef;color:#62718a">Nenhum registro.</td></tr>`}</tbody></table>`;
 const ttsv=t=>[t.head,...t.rows].map(r=>r.map(v=>String(v).replace(/\t|\n/g,' ')).join('\t')).join('\n');
@@ -471,7 +474,7 @@ if(roster===null){$('email').innerHTML='<div class="empty">Carregando…</div>';
 const all=(roster||[]).filter(c=>inScope(c)&&okTurno(c)),r=resumo(all),q=ql(all);
 const abs=r.esp?Math.round((r.F+r.AT)/r.esp*100):0,base=r.tot-r.AF-r.FO,prog=base?Math.round((base-r.pend)/base*100):0;
 const d=opDate.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
-const filtros=[escopoNome(),turno?'Turno '+turnoNome():'Todos os turnos',vinc?(vinc==='T'?'Terceiros':'Próprios'):''].filter(Boolean).join(' · ');
+const filtros=[escopoNome(),turno?'Turno '+turnoNome():'Todos os turnos',vinc?VINC_N[vinc]:''].filter(Boolean).join(' · ');
 const seg=[{n:'Presentes',v:r.P,c:FIX.ok},{n:'Atrasos',v:r.A,c:FIX.warn},{n:'Ausentes',v:r.F,c:FIX.bad},{n:'Atestados',v:r.AT,c:FIX.info},{n:'Folga/Férias',v:r.FO,c:FIX.off},{n:'Afastados',v:r.AF,c:FIX.af},{n:'Sem marcação',v:r.pend,c:FIX.ln}].filter(x=>x.v);
 let off=0;const C=2*Math.PI*52;const ring=seg.map(x=>{const len=C*x.v/(r.tot||1),el=`<circle cx="64" cy="64" r="52" fill="none" stroke="${x.c}" stroke-width="18" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 64 64)"/>`;off+=len;return el}).join('');
 const setores=visGroups().map(g=>{const l=all.filter(c=>grupo(c)===g);if(!l.length)return null;return{g,rr:resumo(l),qq:ql(l)}}).filter(Boolean).sort((a,b)=>a.rr.pct-b.rr.pct||a.g.localeCompare(b.g));
@@ -517,7 +520,7 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>b.dataset.tab==
 /* ---------- início ---------- */
 function renderInicio(){
 if(roster===null){$('inicio').innerHTML='<div class="empty">Carregando…</div>';return}
-const base=(roster||[]).filter(c=>inScope(c)&&(!vinc||(vinc==='T'?!!c.empresa:!c.empresa)));
+const base=(roster||[]).filter(c=>inScope(c)&&(!vinc||(vinc==='T'?isTerc(c):!isTerc(c))));
 if(!base.length){$('inicio').innerHTML='<div class="empty">Nenhum colaborador cadastrado. Importe a planilha na aba Equipe.</div>';return}
 const T=['M','T','N'].filter(t=>base.some(c=>turnoOf(c)===t)||t!=='N').map(t=>{const all=base.filter(c=>turnoOf(c)===t),r=resumo(all),q=ql(all),b2=r.tot-r.AF-r.FO;return{t,all,r,q,prog:b2?Math.round((b2-r.pend)/b2*100):0}});
 const duo=f=>`<div class="duo n${T.length}">${T.map(f).join('')}</div>`;
@@ -553,12 +556,12 @@ const hue=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))%360;re
 const sitOf=c=>c.afastado?'AF':(c.ferias||emFerias(c))?'FE':'AT';
 const SIT_N={AT:'Ativo',FE:'Férias',AF:'Afastado'};
 function eqList(){const qq=norm(q);return roster.filter(c=>(!qq||norm(c.nome).includes(qq)||String(c.cad).includes(qq)||norm(c.cargo).includes(qq))
-&&(!eqF.setor||grupo(c)===eqF.setor)&&(!eqF.turno||turnoOf(c)===eqF.turno)&&(!eqF.vinc||(eqF.vinc==='P'?!c.empresa:c.empresa===eqF.vinc))&&(!eqF.sit||sitOf(c)===eqF.sit)&&(!eqF.gestor||c.gestor===eqF.gestor)&&(!eqF.lider||(eqF.lider==='_none'?!c.lider:c.lider===eqF.lider)))
+&&(!eqF.setor||grupo(c)===eqF.setor)&&(!eqF.turno||turnoOf(c)===eqF.turno)&&(!eqF.vinc||(eqF.vinc==='P'?!isTerc(c):c.empresa===eqF.vinc))&&(!eqF.sit||sitOf(c)===eqF.sit)&&(!eqF.gestor||c.gestor===eqF.gestor)&&(!eqF.lider||(eqF.lider==='_none'?!c.lider:c.lider===eqF.lider)))
 .sort((a,b)=>grupo(a).localeCompare(grupo(b))||turnoOf(a).localeCompare(turnoOf(b))||byName(a,b))}
 function renderEquipe(){
 if(roster===null){$('equipe').innerHTML='<div class="empty">Carregando…</div>';return}
 if(!isAdm()){$('equipe').innerHTML='<div class="box meta">Para editar a equipe ou importar a planilha, escolha "Visão geral (todos)" em "Ver como", no menu.</div>';return}
-const l=eqList(),setores=[...new Set(roster.map(grupo))].sort(),emps=[...new Set(roster.map(c=>c.empresa).filter(Boolean))].sort();
+const l=eqList(),setores=[...new Set(roster.map(grupo))].sort(),emps=[...new Set(roster.filter(isTerc).map(c=>c.empresa))].sort();
 for(const k of [...sel])if(!roster.some(c=>c.cad===k))sel.delete(k);
 const allSel=l.length&&l.every(c=>sel.has(c.cad));
 const cnt=(f)=>roster.filter(f).length;
@@ -573,7 +576,7 @@ ${editing==='_new'?form({filial:'8',escala:'SEG a SEX'},true):''}
  <label class="lbl">Buscar<input class="sel" id="qe" placeholder="Nome, cadastro ou função" value="${esc(q)}"></label>
  <label class="lbl kf">Setor<select class="sel" data-f="setor">${opt('','Todos ('+setores.length+')',eqF.setor)}${setores.map(s=>opt(s,gName(s)+' · '+cnt(c=>grupo(c)===s),eqF.setor)).join('')}</select></label>
  <label class="lbl kf">Turno<select class="sel" data-f="turno">${opt('','Todos',eqF.turno)}${['M','T','N'].map(t=>opt(t,TURNO_N[t]+' · '+cnt(c=>turnoOf(c)===t),eqF.turno)).join('')}</select></label>
- <label class="lbl kf">Vínculo<select class="sel" data-f="vinc">${opt('','Todos',eqF.vinc)}${opt('P','Próprios · '+cnt(c=>!c.empresa),eqF.vinc)}${emps.map(e=>opt(e,e+' · '+cnt(c=>c.empresa===e),eqF.vinc)).join('')}</select></label>
+ <label class="lbl kf">Vínculo<select class="sel" data-f="vinc">${opt('','Todos',eqF.vinc)}${opt('P','Dufrio · '+cnt(c=>!isTerc(c)),eqF.vinc)}${emps.map(e=>opt(e,e+' · '+cnt(c=>c.empresa===e),eqF.vinc)).join('')}</select></label>
  <label class="lbl kf">Gestor<select class="sel" data-f="gestor">${opt('','Todos',eqF.gestor)}${[...new Set([...cfg.gestores,...roster.map(c=>c.gestor)].filter(Boolean))].sort().map(g=>opt(g,tc(g)+' · '+cnt(c=>c.gestor===g),eqF.gestor)).join('')}</select></label>
  <label class="lbl kf">Liderança<select class="sel" data-f="lider">${opt('','Todas',eqF.lider)}${[...new Set([...cfg.liderancas,...roster.map(c=>c.lider)].filter(Boolean))].sort().map(g=>opt(g,tc(g)+' · '+cnt(c=>c.lider===g),eqF.lider)).join('')}${opt('_none','Sem liderança · '+cnt(c=>!c.lider),eqF.lider)}</select></label>
  <label class="lbl">Situação<select class="sel" data-f="sit">${opt('','Todas',eqF.sit)}${Object.entries(SIT_N).map(([k,n])=>opt(k,n+' · '+cnt(c=>sitOf(c)===k),eqF.sit)).join('')}</select></label>
@@ -582,7 +585,7 @@ ${sel.size?`<div class="bulk"><div class="row"><b>${sel.size} selecionado(s)</b>
 <div class="bg">
  <label class="lbl kf">Setor<input class="sel" id="b_setor" list="dlS" placeholder="manter"></label>
 <label class="lbl kf">Horário (define o turno)<select class="sel" id="b_jornada"><option value="">manter</option>${optsFor('jornada').map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></label>
- <label class="lbl kf">Vínculo<select class="sel" id="b_vinc"><option value="">manter</option><option value="P">Próprio</option>${emps.map(e=>`<option value="${esc(e)}">${esc(e)}</option>`).join('')}<option value="_novo">Outra empresa…</option></select></label>
+ <label class="lbl kf">Vínculo<select class="sel" id="b_vinc"><option value="">manter</option><option value="P">Dufrio</option>${emps.map(e=>`<option value="${esc(e)}">${esc(e)}</option>`).join('')}<option value="_novo">Outra empresa…</option></select></label>
 <label class="lbl ">Escala<select class="sel" id="b_escala"><option value="">manter</option>${optsFor('escala').map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></label>
  <label class="lbl kf">Gestor<select class="sel" id="b_gestor"><option value="">manter</option>${optsFor('gestor').map(x=>`<option value="${esc(x)}">${esc(tc(x))}</option>`).join('')}</select></label>
  <label class="lbl kf">Liderança<select class="sel" id="b_lider"><option value="">manter</option>${optsFor('lider').map(x=>`<option value="${esc(x)}">${esc(tc(x))}</option>`).join('')}<option value="_none">— sem liderança —</option></select></label>
@@ -599,7 +602,7 @@ ${dl('dlS',roster.map(c=>c.setor))}${dl('dlG',roster.map(c=>c.gestor))}${dl('dlC
 <td><b>${esc(tc(c.nome))}</b><small>${esc(String(c.cad).replace(/^T-/,''))}${c.filial?' · Filial '+esc(c.filial):''}</small></td>
 <td class="k"><span class="chip" style="--h:${hue(g)}">${esc(gName(g))}</span><input class="ie" data-ie="setor" data-c="${esc(c.cad)}" list="dlS" value="${esc(c.setor)}" aria-label="Setor"></td>
 <td class="k"><span class="tb ${t}">${TURNO_N[t]}</span><input class="ie" data-ie="jornada" data-c="${esc(c.cad)}" list="dlJ" value="${esc(c.jornada||'')}" aria-label="Horário"></td>
-<td class="k"><span class="vb ${c.empresa?'t':''}">${c.empresa?esc(c.empresa):'Próprio'}</span><input class="ie" data-ie="empresa" data-c="${esc(c.cad)}" list="dlE" value="${esc(c.empresa||'')}" placeholder="Próprio" aria-label="Empresa (vazio = próprio)"></td>
+<td class="k"><span class="vb ${isTerc(c)?'t':''}">${c.empresa?esc(tc(c.empresa)):'Dufrio'}</span><input class="ie" data-ie="empresa" data-c="${esc(c.cad)}" list="dlE" value="${esc(c.empresa||'')}" placeholder="Dufrio" aria-label="Empresa (vazio = Dufrio)"></td>
 <td class="k">${esc(tc(c.gestor||'—'))}<small>${c.lider?'Líder: '+esc(tc(c.lider)):'<span style="color:var(--warn)">sem liderança</span>'}</small></td><td>${esc(tc(c.cargo))}</td><td>${esc(c.escala||'')}</td>
 <td><span class="sb ${s}">${SIT_N[s]}</span>${c.afastado&&c.motivo?`<small>${esc(c.motivo)}</small>`:s==='FE'&&c.feriasFim?`<small>até ${brd(c.feriasFim)}</small>`:''}</td>
 <td><button class="btn sm" data-ed="${esc(c.cad)}">${editing===c.cad?'Fechar':'Editar'}</button></td></tr>
@@ -704,14 +707,14 @@ if(!imp)return `<div class="box"><h2>Atualizar base pela planilha</h2><div class
 <div class="bar"><label class="btn pri" for="arq">Escolher planilha</label><input type="file" id="arq" accept=".xlsx,.xlsm,.xls,.csv" hidden></div><div class="meta" id="impSt"></div></div>`;
 const cur=new Map(roster.map(c=>[c.cad,c])),nw=new Map(imp.rows.map(c=>[c.cad,c]));
 const novos=imp.rows.filter(c=>!cur.has(c.cad)),sai=roster.filter(c=>!nw.has(c.cad)),alt=imp.rows.filter(c=>{const o=cur.get(c.cad);return o&&['nome','cargo','setor','jornada','escala','gestor','atividade'].some(k=>(o[k]||'')!==(c[k]||''))});
-const set={};imp.rows.forEach(c=>set[c.setor]=(set[c.setor]||0)+1);const nT=imp.rows.filter(c=>c.empresa).length;
+const set={};imp.rows.forEach(c=>set[c.setor]=(set[c.setor]||0)+1);const nT=imp.rows.filter(isTerc).length;
 const li=(arr,n=8)=>arr.slice(0,n).map(c=>esc(tc(c.nome))).join(', ')+(arr.length>n?` e mais ${arr.length-n}`:'');
 return `<div class="box"><h2>Conferir importação</h2>
 <div class="meta">Arquivo: ${esc(imp.file)}. Marque as abas que entram no app:</div>
-<div class="abas">${imp.sheets.map((x,i)=>`<label class="aba"><input type="checkbox" data-sh="${i}" ${x.on?'checked':''}><span><b>${esc(x.name)}</b> · ${x.parsed.rows.length} pessoas${isTerc(x.name)?' · terceirizados':''}</span></label>`).join('')}</div>
+<div class="abas">${imp.sheets.map((x,i)=>`<label class="aba"><input type="checkbox" data-sh="${i}" ${x.on?'checked':''}><span><b>${esc(x.name)}</b> · ${x.parsed.rows.length} pessoas${isTercAba(x.name)?' · terceirizados':''}</span></label>`).join('')}</div>
 <div class="kps" style="margin:10px 0"><div class="kp"><b>${imp.rows.length}</b><span>colaboradores</span></div><div class="kp"><b style="color:var(--ok)">${novos.length}</b><span>novos</span></div><div class="kp"><b style="color:var(--warn)">${alt.length}</b><span>alterados</span></div><div class="kp"><b style="color:var(--bad)">${sai.length}</b><span>saem da base</span></div></div>
 ${novos.length?`<p class="meta"><b>Novos:</b> ${li(novos)}</p>`:''}${sai.length?`<p class="meta"><b>Saem:</b> ${li(sai)}</p>`:''}
-<p class="meta"><b>Vínculo:</b> ${imp.rows.length-nT} próprios · ${nT} terceirizados</p>
+<p class="meta"><b>Vínculo:</b> ${imp.rows.length-nT} Dufrio · ${nT} Célere/terceiros</p>
 <p class="meta"><b>Setores (${Object.keys(set).length}):</b> ${Object.entries(set).sort().map(([s,n])=>`${esc(gName(s))} ${n}`).join(' · ')}</p>
 ${imp.skip?`<p class="meta">${imp.skip} linha(s) sem nome ou cadastro foram ignoradas.</p>`:''}
 <div class="bar"><button class="btn pri" id="impOk">Substituir a base</button><button class="btn" id="impNo">Cancelar</button></div>
@@ -725,9 +728,9 @@ function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{c
 const HMAP={cad:['CADASTRO','MATRICULA'],nome:['COLABORADOR','NOME'],cargo:['TIPO DE CARGO','CARGO','FUNCAO'],atividade:['ATIVIDADE'],setor:['SETOR'],gestor:['GESTORES','GESTOR'],sit:['SITUACAO'],filial:['COD. FILIAL','COD FILIAL','FILIAL'],jornada:['JORNADA','HORARIO'],escala:['ESCALA'],part:['PARTICULARIDADES'],lider:['LIDERANCA','LIDER','LIDER IMEDIATO','LIDERES'],fi:['INICIO FERIAS1','INICIO FERIAS'],ff:['FIM FERIAS1','FIM FERIAS']};
 function toISO(v){if(v==null||v==='')return '';if(typeof v==='number'){if(v<20000)return '';const d=new Date(Math.round((v-25569)*864e5));return ymd(new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()))}
 if(v instanceof Date)return ymd(v);const m=String(v).match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(!m)return '';const y=m[3].length===2?'20'+m[3]:m[3];return `${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`}
-const isTerc=n=>/CELERE|TERCEIR/.test(norm(n));
+const isTercAba=n=>/CELERE|TERCEIR/.test(norm(n));
 function parseSheet(sh){const idx={};for(const[k,alts]of Object.entries(HMAP)){idx[k]=sh.h.findIndex(x=>alts.includes(x));if(idx[k]<0)idx[k]=sh.h.findIndex(x=>alts.some(a=>x.startsWith(a)))}
-const terc=isTerc(sh.name),emp=terc?tc(sh.name.replace(/^\s*QL\s*[-–]?\s*/i,'')).trim()||'Terceiro':'';
+const terc=isTercAba(sh.name),emp=terc?tc(sh.name.replace(/^\s*QL\s*[-–]?\s*/i,'')).trim()||'Terceiro':'';
 const out=[];let skip=0;
 for(const r of sh.rows.slice(sh.hi+1)){const g=k=>idx[k]>=0?r[idx[k]]:'';let id=String(g('cad')).trim().replace(/\.0$/,'');const nome=String(g('nome')).trim();
 if(!nome){if(id)skip++;continue}
@@ -746,10 +749,10 @@ async function lerPlanilha(file){const st=$('impSt');st.textContent='Lendo plani
 try{await loadXLSX();const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});const sheets=[];
 for(const name of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:true,defval:''});
 for(let i=0;i<Math.min(rows.length,25);i++){const h=rows[i].map(norm);const temNome=h.some(x=>x==='COLABORADOR'||x==='NOME'||x.startsWith('NOME DO'));
-if(temNome&&(h.some(x=>x.startsWith('CADASTRO')||x.startsWith('MATRICULA'))||isTerc(name))){const sh={name,rows,hi:i,h};sh.parsed=parseSheet(sh);if(sh.parsed.rows.length)sheets.push(sh);break}}}
+if(temNome&&(h.some(x=>x.startsWith('CADASTRO')||x.startsWith('MATRICULA'))||isTercAba(name))){const sh={name,rows,hi:i,h};sh.parsed=parseSheet(sh);if(sh.parsed.rows.length)sheets.push(sh);break}}}
 if(!sheets.length)throw new Error('não achei uma aba com a coluna COLABORADOR (ou NOME)');
-const main=sheets.filter(x=>!isTerc(x.name)).sort((a,b)=>b.parsed.rows.length-a.parsed.rows.length)[0];
-sheets.forEach(x=>x.on=x===main||isTerc(x.name));
+const main=sheets.filter(x=>!isTercAba(x.name)).sort((a,b)=>b.parsed.rows.length-a.parsed.rows.length)[0];
+sheets.forEach(x=>x.on=x===main||isTercAba(x.name));
 imp={file:file.name,sheets};buildImp();renderEquipe()}
 catch(err){st.textContent='Não deu: '+err.message}}
 
@@ -794,7 +797,7 @@ let tema=ls.get('tema','');
 const applyTema=()=>{tema?document.documentElement.dataset.theme=tema:delete document.documentElement.dataset.theme;document.querySelectorAll('#tema button').forEach(b=>{b.classList.toggle('on',b.dataset.th===tema);b.setAttribute('aria-pressed',b.dataset.th===tema)})};
 applyTema();
 $('tema').onclick=e=>{const b=e.target.closest('button');if(b){tema=b.dataset.th;ls.set('tema',tema);applyTema()}};
-function renderFil(v){const p=v==='equipe'||v==='config'?[]:[`👁 ${escopoNome()}`];if(v!=='equipe'&&v!=='inicio'&&v!=='config')p.push(turno?'🕐 '+turnoNome():'🕐 Todos os turnos');if(vinc&&v!=='equipe')p.push(vinc==='T'?'🤝 Terceiros':'🏢 Próprios');if(v==='chamada')p.push(pendOnly?'⚠️ Só pendentes':team?'👥 '+gName(team):'');
+function renderFil(v){const p=v==='equipe'||v==='config'?[]:[`👁 ${escopoNome()}`];if(v!=='equipe'&&v!=='inicio'&&v!=='config')p.push(turno?'🕐 '+turnoNome():'🕐 Todos os turnos');if(vinc&&v!=='equipe')p.push(vinc==='T'?'🤝 '+VINC_N.T:'🏢 '+VINC_N.P);if(v==='chamada')p.push(pendOnly?'⚠️ Só pendentes':team?'👥 '+gName(team):'');
 $('fil').innerHTML=p.filter(Boolean).map(t=>`<button type="button">${esc(t)}</button>`).join('')}
 $('fil').onclick=()=>setOpen(true);
 turno=ls.get('turno','');turno=['M','T','N'].filter(t=>turno.includes(t)).join('');if(turno.length===3)turno='';
