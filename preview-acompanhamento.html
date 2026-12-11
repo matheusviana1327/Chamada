@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b4ea2">
+<meta name="robots" content="noindex">
+<title>Prévia · Acompanhamento</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0a1220);--card:light-dark(#fff,#111c2e);--ink:light-dark(#0f1e33,#e6eef9);--mut:light-dark(#62718a,#93a4bd);--ln:light-dark(#e3e9f2,#1f2c42);--g:#0b4ea2;--g2:#1b6fd1;--ok:light-dark(#11865a,#3fcf8e);--bad:light-dark(#e2483a,#ff7a6b);--warn:light-dark(#c27a00,#f3b13b);--info:light-dark(#2563c9,#6ea2ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.15}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(160deg,var(--g),var(--g2));color:#fff;height:56px;display:flex;align-items:center;gap:8px;padding:0 12px}
+.top h1{font-size:18px;font-weight:600;flex:1}.top small{opacity:.85;font-size:13px}
+.demo{background:light-dark(#fff6e0,#3a2a08);color:light-dark(#7a5200,#f3c56b);font-size:13px;padding:8px 14px;text-align:center}
+.wrap{max-width:980px;margin:0 auto;padding:12px 14px 40px;display:grid;gap:12px}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px}
+.meta{font-size:13px;color:var(--mut)}
+.sim{display:grid;gap:6px}.sim .row{display:flex;justify-content:space-between;align-items:baseline}.sim b{font:700 22px "Inter Tight",sans-serif}
+.sim input{width:100%;accent-color:var(--g)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--ln);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;min-height:36px}.chips button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.hero{background:linear-gradient(150deg,var(--g),var(--g2));color:#fff;border-radius:16px;padding:16px;display:grid;gap:12px}
+.hero h2{font-size:20px}.hero p{margin:0;opacity:.9;font-size:14px}
+.kps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kp{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 10px}.kp b{display:block;font:700 24px/1.1 "Inter Tight",sans-serif}.kp span{font-size:12px;opacity:.9}
+@media(max-width:520px){.kps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sup{padding:0;overflow:hidden}
+.sh{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--ln);background:light-dark(#f7f9fd,#0f1a2c)}
+.sh h3{font-size:15px;flex:1}.sh .pct{font:700 18px "Inter Tight",sans-serif}
+.bar{height:8px;border-radius:4px;background:var(--ln);overflow:hidden;width:110px;flex:none}.bar i{display:block;height:100%;background:var(--ok)}
+.ld{border-bottom:1px solid var(--ln)}.ld:last-child{border:0}
+.lr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;width:100%;border:0;background:transparent;text-align:left}
+.ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff;font-weight:700}
+.ok{background:var(--ok)}.and{background:var(--warn)}.nao{background:var(--mut)}.atr{background:var(--bad)}
+.lr b{display:block;font-size:15px;color:var(--ink)}.lr span{font-size:13px;color:var(--mut)}
+.lr .nr{text-align:right;white-space:nowrap}.lr .nr b{font:700 17px "Inter Tight",sans-serif}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.tag.atr{background:light-dark(#fdecea,#3a1a17);color:var(--bad)}.tag.and{background:light-dark(#fff2d9,#3a2a08);color:var(--warn)}.tag.ok{background:light-dark(#e3f5ec,#123526);color:var(--ok)}.tag.nao{background:light-dark(#eef0f2,#2a3038);color:var(--mut)}
+.det{padding:0 14px 14px 52px}.det ul{margin:6px 0 10px;padding-left:18px;font-size:14px}.det li{margin:3px 0}.det li small{color:var(--mut)}
+.btn{border:1px solid var(--g);background:var(--g);color:#fff;border-radius:10px;min-height:40px;padding:0 14px;font-weight:600;font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f1e33;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut)}.lg span{display:flex;align-items:center;gap:5px}.lg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+</style>
+</head>
+<body>
+<header class="top"><h1>Acompanhamento</h1><small id="hj"></small></header>
+<div class="demo">Prévia com dados fictícios · só para visualizar · não mexe no app de verdade</div>
+<main class="wrap">
+ <section class="box sim"><div class="row"><span class="meta">Simular horário do dia</span><b id="hr"></b></div>
+  <input type="range" id="rg" min="360" max="1380" step="10" value="530" aria-label="Horário simulado">
+  <div class="meta">Arraste para ver como os status mudam ao longo do dia (07h, 08h, 11h50, 22h…).</div></section>
+ <section class="hero"><div><h2 id="ht"></h2><p id="hp"></p></div><div class="kps" id="kps"></div></section>
+ <div class="chips" id="flt"></div>
+ <div class="lg"><span><i class="atr"></i>Atrasada (passou 1h da entrada)</span><span><i class="and"></i>Em andamento</span><span><i class="nao"></i>Não iniciada</span><span><i class="ok"></i>Concluída</span></div>
+ <div id="lista" style="display:grid;gap:12px"></div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* dados fictícios */
+const NOMES=['Ana Souza','Bruno Lima','Carla Dias','Diego Rocha','Elisa Melo','Fábio Nunes','Gisele Ramos','Hugo Prado','Iara Costa','João Pires','Karina Alves','Lucas Moura','Marta Reis','Nilo Santos','Otávio Cruz','Paula Gomes','Renan Faria','Sara Lopes','Tiago Bastos','Úrsula Vaz','Vitor Neves','Wesley Duarte','Yara Teles','Zeca Martins'];
+const SUP=[
+ {n:'Supervisor A',l:[['Líder 1','Recebimento',420,12,[ [0,450],[1,452],[2,455],[3,458],[4,460],[5,463],[6,466],[7,470],[8,475],[9,480],[10,481],[11,483] ]],['Líder 2','Transferência',480,10,[[0,500],[1,505],[2,510],[3,515],[4,520],[5,540]]],['Líder 3','Transferência',710,8,[]]]},
+ {n:'Supervisor B',l:[['Líder 4','Estoque',420,15,[]],['Líder 5','Empilhadeira',420,6,[[0,440],[1,441],[2,442],[3,443],[4,444],[5,445]]],['Líder 6','Inventário',1320,9,[]]]},
+ {n:'Supervisor C',l:[['Líder 7','Ciclo do Pedido',480,14,[[0,545],[1,546],[2,548]]],['Líder 8','Loja',540,7,[[0,560],[1,562],[2,600],[3,601],[4,602],[5,603],[6,604]]],['Líder 9','Ciclo do Pedido',710,11,[[0,760],[1,762],[2,765],[3,770],[4,775],[5,778],[6,780],[7,800],[8,805],[9,810],[10,812]]]]}
+];
+let k=0;const sup=SUP.map(s=>({n:s.n,l:s.l.map(([n,setor,ini,qt,mk])=>{const m=new Map(mk);return{n,setor,ini,ppl:Array.from({length:qt},(_,i)=>({nome:NOMES[(k++)%NOMES.length],at:m.has(i)?m.get(i):null}))}})}));
+const hhmm=m=>`${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+const TURNO=m=>m>=1320||m<300?'Madrugada':m>=710?'Tarde':'Manhã';
+let now=530,fil='',open=new Set();
+function stat(L){if(now<L.ini)return null;const tot=L.ppl.length,feit=L.ppl.filter(p=>p.at!=null&&p.at<=now),fal=L.ppl.filter(p=>!(p.at!=null&&p.at<=now)),last=feit.reduce((a,p)=>Math.max(a,p.at),0);
+let st=fal.length===0?'ok':feit.length===0?'nao':'and';if(st!=='ok'&&now>=L.ini+60)st='atr';return{tot,feit:feit.length,fal,last,st,corte:L.ini+60}}
+const ICON={ok:'✓',and:'…',nao:'–',atr:'!'},NOME={ok:'concluída',and:'em andamento',nao:'não iniciada',atr:'atrasada'},ORD={atr:0,nao:1,and:2,ok:3};
+function render(){$('hr').textContent=hhmm(now);
+const all=sup.flatMap(s=>s.l.map(L=>({s,L,x:stat(L)}))).filter(o=>o.x);
+const c={ok:0,and:0,nao:0,atr:0};all.forEach(o=>c[o.x.st]++);
+$('ht').textContent=`${c.ok} de ${all.length} líderes concluíram a chamada`;
+$('hp').textContent=all.length?`Turnos já iniciados às ${hhmm(now)} · ${all.reduce((a,o)=>a+o.x.fal.length,0)} colaboradores sem marcação`:'Nenhum turno começou ainda';
+$('kps').innerHTML=[['Atrasadas',c.atr],['Não iniciadas',c.nao],['Em andamento',c.and],['Concluídas',c.ok]].map(([n,v])=>`<div class="kp"><b>${v}</b><span>${n}</span></div>`).join('');
+$('flt').innerHTML=[['','Todos'],['atr','Só atrasados'],['pend','Pendentes'],['ok','Concluídos']].map(([v,n])=>`<button data-f="${v}" class="${fil===v?'on':''}">${n}</button>`).join('');
+$('lista').innerHTML=sup.map(s=>{let ls=s.l.map(L=>({L,x:stat(L)})).filter(o=>o.x);
+const tot=ls.reduce((a,o)=>a+o.x.tot,0),fe=ls.reduce((a,o)=>a+o.x.feit,0),pct=tot?Math.round(fe/tot*100):0;
+ls=ls.filter(o=>!fil||(fil==='atr'?o.x.st==='atr':fil==='pend'?o.x.st!=='ok':o.x.st==='ok')).sort((a,b)=>ORD[a.x.st]-ORD[b.x.st]);
+if(!ls.length)return '';
+return `<section class="box sup"><div class="sh"><h3>${esc(s.n)}</h3><div class="bar"><i style="width:${pct}%"></i></div><span class="pct">${pct}%</span></div>
+${ls.map(({L,x})=>{const id=s.n+L.n,op=open.has(id);return `<div class="ld"><button class="lr" data-o="${esc(id)}" aria-expanded="${op}"><span class="ic ${x.st}">${ICON[x.st]}</span>
+<span><b>${esc(L.n)}<span class="tag ${x.st}">${NOME[x.st]}</span></b><span>${esc(L.setor)} · ${TURNO(L.ini)} · entra ${hhmm(L.ini)} · corte ${hhmm(x.corte)}</span></span>
+<span class="nr"><b>${x.feit}/${x.tot}</b><br><span>${x.last?'última '+hhmm(x.last):'sem marcação'}</span></span></button>
+${op?`<div class="det">${x.fal.length?`<div class="meta">Faltam marcar (${x.fal.length}):</div><ul>${x.fal.map(p=>`<li>${esc(p.nome)}</li>`).join('')}</ul>`:'<div class="meta" style="margin:6px 0 10px">Chamada completa ✔</div>'}<button class="btn" data-ab="${esc(L.n)}">Abrir chamada deste líder</button></div>`:''}</div>`}).join('')}</section>`}).join('')||'<div class="box meta">Nada para mostrar neste filtro.</div>'}
+$('rg').oninput=e=>{now=+e.target.value;render()};
+$('flt').onclick=e=>{const b=e.target.closest('button');if(b){fil=b.dataset.f;render()}};
+$('lista').onclick=e=>{const a=e.target.closest('[data-ab]');if(a){const t=$('toast');t.textContent='No app real, abre a Chamada filtrada por '+a.dataset.ab;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200);return}
+const b=e.target.closest('[data-o]');if(b){const id=b.dataset.o;open.has(id)?open.delete(id):open.add(id);render()}};
+$('hj').textContent='prévia';$('rg').value=now;render();
+}
+</script>
+</body>
+</html>
