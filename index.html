@@ -256,6 +256,10 @@ body{font-size:15px;line-height:1.4;padding-bottom:calc(64px + env(safe-area-ins
 .ac-tag.atr{background:light-dark(#fdecea,#3a1a17);color:var(--bad)!important}.ac-tag.and{background:light-dark(#fff2d9,#3a2a08);color:var(--warn)!important}.ac-tag.ok{background:light-dark(#e3f5ec,#123526);color:var(--ok)!important}.ac-tag.nao{background:light-dark(#eef0f2,#2a3038)}
 .ac-det{padding:0 14px 14px 52px}.ac-det ul{margin:6px 0 10px;padding-left:18px;font-size:14px}.ac-det li{margin:3px 0}.ac-det li small{color:var(--mut)}
 .tmpb{display:flex;align-items:center;gap:10px;justify-content:space-between;background:light-dark(#fff2d9,#3a2a08);color:light-dark(#7a5200,#f3c56b);border:1px solid light-dark(#f0d49a,#5a4310);border-radius:12px;padding:6px 6px 6px 12px;margin:8px 0 4px;font-size:14px;grid-column:1/-1}.tmpb button{border:0;background:var(--card);color:var(--ink);border-radius:9px;min-height:38px;padding:0 12px;font-weight:600;white-space:nowrap}
+.ac-sl{display:grid;gap:4px}.ac-sl button{display:grid;grid-template-columns:minmax(0,1fr) 80px auto;gap:10px;align-items:center;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:8px 12px;text-align:left;min-height:42px}
+.ac-sl .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ac-sl .b{height:6px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}.ac-sl .b i{display:block;height:100%;background:#7ee2b0}.ac-sl .v{white-space:nowrap;font-size:14px;text-align:right;min-width:92px}.ac-sl .v b{font:700 17px "Inter Tight",sans-serif}
+@media(max-width:420px){.ac-sl button{grid-template-columns:minmax(0,1fr) auto}.ac-sl .b{display:none}}
+.ac-sup{scroll-margin-top:64px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -852,20 +856,21 @@ if(roster===null){$('acomp').innerHTML='<div class="empty">Carregando…</div>';
 const all=acLinhas(),c={ok:0,and:0,nao:0,atr:0};all.forEach(x=>c[x.st]++);
 const semMarc=all.reduce((a,x)=>a+x.fal.length,0),hora=hm(agoraMin());
 const bySup={};all.forEach(x=>(bySup[x.sup]||(bySup[x.sup]=[])).push(x));
-const sups=Object.entries(bySup).map(([s,ls])=>{const t=ls.reduce((a,x)=>a+x.tot,0),f=ls.reduce((a,x)=>a+x.feit,0);return{s,ls,pct:t?Math.round(f/t*100):0,pior:Math.min(...ls.map(x=>AC_O[x.st]))}}).sort((a,b)=>a.pior-b.pior||a.pct-b.pct);
+const sups=Object.entries(bySup).map(([s,ls])=>{const t=ls.reduce((a,x)=>a+x.tot,0),f=ls.reduce((a,x)=>a+x.feit,0);return{s,ls,t,fal:t-f,pct:t?Math.round(f/t*100):0,pior:Math.min(...ls.map(x=>AC_O[x.st]))}}).sort((a,b)=>a.pior-b.pior||a.pct-b.pct);
 const pass=x=>!acFil||(acFil==='atr'?x.st==='atr':acFil==='pend'?x.st!=='ok':x.st==='ok');
-$('acomp').innerHTML=`<section class="ac-hero"><div><h2>${all.length?`${c.ok} de ${all.length} equipes concluíram a chamada`:'Nenhum turno começou ainda'}</h2><p>Turnos já iniciados às ${hora}${all.length?` · ${semMarc} colaborador${semMarc===1?'':'es'} sem marcação`:''} · atrasada = passou 1h da entrada</p></div>
-<div class="ac-kps">${[['atr','Atrasadas'],['nao','Não iniciadas'],['and','Em andamento'],['ok','Concluídas']].map(([k,n])=>`<div><b>${c[k]}</b><span>${n}</span></div>`).join('')}</div></section>
+$('acomp').innerHTML=`<section class="ac-hero"><div><h2>${all.length?(semMarc?`Faltam preencher: ${semMarc}`:'Tudo preenchido ✔'):'Nenhum turno começou ainda'}</h2><p>Turnos já iniciados às ${hora} · por supervisor</p></div>
+<div class="ac-sl">${[...sups].sort((a,b)=>b.fal-a.fal||b.t-a.t).map(x=>`<button data-as="${esc(x.s)}"><span class="n">${esc(x.s?tc(x.s):'Sem supervisor')}</span><span class="b"><i style="width:${x.t?Math.round((x.t-x.fal)/x.t*100):0}%"></i></span><span class="v">${x.fal?`faltam <b>${x.fal}</b>/${x.t}`:`<b>✓</b> ${x.t}/${x.t}`}</span></button>`).join('')}</div></section>
 <div class="ac-f">${[['','Todos'],['atr','Só atrasados'],['pend','Pendentes'],['ok','Concluídos']].map(([v,n])=>`<button data-af="${v}" class="${acFil===v?'on':''}">${n}</button>`).join('')}</div>
 ${sups.map(({s,ls,pct})=>{const vis=ls.filter(pass).sort((a,b)=>AC_O[a.st]-AC_O[b.st]||a.ini-b.ini);if(!vis.length)return '';
-return `<section class="box ac-sup"><div class="ac-sh"><h3>${esc(s?tc(s):'Sem supervisor')}</h3><div class="ac-bar"><i style="width:${pct}%"></i></div><span class="ac-pct">${pct}%</span></div>
+return `<section class="box ac-sup" data-sup="${esc(s)}"><div class="ac-sh"><h3>${esc(s?tc(s):'Sem supervisor')}</h3><div class="ac-bar"><i style="width:${pct}%"></i></div><span class="ac-pct">${pct}%</span></div>
 ${vis.map(x=>{const id=`${x.sup}|${x.lid}|${x.ini}`,op=acOpen.has(id);return `<div class="ac-ld"><button class="ac-lr" data-ao="${esc(id)}" aria-expanded="${op}"><span class="ac-ic ${x.st}">${AC_IC[x.st]}</span>
 <span><b>${esc(x.lid?tc(x.lid):'Sem líder')}<span class="ac-tag ${x.st}">${AC_N[x.st]}</span></b><span>${esc(x.setores.join(', '))} · ${TURNO_N[turnoOf({jornada:hm(x.ini)})]} · entra ${hm(x.ini)} · corte ${hm(x.ini+60)}</span></span>
 <span class="ac-nr"><b>${x.feit}/${x.tot}</b><span>${x.last?'última '+new Date(x.last).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'sem marcação'}</span></span></button>
 ${op?`<div class="ac-det">${x.fal.length?`<div class="meta">Faltam marcar (${x.fal.length}):</div><ul>${x.fal.map(c=>`<li>${esc(tc(c.nome))} <small>${esc(gName(grupo(c)))}</small></li>`).join('')}</ul>`:'<div class="meta" style="margin:6px 0 10px">Chamada completa ✔</div>'}
 <button class="btn pri" data-aab="${esc(id)}">Abrir chamada ${x.lid?'deste líder':'deste grupo'}</button></div>`:''}</div>`}).join('')}</section>`}).join('')||`<div class="box meta">${all.length?'Nada para mostrar neste filtro.':'Quando o primeiro turno começar, as equipes aparecem aqui.'}</div>`}
 <div class="lg" style="justify-content:center"><span style="--c:var(--bad)">Atrasada</span><span style="--c:var(--warn)">Em andamento</span><span style="--c:var(--mut)">Não iniciada</span><span style="--c:var(--ok)">Concluída</span></div>`}
-$('acomp').addEventListener('click',e=>{const f=e.target.closest('[data-af]');if(f){acFil=f.dataset.af;renderAcomp();return}
+$('acomp').addEventListener('click',e=>{const sv=e.target.closest('[data-as]');if(sv){const el=[...document.querySelectorAll('.ac-sup')].find(x=>x.dataset.sup===sv.dataset.as);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+const f=e.target.closest('[data-af]');if(f){acFil=f.dataset.af;renderAcomp();return}
 const ab=e.target.closest('[data-aab]');if(ab){const[sup,lid]=ab.dataset.aab.split('|');tmpF={sup,lid,prevPend:pendOnly,nome:lid?tc(lid):(sup?tc(sup)+' (sem líder)':'Sem líder')};pendOnly=true;team=null;location.hash='#chamada';return}
 const b=e.target.closest('[data-ao]');if(b){const id=b.dataset.ao;acOpen.has(id)?acOpen.delete(id):acOpen.add(id);renderAcomp()}});
 setInterval(()=>{acBadge();if(view()==='acomp')renderAcomp()},60000);
