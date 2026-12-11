@@ -260,6 +260,7 @@ body{font-size:15px;line-height:1.4;padding-bottom:calc(64px + env(safe-area-ins
 .ac-sl .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ac-sl .b{height:6px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}.ac-sl .b i{display:block;height:100%;background:#7ee2b0}.ac-sl .v{white-space:nowrap;font-size:14px;text-align:right;min-width:92px}.ac-sl .v b{font:700 17px "Inter Tight",sans-serif}
 @media(max-width:420px){.ac-sl button{grid-template-columns:minmax(0,1fr) auto}.ac-sl .b{display:none}}
 .ac-sup{scroll-margin-top:64px}
+.ac-tu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:4px;margin-top:6px}.ac-tu button{border:0;background:transparent;border-radius:9px;min-height:46px;font-weight:600;font-size:14px;display:grid;place-items:center;line-height:1.15;color:var(--ink)}.ac-tu small{font-size:12px;font-weight:700;color:var(--bad)}.ac-tu button.on{background:var(--g);color:#fff}.ac-tu button.on small{color:#ffd0ca}
 .ac-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding:6px 2px 0}.ac-top b{font:700 20px "Inter Tight",sans-serif}
 .ac-list{padding:0!important;overflow:hidden}.ac-it{border-bottom:1px solid var(--ln)}.ac-it:last-child{border:0}
 .ac-row{display:grid;grid-template-columns:12px minmax(0,1fr) auto 18px;gap:12px;align-items:center;width:100%;border:0;background:transparent;color:var(--ink);text-align:left;padding:14px 16px;min-height:52px;font-size:15px}
@@ -862,12 +863,15 @@ function acBadge(){const n=roster?acSups().filter(x=>x.atr).length:0;document.qu
 function renderAcomp(){
 if(roster===null){$('acomp').innerHTML='<div class="empty">Carregando…</div>';return}
 const sups=acSups(),tot=sups.reduce((a,x)=>a+x.fal.length,0),hora=hm(agoraMin());
-$('acomp').innerHTML=`<div class="ac-top"><b>${sups.length?(tot?`Faltam preencher: ${tot}`:'Tudo preenchido ✔'):'Nenhum turno começou ainda'}</b><span class="meta">Turnos iniciados até ${hora}</span></div>
+const salvaT=turno;const cntT=t=>{turno=t;const n=acSups().reduce((a,x)=>a+x.fal.length,0);turno=salvaT;return n};
+const chipsT=`<div class="ac-tu" role="group" aria-label="Turno">${[['','Todos'],['M','Manhã'],['T','Tarde'],['N','Madrugada']].map(([k,n])=>`<button data-atu="${k}" class="${turno===k?'on':''}" aria-pressed="${turno===k}">${n}<small>${cntT(k)}</small></button>`).join('')}</div>`;
+$('acomp').innerHTML=chipsT+`<div class="ac-top"><b>${sups.length?(tot?`Faltam preencher: ${tot}`:'Tudo preenchido ✔'):'Nenhum turno começou ainda'}</b><span class="meta">Turnos iniciados até ${hora}</span></div>
 ${sups.length?`<div class="box ac-list">${sups.map(x=>{const op=acOpen.has(x.s),f=x.fal.length;return `<div class="ac-it">
 <button class="ac-row" data-ao="${esc(x.s)}" aria-expanded="${op}"><span class="ac-dot ${!f?'ok':x.atr?'atr':'and'}"></span><span class="ac-nm">${esc(x.s?tc(x.s):'Sem supervisor')}</span><span class="ac-fv">${f?`faltam <b>${f}</b>/${x.t}`:`<b>✓</b> ${x.t}/${x.t}`}</span><span class="ac-ch">${op?'▴':'▾'}</span></button>
 ${op?`<div class="ac-det">${f?`<ul>${x.fal.map(({c,ini})=>`<li>${esc(tc(c.nome))} <small>${esc(gName(grupo(c)))} · entra ${hm(ini)}</small></li>`).join('')}</ul><button class="btn pri" data-aab="${esc(x.s)}|">Abrir chamada de quem falta</button>`:'<div class="meta" style="padding:4px 0 8px">Chamada completa ✔</div>'}</div>`:''}</div>`}).join('')}</div>
 <div class="lg"><span style="--c:var(--bad)">Com atraso (passou 1h da entrada)</span><span style="--c:var(--warn)">Faltando, no prazo</span><span style="--c:var(--ok)">Completo</span></div>`:''}`}
-$('acomp').addEventListener('click',e=>{const sv=e.target.closest('[data-as]');if(sv){const el=[...document.querySelectorAll('.ac-sup')].find(x=>x.dataset.sup===sv.dataset.as);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+$('acomp').addEventListener('click',e=>{const tu=e.target.closest('[data-atu]');if(tu){turno=tu.dataset.atu;ls.set('turno',turno);render();return}
+const sv=e.target.closest('[data-as]');if(sv){const el=[...document.querySelectorAll('.ac-sup')].find(x=>x.dataset.sup===sv.dataset.as);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
 const f=e.target.closest('[data-af]');if(f){acFil=f.dataset.af;renderAcomp();return}
 const ab=e.target.closest('[data-aab]');if(ab){const[sup,lid]=ab.dataset.aab.split('|');tmpF={sup,lid,prevPend:pendOnly,nome:lid?tc(lid):(sup?'Supervisor '+tc(sup):'Sem supervisor')};pendOnly=true;team=null;location.hash='#chamada';return}
 const b=e.target.closest('[data-ao]');if(b){const id=b.dataset.ao;acOpen.has(id)?acOpen.delete(id):acOpen.add(id);renderAcomp()}});
