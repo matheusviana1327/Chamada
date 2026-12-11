@@ -255,6 +255,7 @@ body{font-size:15px;line-height:1.4;padding-bottom:calc(64px + env(safe-area-ins
 .ac-tag{display:inline-block;font-size:11px!important;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
 .ac-tag.atr{background:light-dark(#fdecea,#3a1a17);color:var(--bad)!important}.ac-tag.and{background:light-dark(#fff2d9,#3a2a08);color:var(--warn)!important}.ac-tag.ok{background:light-dark(#e3f5ec,#123526);color:var(--ok)!important}.ac-tag.nao{background:light-dark(#eef0f2,#2a3038)}
 .ac-det{padding:0 14px 14px 52px}.ac-det ul{margin:6px 0 10px;padding-left:18px;font-size:14px}.ac-det li{margin:3px 0}.ac-det li small{color:var(--mut)}
+.tmpb{display:flex;align-items:center;gap:10px;justify-content:space-between;background:light-dark(#fff2d9,#3a2a08);color:light-dark(#7a5200,#f3c56b);border:1px solid light-dark(#f0d49a,#5a4310);border-radius:12px;padding:6px 6px 6px 12px;margin:8px 0 4px;font-size:14px;grid-column:1/-1}.tmpb button{border:0;background:var(--card);color:var(--ink);border-radius:9px;min-height:38px;padding:0 12px;font-weight:600;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -274,6 +275,7 @@ body{font-size:15px;line-height:1.4;padding-bottom:calc(64px + env(safe-area-ins
 <header class="top"><button class="ib" id="menu" aria-label="Abrir menu" aria-controls="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h1 id="titulo">Chamada</h1><small id="hoje"></small></header>
 <div class="wrap"><div class="sum" id="sum"></div><div class="fil" id="fil"></div></div>
 <main class="wrap" id="v-inicio" hidden><div class="pn" id="inicio"></div></main>
+<div class="wrap"><div class="tmpb" id="tmpBar" hidden></div></div>
 <main class="wrap" id="v-chamada" hidden>
   <div class="seg pmode" id="pmode" role="group" aria-label="O que mostrar"><button data-pm="">Setor escolhido</button><button data-pm="1">Só pendentes <b id="pendN"></b></button></div>
   <h2 class="sname" id="setorNome"></h2>
@@ -360,7 +362,9 @@ const optsFor=k=>{const base=cfg[CFGK[k]]||[];return base.length?[...base]:[...n
 const fSup=()=>$('fSup').value||'',fLid=()=>$('fLid').value||'';
 const scope=()=>(fSup()||fLid())?'F':'*';
 const escopoNome=()=>[fSup()&&'Sup. '+tc(fSup()),fLid()&&'Líder '+tc(fLid())].filter(Boolean).join(' · ')||'Visão geral (todos)';
-const inScope=c=>(!fSup()||c.gestor===fSup())&&(!fLid()||c.lider===fLid());
+/* filtro temporário aberto pela tela Status (não mexe no filtro do menu) */
+let tmpF=null;
+const inScope=c=>{if(tmpF&&location.hash==='#chamada')return(!tmpF.sup||c.gestor===tmpF.sup)&&(!tmpF.lid||c.lider===tmpF.lid);return(!fSup()||c.gestor===fSup())&&(!fLid()||c.lider===fLid())};
 const isAdm=()=>true;
 const meuNome=()=>tc(fLid()||fSup())||'Sem nome';
 const visGroups=()=>[...new Set((roster||[]).filter(inScope).map(grupo))].sort((a,b)=>a.localeCompare(b));
@@ -405,6 +409,7 @@ function cobrancaGeral(por){let t=`⚠️ *Chamadas pendentes – ${opDate.toLoc
 por.forEach(([g,l])=>{const resp=[...new Set(l.map(c=>c.gestor).filter(Boolean))].map(tc).join(', ');t+=`\n• *${gName(g)}*: ${l.length} sem marcação${resp?` (${resp})`:''}`});
 return t+`\n\nApp: ${linkApp()}`}
 function renderChamada(){
+const tb=$('tmpBar');if(tmpF){tb.hidden=false;tb.innerHTML=`<span>Vendo só: <b>${esc(tmpF.nome)}</b></span><button id="tmpX">✕ Ver todos</button>`;$('tmpX').onclick=()=>{sairTmp();render()}}else tb.hidden=true;
 const gs=visGroups();if(!gs.includes(team))team=gs[0]||null;
 const pendL=(roster||[]).filter(c=>inScope(c)&&okTurno(c)&&!stOf(c));
 $('pendN').textContent=roster?pendL.length:'';$('todos').hidden=pendOnly;
@@ -836,7 +841,7 @@ const entradaMin=c=>{const m=String(c.jornada||'').match(/(\d{1,2})[:h](\d{2})/)
 const AC_IC={ok:'✓',and:'…',nao:'–',atr:'!'},AC_N={ok:'concluída',and:'em andamento',nao:'não iniciada',atr:'atrasada'},AC_O={atr:0,nao:1,and:2,ok:3};
 let acFil='',acOpen=new Set();
 function acLinhas(){const now=agoraMin(),g={};
-(roster||[]).forEach(c=>{if(!inScope(c)||!okTurno(c)||autoSt(c))return;const ini=entradaMin(c);if(ini==null||ini>now)return;
+(roster||[]).forEach(c=>{if(!okTurno(c)||autoSt(c))return;const ini=entradaMin(c);if(ini==null||ini>now)return;
 const k=`${c.gestor||''}|${c.lider||''}|${ini}`;(g[k]||(g[k]={sup:c.gestor||'',lid:c.lider||'',ini,ppl:[]})).ppl.push(c)});
 return Object.values(g).map(L=>{const feit=L.ppl.filter(c=>marks[c.cad]),fal=L.ppl.filter(c=>!marks[c.cad]).sort(byName),last=feit.reduce((a,c)=>Math.max(a,marks[c.cad].em||0),0);
 let st=!fal.length?'ok':!feit.length?'nao':'and';if(st!=='ok'&&now>=L.ini+60)st='atr';
@@ -861,7 +866,7 @@ ${op?`<div class="ac-det">${x.fal.length?`<div class="meta">Faltam marcar (${x.f
 <button class="btn pri" data-aab="${esc(id)}">Abrir chamada ${x.lid?'deste líder':'deste grupo'}</button></div>`:''}</div>`}).join('')}</section>`}).join('')||`<div class="box meta">${all.length?'Nada para mostrar neste filtro.':'Quando o primeiro turno começar, as equipes aparecem aqui.'}</div>`}
 <div class="lg" style="justify-content:center"><span style="--c:var(--bad)">Atrasada</span><span style="--c:var(--warn)">Em andamento</span><span style="--c:var(--mut)">Não iniciada</span><span style="--c:var(--ok)">Concluída</span></div>`}
 $('acomp').addEventListener('click',e=>{const f=e.target.closest('[data-af]');if(f){acFil=f.dataset.af;renderAcomp();return}
-const ab=e.target.closest('[data-aab]');if(ab){const[sup,lid]=ab.dataset.aab.split('|');ls.set('fSup',sup);ls.set('fLid',lid);fillQuem();pendOnly=true;ls.set('pendOnly','1');team=null;location.hash='#chamada';render();return}
+const ab=e.target.closest('[data-aab]');if(ab){const[sup,lid]=ab.dataset.aab.split('|');tmpF={sup,lid,prevPend:pendOnly,nome:lid?tc(lid):(sup?tc(sup)+' (sem líder)':'Sem líder')};pendOnly=true;team=null;location.hash='#chamada';return}
 const b=e.target.closest('[data-ao]');if(b){const id=b.dataset.ao;acOpen.has(id)?acOpen.delete(id):acOpen.add(id);renderAcomp()}});
 setInterval(()=>{acBadge();if(view()==='acomp')renderAcomp()},60000);
 
@@ -869,7 +874,7 @@ setInterval(()=>{acBadge();if(view()==='acomp')renderAcomp()},60000);
 const VIEWS=['inicio','chamada','acomp','relatorio','email','equipe','config'];
 function view(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'inicio'}
 const TIT={inicio:'Início',chamada:'Chamada',acomp:'Acompanhamento',relatorio:'Relatório',email:'Relatório E-mail',equipe:'Equipe',config:'Configuração'};
-function render(){const v=view();$('titulo').textContent=TIT[v];$('secTeams').hidden=v!=='chamada';renderFil(v);document.querySelectorAll('#turnos button').forEach(b=>{const on=b.dataset.tu?turno.includes(b.dataset.tu):!turno;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.querySelectorAll('#vinc button').forEach(b=>{b.classList.toggle('on',b.dataset.vi===vinc);b.setAttribute('aria-pressed',b.dataset.vi===vinc)});VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);$('sum').hidden=v!=='chamada';document.querySelectorAll('.nav a,.bb a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));renderSum();
+function render(){const v=view();if(!(tmpF&&v==='chamada'))$('tmpBar').hidden=true;$('titulo').textContent=TIT[v];$('secTeams').hidden=v!=='chamada';renderFil(v);document.querySelectorAll('#turnos button').forEach(b=>{const on=b.dataset.tu?turno.includes(b.dataset.tu):!turno;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.querySelectorAll('#vinc button').forEach(b=>{b.classList.toggle('on',b.dataset.vi===vinc);b.setAttribute('aria-pressed',b.dataset.vi===vinc)});VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);$('sum').hidden=v!=='chamada';document.querySelectorAll('.nav a,.bb a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));renderSum();
 acBadge();if(v==='inicio')renderInicio();else if(v==='chamada')renderChamada();else if(v==='acomp')renderAcomp();else if(v==='relatorio')renderRelatorio();else if(v==='email')renderEmail();else if(v==='config')renderConfig();else renderEquipe()}
 
 const mq=matchMedia('(min-width:900px)');
@@ -884,7 +889,7 @@ let tema=ls.get('tema','');
 const applyTema=()=>{tema?document.documentElement.dataset.theme=tema:delete document.documentElement.dataset.theme;document.querySelectorAll('#tema button').forEach(b=>{b.classList.toggle('on',b.dataset.th===tema);b.setAttribute('aria-pressed',b.dataset.th===tema)})};
 applyTema();
 $('tema').onclick=e=>{const b=e.target.closest('button');if(b){tema=b.dataset.th;ls.set('tema',tema);applyTema()}};
-function renderFil(v){const p=v==='equipe'||v==='config'?[]:[`👁 ${escopoNome()}`];if(v!=='equipe'&&v!=='inicio'&&v!=='config')p.push(turno?'🕐 '+turnoNome():'🕐 Todos os turnos');if(vinc&&v!=='equipe')p.push(vinc==='T'?'🤝 '+VINC_N.T:'🏢 '+VINC_N.P);if(v==='chamada')p.push(pendOnly?'⚠️ Só pendentes':team?'👥 '+gName(team):'');
+function renderFil(v){const p=v==='equipe'||v==='config'?[]:[`👁 ${tmpF&&v==='chamada'?tmpF.nome:v==='acomp'?'Todos os supervisores':escopoNome()}`];if(v!=='equipe'&&v!=='inicio'&&v!=='config')p.push(turno?'🕐 '+turnoNome():'🕐 Todos os turnos');if(vinc&&v!=='equipe')p.push(vinc==='T'?'🤝 '+VINC_N.T:'🏢 '+VINC_N.P);if(v==='chamada')p.push(pendOnly?'⚠️ Só pendentes':team?'👥 '+gName(team):'');
 $('fil').innerHTML=p.filter(Boolean).map(t=>`<button type="button">${esc(t)}</button>`).join('')}
 $('fil').onclick=()=>setOpen(true);
 turno=ls.get('turno','');turno=['M','T','N'].filter(t=>turno.includes(t)).join('');if(turno.length===3)turno='';
@@ -901,7 +906,8 @@ $('q').oninput=e=>{q=e.target.value;renderChamada()};
 $('todos').onclick=async()=>{if(pendOnly){msg('No modo pendentes, marque um por um (ou abra o setor).');return}const l=(roster||[]).filter(c=>inScope(c)&&grupo(c)===team&&okTurno(c)&&!autoSt(c)&&!marks[c.cad]);await marcarVarios(l,'P')};
 $('fSup').onchange=e=>{ls.set('fSup',e.target.value);ls.set('fLid','');relTeam='';ls.set('relTeam','');team=null;fillQuem();render()};
 $('fLid').onchange=e=>{ls.set('fLid',e.target.value);relTeam='';ls.set('relTeam','');team=null;fillQuem();render()};
-addEventListener('hashchange',()=>{q='';$('q').value='';editing=null;render()});
+const sairTmp=()=>{if(!tmpF)return;pendOnly=tmpF.prevPend;tmpF=null;team=null};
+addEventListener('hashchange',()=>{q='';$('q').value='';editing=null;if(location.hash!=='#chamada')sairTmp();render()});
 fillQuem();render();
 
 const timer=setTimeout(()=>{if(roster===null)msg('A base está demorando para responder. Verifique a internet.')},10000);
